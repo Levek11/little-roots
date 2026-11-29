@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f5e22">
+<title>Add Little Roots to your home screen</title>
+<meta name="description" content="Add Little Roots to your home screen. It opens full screen, like an app.">
+<!-- link preview in text messages -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Little Roots">
+<meta property="og:title" content="Add Little Roots to your home screen">
+<meta property="og:description" content="Two sprouts, one vine. Our co-op game, one tap from your home screen.">
+<meta property="og:url" content="https://levek11.github.io/little-roots/install/">
+<meta property="og:image" content="https://levek11.github.io/little-roots/install/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Little Roots">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+  /* the cover art's colours and fonts */
+  :root { --cream:#f4ead0; --paper:#fff8e8; --moss:#2f5e22; --moss-deep:#1f3f17; --leaf:#4c7a3a; --sprout:#8fd16f; --line:#c9d5b0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; color: var(--moss); font-family: "Nunito", ui-sans-serif, system-ui, -apple-system, sans-serif; -webkit-text-size-adjust: 100%; }
+  body { min-height: 100dvh; background:
+      radial-gradient(90% 55% at 70% 0%, #fff8e1, transparent 70%),
+      linear-gradient(#f4ead0, #e3e8cc 70%, #d9e3c4); }
+  main { max-width: 460px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 36px) 22px calc(env(safe-area-inset-bottom) + 40px); text-align: center; }
+  .icon { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 12px 34px rgb(31 63 23 / .28), 0 0 0 1px rgb(47 94 34 / .25); }
+  .appname { margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--leaf); }
+  .logo { margin: 18px 0 0; font-family: "Fredoka", "Nunito", sans-serif; font-weight: 700; font-size: 62px; line-height: .9; color: var(--paper); -webkit-text-stroke: 6px var(--moss); paint-order: stroke fill; text-shadow: 0 4px 0 var(--moss-deep); }
+  .tag { margin-top: 12px; font-weight: 900; font-size: 13px; letter-spacing: .14em; }
+  h1 { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; font-size: 28px; line-height: 1.1; margin: 28px 0 8px; }
+  p.lead { margin: 0 auto; max-width: 34ch; color: var(--leaf); font-size: 16px; font-weight: 600; line-height: 1.45; }
+  .card { margin-top: 24px; text-align: left; background: rgb(255 248 232 / .9); border: 2px solid var(--moss); border-radius: 18px; padding: 18px; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: step; }
+  li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; font-size: 16px; font-weight: 600; line-height: 1.35; }
+  li::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; background: var(--moss); color: var(--paper); font-weight: 900; }
+  .glyph { display: inline-block; vertical-align: -5px; width: 22px; height: 22px; margin: 0 2px; color: #2f7bd6; }
+  b { color: var(--moss-deep); font-weight: 800; }
+  .note { margin: 14px 0 0; font-size: 14px; font-weight: 600; color: var(--leaf); line-height: 1.4; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; margin-top: 18px; border: 0; border-radius: 999px; background: var(--moss); color: var(--paper); font-family: inherit; font-weight: 800; font-size: 17px; line-height: 1; text-decoration: none; cursor: pointer; }
+  .btn.quiet { background: transparent; color: var(--moss); border: 2px solid var(--moss); font-weight: 800; font-size: 15px; min-height: 46px; }
+  .done { font-size: 16px; font-weight: 600; color: var(--leaf); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="../icon-512.png" alt="">
+  <div class="appname">Little Roots</div>
+  <div class="logo" role="img" aria-label="Little Roots">Little<br>Roots</div>
+  <div class="tag">TWO SPROUTS · ONE VINE</div>
+
+  <h1>Add it to your home screen</h1>
+  <p class="lead">It gets its own icon and opens full screen, like a real game. No browser bars, nothing to update.</p>
+
+  <!-- iPhone / iPad -->
+  <section id="ios" class="card" hidden>
+    <ol>
+      <li><span>Tap <b>Share</b> <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> <span id="share-where">in Safari's toolbar. If you don't see it, tap <b>•••</b> first.</span></span></li>
+      <li><span>Scroll down and tap <b>Add to Home Screen</b> <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span></li>
+      <li><span>If you see <b>Open as Web App</b>, leave it on. Tap <b>Add</b>.</span></li>
+      <li><span>Open <b>Little Roots</b> from your home screen and turn your phone sideways.</span></li>
+    </ol>
+    <p class="note">Do this on both phones. Then one of you picks a sprout and taps <b>Share link</b> to bring the other into the same room.</p>
+  </section>
+
+  <!-- opened inside a chat or social app's built-in browser -->
+  <section id="inapp" class="card" hidden>
+    <ol>
+      <li><span>This opened inside another app. Tap <b>•••</b> or the compass and choose <b>Open in Safari</b> (or Open in Browser).</span></li>
+      <li><span>Then follow the steps there to add Little Roots to your home screen.</span></li>
+    </ol>
+    <button class="btn quiet" id="copy" type="button">Copy link</button>
+  </section>
+
+  <!-- Android -->
+  <section id="android" class="card" hidden>
+    <button class="btn" id="install" type="button" hidden>Install Little Roots</button>
+    <ol id="android-steps">
+      <li><span>Tap the browser menu <b>⋮</b> (top right).</span></li>
+      <li><span>Tap <b>Install app</b> or <b>Add to Home screen</b>.</span></li>
+      <li><span>Tap <b>Install</b> (or <b>Add</b>). Little Roots is now on your home screen.</span></li>
+    </ol>
+  </section>
+
+  <!-- computer -->
+  <section id="desktop" class="card" hidden>
+    <p class="done" style="margin:0">Open this link on your phone to add Little Roots to its home screen. The game is made for phones held sideways.</p>
+  </section>
+
+  <!-- already opened from the home screen -->
+  <section id="installed" class="card" hidden>
+    <p class="done" style="margin:0"><b>You're all set.</b> Little Roots is on your home screen.</p>
+  </section>
+
+  <a class="btn quiet" href="../">Open the game</a>
+</main>
+<script>
+(function () {
+  var ua = navigator.userAgent;
+  var show = function (id) { document.getElementById(id).hidden = false; };
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  var inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Snapchat|Twitter|MicroMessenger|GSA\/|WhatsApp|Messenger|TikTok|musical_ly|Discord/i.test(ua);
+  var standalone = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches;
+
+  if (standalone) { location.replace("../"); return; }
+  else if ((ios || android) && inApp) show("inapp");
+  else if (ios) {
+    if (/CriOS|FxiOS|EdgiOS/.test(ua)) document.getElementById("share-where").textContent = "in the browser's menu or address bar.";
+    show("ios");
+  } else if (android) show("android");
+  else show("desktop");
+
+  var prompt = null, btn = document.getElementById("install");
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); prompt = e; btn.hidden = false; document.getElementById("android-steps").hidden = true;
+  });
+  btn.addEventListener("click", function () {
+    if (!prompt) return;
+    prompt.prompt();
+    prompt.userChoice.then(function (r) { if (r.outcome === "accepted") { document.getElementById("android").hidden = true; show("installed"); } prompt = null; });
+  });
+  window.addEventListener("appinstalled", function () { document.getElementById("android").hidden = true; show("installed"); });
+
+  document.getElementById("copy").addEventListener("click", function () {
+    var b = this, url = location.href;
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(
+      function () { b.textContent = "Link copied"; },
+      function () { b.textContent = url; });
+  });
+})();
+</script>
+</body>
+</html>
