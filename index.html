@@ -1094,7 +1094,7 @@ LEVELS['2-8']={name:'Meadow’s End',env:1,W:5200,H:940,
 for(const id in LEVELS)for(const p of (LEVELS[id].pickups||[])){UPS[p.id]=p.type;UPLV[p.id]=id}
 
 /* Level 1 — The Tangled Grove (v2 mechanics) */
-LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
+LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5700,H:1300,
  solids:[
   // A: starting clearing
   {x:0,y:1000,w:255,h:300,k:'ground'},
@@ -1127,7 +1127,11 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
   {id:'m2',x:3330,y:790,w:12,h:12,k:'hang',mv:{path:[[3330,790],[3620,790]],period:6,run:'p:pp2',ghost:true,home:true}},
   {id:'raft',x:3115,y:1000,w:100,h:20,k:'raft',mv:{path:[[3115,1000],[3700,1000]],period:12,run:'b:ferry',show:'b:ferry',clock:true}},
   // F: twin pathways
-  {x:3800,y:1000,w:1200,h:300,k:'ground'},
+  {x:3800,y:1000,w:1900,h:300,k:'ground'},
+  {x:5140,y:925,w:100,h:16,k:'twig',oneway:true},
+  {x:5235,y:850,w:100,h:16,k:'twig',oneway:true},
+  {x:5330,y:775,w:100,h:16,k:'twig',oneway:true},
+  {x:5425,y:700,w:170,h:16,k:'twig',oneway:true},
   {id:'a5b',x:3900,y:652,w:70,h:14,k:'branch2',mv:{pos:[[3990,652],[3900,652]],when:'p:pp3',ghost:true,grow:1,rate:1.8}},
   {x:4150,y:760,w:150,h:16,k:'twig',oneway:true},
   {id:'br2',x:4110,y:692,w:70,h:14,k:'branch2',mv:{pos:[[4110,420],[4110,692]],when:'l:L2',ghost:true,rate:1.4}},
@@ -1157,7 +1161,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
   {id:'pp1',x:1330,y:1000,w:44,hide:'b:sun@1.2'},
   {id:'sun',x:2260,y:465,w:46,btn:true,col:'#f2c447',sym:'sun'},
   {id:'pp2',x:3030,y:1000,w:44},
-  {id:'ferry',x:3808,y:1000,w:46,btn:true,col:'#c9a36a',sym:'raft'},
+  {id:'ferry',x:5500,y:700,w:46,btn:true,col:'#b9ad95'},
   {id:'pp3',x:3890,y:1000,w:44},
   {id:'L2',x:4250,y:760,w:34,lever:true},
   {id:'drop',x:4500,y:600,w:46,btn:true,col:'#5bb8e8',sym:'drop'}],
@@ -1188,12 +1192,12 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
     {say:'Bea climbs it and hops onto the platform.',do:'walk',w:'B',x:600,max:30},{do:'mount',w:'B',t:.98},{do:'vjump',w:'B',x:790,y:760},
     {say:'Bea pulls the lever. The vine lifts Pip up high!',do:'walk',w:'B',x:839},{do:'use',w:'B'},{do:'wait',t:1.6},{say:'Pip swings over to the leaf button.',do:'vswing',w:'P',x:1050,rel:1000,y:620,apex:1},{do:'walk',w:'P',x:1053},{do:'waitc',c:'b:leaf'}]},
   {name:'The Moving Canopy',done:'x:3800',btn:['sun','leaf'],at:{pip:[3052,1000],bea:[3095,1000]},
-   hints:['Two branches move over the water. The second one only moves while someone stands on the stone.','Ride the first branch, then grab the second one when it comes close.','One holds the stone. The other rides both branches across and presses the button on the far bank. It starts a raft for the one left behind.'],
+   hints:['Two branches move over the water. The second one only moves while someone stands on the stone.','Ride the first branch, then grab the second one when it comes close.','One holds the stone. The other rides both branches across and follows the path past the big tree and climbs up to a button. It starts a raft for the one left behind.'],
    solve:[{say:'Head right, past the hollow tree.',do:'both',x:[2370,2385],j:[[1975,1998]],max:30,unless:'x:2720'},{do:'vine',w:'P',a:8,jump:1,dir:1,unless:'xs:P:2720'},{do:'vswing',w:'P',x:2760,rel:2700,y:1000,apex:1,unless:'xs:P:2720'},{do:'vine',w:'B',a:8,jump:1,dir:1,unless:'xs:B:2720'},{do:'vswing',w:'B',x:2780,rel:2700,y:1000,apex:1,unless:'xs:B:2720'},
     {say:'Pip holds the stone. The second branch starts moving.',do:'walk',w:'P',x:3052},{do:'walk',w:'B',x:3095},
     {say:'Bea catches the first moving branch…',do:'waitc',c:'near:B:9:228'},{do:'vine',w:'B',a:9,jump:1},
     {say:'…and grabs the second one when it comes close.',do:'chain',w:'B',a:10,r:170,rmin:110,vx:1,c:'axv:10:1:3460',max:30},{do:'waitc',c:'ax:10:3600'},{do:'vswing',w:'B',x:3860,rel:3660,y:1000},
-    {say:'Bea presses the raft button.',do:'walk',w:'B',x:3831},{do:'waitc',c:'b:ferry'},
+    {say:'Bea heads past the big tree and climbs up to a button.',do:'walk',w:'B',x:5150,max:20},{do:'jump',w:'B',x:5195,y:925},{do:'jump',w:'B',x:5290,y:850},{do:'jump',w:'B',x:5385,y:775},{do:'jump',w:'B',x:5470,y:700},{do:'walk',w:'B',x:5523},{do:'waitc',c:'b:ferry'},
     {say:'Pip rides the raft across.',do:'walk',w:'P',x:3085},{do:'waitc',c:'mx:raft:3116',max:20},{do:'walk',w:'P',x:3170},{do:'waitc',c:'mx:raft:3690',max:20},{do:'walk',w:'P',x:3830}]},
   {name:'The Twin Pathways',done:'b:drop',btn:['sun','leaf','ferry'],at:{pip:[3912,1000],bea:[3950,1000]},
    hints:['The blue droplet button is up high between the trees. There’s a high path and a low path.','The low stone grows a branch for whoever is up top. The lever up top moves a branch for whoever is down low.','One holds the low stone so the other can swing up high and pull the lever. Then swing to the low platform, shoot a vine toward the droplet, and let your partner climb it from above.'],
@@ -2362,7 +2366,7 @@ function buildV2(){V2R={anchors:[],btns:[],levers:[],movers:[],roots:[],locks:[]
    const base=new THREE.Mesh(new THREE.CylinderGeometry(p.w/2+6,p.w/2+9,8,24),new THREE.MeshStandardMaterial({map:stoneT,color:'#9c9484',roughness:.9}));base.position.y=4;
    const capM=new THREE.MeshStandardMaterial({color:p.col,roughness:.45,emissive:p.col,emissiveIntensity:.15}),cap=new THREE.Mesh(new THREE.CylinderGeometry(p.w/2-2,p.w/2,10,24),capM);cap.position.y=12;
    const iconM=new THREE.SpriteMaterial({map:iconCanvas(p.sym,p.col,false),transparent:true,depthWrite:false}),icon=new THREE.Sprite(iconM);icon.scale.set(30,30,1);icon.position.set(0,46,4);
-   g.add(base,cap,icon);shade(g);LG.add(g);p.v2={g,cap,capM,iconM,lit:false};V2R.btns.push(p)}
+   g.add(base,cap);if(p.sym)g.add(icon);shade(g);LG.add(g);p.v2={g,cap,capM,iconM,lit:false};V2R.btns.push(p)}
   else if(p.lever){const g=new THREE.Group();g.position.set(p.x+p.w/2,-p.y,0);const base=new THREE.Mesh(new THREE.BoxGeometry(p.w,10,24),M.bark);base.position.y=5;
    const arm=new THREE.Group(),stick=new THREE.Mesh(new THREE.CylinderGeometry(2.4,3,44,8),M.bark);stick.position.y=22;const knob=new THREE.Mesh(new THREE.SphereGeometry(6,12,10),new THREE.MeshStandardMaterial({color:'#e9c46a',roughness:.4,emissive:'#ffb640',emissiveIntensity:.3}));knob.position.y=46;arm.add(stick,knob);arm.position.y=8;
    g.add(base,arm);shade(g);LG.add(g);p.v2={g,arm,knob};V2R.levers.push(p)}}
@@ -2382,7 +2386,7 @@ function renderV2(dt){const c=!playing?null:mode==='local'?active:me;
   U.glowM.emissiveIntensity=mine?1.1:inR?.7+.25*Math.sin(t*4+a.i):.12;U.halo.material.opacity=mine?.7:inR?.45+.15*Math.sin(t*4+a.i):.08;
   U.ringM.opacity=inR?.55+.3*Math.sin(t*4):0;U.ring.scale.setScalar(inR?1+.08*Math.sin(t*4):1);g.rotation.z=Math.sin(t*1.3+a.i)*.12}
  for(const p of V2R.btns){const on=BTN.has(p.id),V=p.v2;V.cap.position.y+=((on?6:12)-V.cap.position.y)*Math.min(1,dt*10);V.capM.emissiveIntensity=on?1+.2*Math.sin(t*3):.12;
-  if(V.lit!==on){V.lit=on;V.iconM.map.dispose();V.iconM.map=iconCanvas(p.sym,p.col,on);V.iconM.needsUpdate=true}V.iconM.opacity=1;}
+  if(p.sym&&V.lit!==on){V.lit=on;V.iconM.map.dispose();V.iconM.map=iconCanvas(p.sym,p.col,on);V.iconM.needsUpdate=true}V.iconM.opacity=1;}
  for(const p of V2R.levers){const on=plateActive(p),V=p.v2,want=on?.6:-.6;V.arm.rotation.z+=(want-V.arm.rotation.z)*Math.min(1,dt*10);const near=c&&nearLever(c)===p;V.knob.material.emissiveIntensity=near?.9+.3*Math.sin(t*6):.25}
  for(const R of V2R.roots){const on=condOk(R.r.lit);R.m.emissiveIntensity+=((on?1.1+.25*Math.sin(t*2.2):0)-R.m.emissiveIntensity)*Math.min(1,dt*3);R.m.color.copy(on?new THREE.Color(R.r.col):R.dim)}
  if(V2R.door){const D=V2R.door,on=condOk(LV.exitDoor);D.open+=((on?1:0)-D.open)*Math.min(1,dt*1.6);D.inner.scale.y=Math.max(.001,1-D.open);D.inner.visible=D.open<.995;if(objs.home&&objs.home.userData.light)objs.home.userData.light.intensity=1.2+D.open*3.5}
