@@ -120,12 +120,12 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
  .rotate .rtitle{margin:0;font-family:Fredoka,sans-serif;font-size:min(22vw,92px);line-height:.9;font-weight:700;color:#fff8e8;-webkit-text-stroke:min(1.6vw,7px) #2f5e22;paint-order:stroke fill;text-shadow:0 5px 0 #1f3f17}
  .rotate .rdesc{font-size:17px;font-weight:700;color:#4c7a3a;max-width:30ch;margin-bottom:18px}
  body>*:not(.rotate):not(.splash){visibility:hidden}}
-.splash{position:fixed;inset:0;z-index:10001;background:#2f5e22;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease}
+.splash{position:fixed;inset:0;height:100vh;height:100lvh;z-index:10001;background:#2f5e22;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease}
 .splash.out{opacity:0;pointer-events:none}
 .spbox{position:relative;height:100%;width:100%;overflow:hidden;background:#f4ead0;font-family:Nunito,Fredoka,system-ui,sans-serif}
 @media (orientation:landscape){.spbox{width:auto;aspect-ratio:600/975}.spban{display:none!important}.sptitle{top:5%}.spname{font-size:13vh}.sptag{font-size:2.6vh}}
 .spart{position:absolute;inset:0;width:100%;height:100%}
-.sptitle{position:absolute;left:0;right:0;top:calc(58px + 4%);text-align:center}
+.sptitle{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 6%);text-align:center}
 .spname{font-family:Fredoka,sans-serif;font-weight:700;font-size:min(23vw,10.5vh);line-height:.9;color:#fff8e8;-webkit-text-stroke:min(1.6vw,.75vh) #2f5e22;paint-order:stroke fill;text-shadow:0 .6vh 0 #1f3f17}
 .sptag{margin-top:1.8vh;font-weight:800;font-size:min(4vw,1.9vh);letter-spacing:.14em;color:#2f5e22}
 .sploading{position:absolute;left:0;right:0;bottom:4.5%;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff8e8;font-weight:800;font-size:13px;letter-spacing:.1em;text-shadow:0 1px 3px rgba(0,0,0,.4)}
@@ -249,13 +249,6 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </g>
 <g stroke="#ffffff" stroke-width="2" opacity="0.7" fill="none" stroke-linecap="round"><path d="M440 700 C452 712 456 726 452 740"/><path d="M452 680 C470 690 478 704 478 718"/></g>
 </svg>
-<div class="spban" style="position: absolute; left: 0; top: 0; right: 0; height: 58px; background: #2f5e22; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; box-sizing: border-box; z-index: 3">
-<div style="display: flex; align-items: center; gap: 10px">
-<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><ellipse cx="15" cy="19" rx="9" ry="10" fill="#8fd16f"/><path d="M15 9 C10 3 5 5 5 8 C8 10 12 10 15 9 Z" fill="#c9f2a2"/><path d="M15 9 C20 2 26 4 26 7 C22 10 18 10 15 9 Z" fill="#c9f2a2"/></svg>
-<div style="color: #f4ead0; font-weight: 900; font-size: 15px; letter-spacing: .08em; line-height: 1.1">TWO PHONES<br><span style="font-weight: 700; font-size: 12px; letter-spacing: .12em; color: #c9f2a2">ONE ADVENTURE</span></div>
-</div>
-<div style="color: #f4ead0; font-weight: 800; font-size: 11px; letter-spacing: .1em; text-align: right; line-height: 1.35">ONLINE CO-OP<br>FOR TWO PLAYERS</div>
-</div>
 <div class="sptitle"><div class="spname">Little<br>Roots</div><div class="sptag">TWO SPROUTS · ONE VINE</div></div>
 <div class="sploading"><div class="spbar"><i></i></div><span>Loading…</span></div>
 </div></div>
