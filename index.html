@@ -1100,13 +1100,13 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
   {x:525,y:1000,w:535,h:300,k:'ground'},
   {x:720,y:760,w:140,h:16,k:'twig',oneway:true},
   {x:990,y:620,w:120,h:16,k:'twig',oneway:true},
-  {id:'lbr',x:640,y:736,w:120,h:14,k:'branch2',mv:{pos:[[640,736],[740,466]],when:'l:L1',show:'b:sun@3.1',drop:1,ghost:true,rate:1.4}},
+  {id:'lbr',x:640,y:736,w:120,h:14,k:'branch2',mv:{pos:[[640,736],[740,466]],when:'l:L1',show:'b:sun@5',drop:1,ghost:true,rate:1.4}},
   {id:'stair',x:900,y:710,w:80,h:14,k:'twig',oneway:true,mv:{pos:[[900,710],[900,710]],show:'b:leaf'}},
   // B: flooded ravine
   {id:'fl1',x:1272,y:915,w:4,h:4,k:'none',mv:{pos:[[1270,913],[1173,798]],when:'p:pp1',ghost:true,rate:1.1}},
   {x:1060,y:1240,w:230,h:60,k:'bed'},
   {x:-500,y:-500,w:1,h:1,k:'none'},
-  {id:'bridge',x:1060,y:1000,w:230,h:24,k:'log',mv:{pos:[[1060,1120],[1060,1000]],when:'b:sun',show:'b:sun',rate:.45}},
+  {id:'bridge',x:1060,y:1000,w:230,h:24,k:'log',mv:{pos:[[1060,1120],[1060,1000]],when:'b:sun@1.8',show:'b:sun@1.8',rate:.45}},
   // C: hollow tree
   {x:1290,y:1000,w:1110,h:300,k:'ground'},
   {x:2000,y:950,w:40,h:50,k:'stump'},
@@ -1138,7 +1138,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
  anchors:[
   {x:390,y:760},                       // 0 learn-to-swing over the pond
   {x:700,y:740,on:'lbr'},                // 1 the Leaf branch (moves with the lever)
-  {x:1272,y:915,on:'fl1'},                // 2 low leaf by the far edge (moves while the stone is held)
+  {x:1272,y:915,on:'fl1',show:'!b:sun@1.2',poof:1},                // 2 low leaf by the far edge (moves while the stone is held)
   {x:1150,y:900,show:false},           // 3 (removed)
   {x:1480,y:830,show:false},           // 4 (removed: ground now)
   {x:1880,y:790},                       // 5 hollow tree: low
@@ -1153,7 +1153,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
  plates:[
   {id:'L1',x:822,y:760,w:34,lever:true},
   {id:'leaf',x:1030,y:620,w:46,btn:true,col:'#79c552',sym:'leaf'},
-  {id:'pp1',x:1330,y:1000,w:44},
+  {id:'pp1',x:1330,y:1000,w:44,hide:'b:sun@1.2'},
   {id:'sun',x:2260,y:465,w:46,btn:true,col:'#f2c447',sym:'sun'},
   {id:'pp2',x:3030,y:1000,w:44},
   {id:'ferry',x:3808,y:1000,w:46,btn:true,col:'#c9a36a',sym:'raft'},
@@ -1161,7 +1161,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
   {id:'L2',x:4250,y:760,w:34,lever:true},
   {id:'drop',x:4500,y:600,w:46,btn:true,col:'#5bb8e8',sym:'drop'}],
  roots:[],
- pans:{sun:[[1175,960],[760,780]],leaf:[[2860,820],[3230,860]],ferry:[[3420,960]],drop:[[4640,760],[4795,700]],L1:[[790,600]],L2:[[4170,760]]},
+ pans:{sun:[[1220,960,4.1],[760,780]],leaf:[[2860,820],[3230,860]],ferry:[[3420,960]],drop:[[4640,760],[4795,700]],L1:[[790,600]],L2:[[4170,760]]},
  locks:{x:4795,y:620,list:['sun','leaf','drop'],delay:{drop:3.1}},
  goal:{x:4840,w:130,y:1000},
  signs:[{x:190,t:'Tap a glowing leaf to shoot your vine. Jump first to swing!'},{x:760,t:'Shoot from the ground and stand still: your vine pulls tight so your partner can walk or climb it.'}],
@@ -1249,7 +1249,7 @@ function condOk(c){if(c==null||c===true)return true;if(Array.isArray(c))return c
  if(c[0]==='!')return !condOk(c.slice(1));const i=c.indexOf(':'),k=c.slice(0,i),id=c.slice(i+1);
  if(k==='b'){const j=id.indexOf('@');if(j<0)return BTN.has(id);const bid=id.slice(0,j);return BTN.has(bid)&&(v2Now()-(btnT[bid]??-1e9))>=+id.slice(j+1)}
  if(k==='x'){const n=+id,ok=q=>q&&q.x+SW/2>=n;return ok(me)&&(!partnerHere()||ok(them))}
- if(k==='p'){const p=plates.find(q=>q.id===id);return !!p&&pressed(p)}
+ if(k==='p'){const p=plates.find(q=>q.id===id);return !!p&&!(p.hide&&condOk(p.hide))&&pressed(p)}
  if(k==='l'){const p=plates.find(q=>q.id===id);return !!p&&plateActive(p)}
  return false}
 function v2Load(d){
@@ -1393,7 +1393,7 @@ function v2Act(R,a,s,K,cx,steer){const q=s?Q[s.role]:null,fail=()=>{R.failed=tru
 
 function v2Pan(id){if(demo||!LV.pans||!LV.pans[id])return;const c=mode==='local'?active:me,pts=LV.pans[id];
  const near=pts.every(P=>Math.hypot(P[0]-(c.x+SW/2),P[1]-c.y)<320);CINE={pts,i:0,t:0,wait:.2,dur:near?1.3:2.3}}
-function v2Cine(dt){if(!CINE)return;if(CINE.wait>0){CINE.wait-=dt;return}CINE.t+=dt;if(CINE.t>=CINE.dur){CINE.t=0;CINE.i++;if(CINE.i>=CINE.pts.length)CINE=null}}
+function v2Cine(dt){if(!CINE)return;if(CINE.wait>0){CINE.wait-=dt;return}CINE.t+=dt;if(CINE.t>=(CINE.pts[CINE.i][2]||CINE.dur)){CINE.t=0;CINE.i++;if(CINE.i>=CINE.pts.length)CINE=null}}
 
 loadLevelData('1-1');
 const COL={pip:{body:'#8fd16f',dark:'#4c9339',leaf:'#c9f2a2',name:'Pip'},bea:{body:'#f4a3bf',dark:'#bd5d7e',leaf:'#ffd9e6',name:'Bea'}};
@@ -2307,7 +2307,8 @@ function iconCanvas(sym,col,lit){const c=document.createElement('canvas');c.widt
  else if(sym==='drop'){q.beginPath();q.moveTo(0,-44);q.bezierCurveTo(10,-22,34,2,34,16);q.arc(0,16,34,0,Math.PI);q.bezierCurveTo(-34,2,-10,-22,0,-44);q.fill()}
  else if(sym==='raft'){for(let k=-2;k<=2;k++){q.fillRect(k*15-6,-10,12,36)}q.fillRect(-36,-2,72,8)}
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
-var V2R;
+var V2R,POOFS=[];
+function poof(x,y){const g=new THREE.Group();g.position.set(x,-y,10);const parts=[];for(let k=0;k<12;k++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:dotT,color:k%3?'#fffbe8':'#cfe9a8',transparent:true,depthWrite:false,opacity:.9}));const a=k/12*6.283;sp.userData={vx:Math.cos(a)*(40+r2()*40),vy:Math.sin(a)*(40+r2()*40)+30};sp.scale.setScalar(18+r2()*12);g.add(sp);parts.push(sp)}LG.add(g);POOFS.push({g,parts,t0:t})}
 function groundBelow(x,y){let gy=WH;for(const b of solids)if(!b.mv&&!b.oneway&&x>=b.x&&x<=b.x+b.w&&b.y>=y&&b.y<gy)gy=b.y;return gy}
 function anchorMesh(a){const g=new THREE.Group();
  const glowM=new THREE.MeshStandardMaterial({color:'#bfe86a',roughness:.5,emissive:'#d4ff6a',emissiveIntensity:.25,side:THREE.DoubleSide});
@@ -2357,11 +2358,13 @@ function buildV2(){V2R={anchors:[],btns:[],levers:[],movers:[],roots:[],locks:[]
  if(LV.locks){const L=LV.locks,g=new THREE.Group();g.position.set(L.x,-L.y,24);const bd=new THREE.Mesh(new THREE.BoxGeometry(56,L.list.length*50+16,8),M.bark);bd.position.y=-(L.list.length*50+16)/2+8;g.add(bd);
   L.list.forEach((id,i)=>{const p=plates.find(q=>q.id===id);const sm=new THREE.SpriteMaterial({map:iconCanvas(p.sym,p.col,false),transparent:true,depthWrite:false}),sp=new THREE.Sprite(sm);sp.scale.set(40,40,1);sp.position.set(0,-24-i*50,6);g.add(sp);V2R.locks.push({id,p,sm,lit:false})});LG.add(shade(g))}}
 function renderV2(dt){const c=!playing?null:mode==='local'?active:me;
+ for(let i=POOFS.length-1;i>=0;i--){const P=POOFS[i],u=(t-P.t0)/.7;if(u>=1){LG.remove(P.g);POOFS.splice(i,1);continue}for(const sp of P.parts){sp.position.set(sp.userData.vx*u,sp.userData.vy*u,0);sp.material.opacity=.9*(1-u);sp.scale.setScalar((18+u*26))}}
+ for(const p of plates)if(p.hide&&p.obj){const gone=condOk(p.hide);if(gone&&p.obj.visible!==false&&p.wasVis){poof(p.x+p.w/2,p.y-8)}p.wasVis=!gone;p.obj.visible=!gone}
  for(const b of solids)if(b.mv){if(b.grow){const G2=b.grow,len=Math.abs(G2.left?G2.root-b.x:b.x+b.w-G2.root),k=clamp(len/b.w,0,1);G2.pivot.scale.set(Math.max(.001,k),1,1);G2.pivot.visible=k>.02&&b.shown;continue}
   if(!b.obj)continue;if(b.mv.drop){if(b.shown&&!b.wasShown)b.dropT=t;b.wasShown=b.shown;const u=b.dropT!=null?clamp((t-b.dropT)/1.1,0,1):1,e=1-Math.pow(1-u,3);b.dropOff=(1-e)*320+Math.sin(u*Math.PI)*0}else b.dropOff=0;
   if(b.objBase){b.obj.position.set(b.objBase.x+(b.x-b.bx),b.objBase.y-(b.y-b.by)+b.dropOff,b.objBase.z)}else b.obj.position.set(b.x,-b.y+b.dropOff,0);
   const vis=b.shown;if(b.k==='twig'||b.k==='log'){if(vis&&!b.obj.visible){b.popT=t}b.obj.visible=vis;if(vis&&b.popT&&t-b.popT<.5){const e=(t-b.popT)/.5;b.obj.scale.set(1,1,1);}}else b.obj.visible=vis}
- for(const a of V2R.anchors){const g=a.obj,U=g.userData,mo=a.on?solids.find(q=>q.id===a.on):null;g.position.set(a.x,-a.y+(mo&&mo.dropOff||0),6);const show=a.vis;g.visible=show;if(!show)continue;
+ for(const a of V2R.anchors){const g=a.obj,U=g.userData,mo=a.on?solids.find(q=>q.id===a.on):null;g.position.set(a.x,-a.y+(mo&&mo.dropOff||0),6);const show=a.vis;if(a.poof&&a.wasVis&&!show)poof(a.x,a.y);a.wasVis=show;g.visible=show;if(!show)continue;
   const inR=c&&c.hk!==a.i&&Math.hypot(a.x-(c.x+SW/2),a.y-(c.y+SH/2))<=V2.R,mine=c&&c.hk===a.i;
   U.glowM.emissiveIntensity=mine?1.1:inR?.7+.25*Math.sin(t*4+a.i):.12;U.halo.material.opacity=mine?.7:inR?.45+.15*Math.sin(t*4+a.i):.08;
   U.ringM.opacity=inR?.55+.3*Math.sin(t*4):0;U.ring.scale.setScalar(inR?1+.08*Math.sin(t*4):1);g.rotation.z=Math.sin(t*1.3+a.i)*.12}
