@@ -1169,7 +1169,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5700,H:1300,
  exitDoor:'b:drop@3.1',
  goal:{x:4840,w:130,y:1000},
  signs:[{x:190,t:'Tap a glowing leaf to shoot your vine. Jump first to swing!'},{x:760,t:'Shoot from the ground and stand still: your vine pulls tight so your partner can walk or climb it.'}],
- decor:[{k:'stem',x:3960,y:1000,top:800},{k:'hollow',x:2140,y:1000,r:330,h:1500,hw:440,hh:640}],
+ decor:[{k:'stem',x:3960,y:-600,top:800,down:1},{k:'hollow',x:2140,y:1000,r:330,h:1500,hw:440,hh:640}],
  cps:[[100,140,972]],
  sec:[0],
  puzzles:[
@@ -2353,7 +2353,7 @@ function buildV2(){V2R={anchors:[],btns:[],levers:[],movers:[],roots:[],locks:[]
   else if(b.k==='raft'){o=new THREE.Group();for(let k=0;k<5;k++){const lg=new THREE.Mesh(uvScale(new THREE.CylinderGeometry(b.h/2,b.h/2,60,10),1,1),M.bark);lg.rotation.x=Math.PI/2;lg.position.set(10+k*20,-b.h/2,0);o.add(lg)}const cr=new THREE.Mesh(new THREE.BoxGeometry(b.w,4,8),M.rope);cr.position.set(b.w/2,-2,24);o.add(cr,cr.clone());o.children[o.children.length-1].position.z=-24;shade(o)}
   if(o){o.position.set(b.x,-b.y,0);LG.add(o);b.obj=o}
   else if(b.obj){b.objBase=b.obj.position.clone()}}
- for(const d of (LV.decor||[])){if(d.k==='stem'){const pts=[];for(let k=0;k<=10;k++){const f=k/10;pts.push(new THREE.Vector3(d.x+Math.sin(f*4)*3,-(d.y-(d.y-d.top)*f),-4))}const st=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),30,3,8),vineM());const cap=new THREE.Mesh(new THREE.CircleGeometry(3,10),new THREE.MeshStandardMaterial({color:'#b9d98a'}));cap.rotation.x=-Math.PI/2;cap.position.set(d.x+Math.sin(4)*3,-d.top,-4);LG.add(st,cap);continue}if(d.k==='hollow'){const g=new THREE.Group();const tr=new THREE.Mesh(uvScale(new THREE.CylinderGeometry(d.r,d.r*1.15,d.h,40,1,true),5,6),M.bark);tr.position.set(d.x,-(d.y-d.h/2),-d.r-60);g.add(tr);
+ for(const d of (LV.decor||[])){if(d.k==='stem'){const pts=[];for(let k=0;k<=10;k++){const f=k/10;pts.push(new THREE.Vector3(d.x+Math.sin(f*4)*3,-(d.y-(d.y-d.top)*f),-4))}const st=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),30,3,8),vineM());const cap=new THREE.Mesh(new THREE.CircleGeometry(3,10),new THREE.MeshStandardMaterial({color:'#b9d98a'}));cap.rotation.x=d.down?Math.PI/2:-Math.PI/2;cap.position.set(d.x+Math.sin(4)*3,-d.top,-4);LG.add(st,cap);continue}if(d.k==='hollow'){const g=new THREE.Group();const tr=new THREE.Mesh(uvScale(new THREE.CylinderGeometry(d.r,d.r*1.15,d.h,40,1,true),5,6),M.bark);tr.position.set(d.x,-(d.y-d.h/2),-d.r-60);g.add(tr);
    const c=document.createElement('canvas');c.width=256;c.height=512;{const q=c.getContext('2d'),gr=q.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#2a1d12');gr.addColorStop(1,'#120c07');q.fillStyle=gr;q.beginPath();q.moveTo(20,512);q.lineTo(20,150);q.bezierCurveTo(30,20,226,20,236,150);q.lineTo(236,512);q.fill()}
    const ht=new THREE.CanvasTexture(c);ht.colorSpace=THREE.SRGBColorSpace;const hole=new THREE.Mesh(new THREE.PlaneGeometry(d.hw,d.hh),new THREE.MeshBasicMaterial({map:ht,transparent:true,depthWrite:false}));hole.position.set(d.x,-(d.y-d.hh/2),-58);g.add(hole);
    for(const a of[-1.4,-1,1,1.4]){const rt=new THREE.Mesh(new THREE.ConeGeometry(40,260,8),M.bark);rt.position.set(d.x+Math.sin(a)*d.r*1.1,-d.y+30,-d.r-60+Math.cos(a)*d.r*.9);rt.rotation.z=-Math.sin(a)*1.2;rt.rotation.x=Math.cos(a)*1.2;g.add(rt)}LG.add(shade(g))}}
