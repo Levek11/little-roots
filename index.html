@@ -1252,9 +1252,9 @@ function step2(s,o,dt){
    if(g.walk&&(t>1.02||t<-.02)){s.onv=null;s.g=false;s.vx=dir*SPEED*.6;s.vy=0;s.offT=.25}
    else{t=clamp(t,0,1);const [px,py]=segPt(g,t),nx=px-SW/2,ny=g.walk?py-SH:py-SH/2;
     s.x=nx;s.y=ny;s.onv.t=t;s.vx=0;s.vy=0;s.g=g.walk;s.onv.walk=g.walk;return}}}}
- const sw=s.hk>=0&&s.vm==='s';
+ let sw=s.hk>=0&&s.vm==='s';
  if(s.g)s.vx=approach(s.vx,dir*SPEED,2400*dt);else if(!sw)s.vx=approach(s.vx,dir*SPEED,1300*dt);
- if(q.j){q.j=0;if(s.g){s.vy=-J2();s.g=false}else if(sw){v2Release(s);s.offT=.15}}
+ if(q.j){q.j=0;if(s.g){s.vy=-J2();s.g=false}else if(sw){v2Release(s);s.offT=.15;sw=false}}
  s.vy=Math.min(s.vy+G*dt,1300);
  if(sw){const a=HOOKS[s.hk],cx=s.x+SW/2,cy=s.y+SH/2,dx=cx-a.x,dy=cy-a.y,d=Math.hypot(dx,dy)||1,ang=Math.atan2(dx,dy),L=s.hL,vmax=Math.sqrt(2*G*L*(1-Math.cos(V2.maxAng)));
   if(dir&&dy>0&&Math.abs(ang)<V2.maxAng-.2&&Math.hypot(s.vx,s.vy)<vmax){let tx=dy/d,ty=-dx/d;if(tx*dir<0){tx=-tx;ty=-ty}const mv=s.vx*tx+s.vy*ty;if(mv>-40){s.vx+=tx*PUMP*dt;s.vy+=ty*PUMP*dt}}}
@@ -1263,7 +1263,7 @@ function step2(s,o,dt){
  s.x+=s.vx*dt;for(const b of solids)if(solidOn(b)&&ov(s,b)){if(!b.mv&&s.y+SH-b.y<=(wasG?10:22)&&!blocked2(s.x,b.y-SH)){s.y=b.y-SH;if(s.vy>0)s.vy=0;continue}if(s.vx>0)s.x=b.x-SW;else if(s.vx<0)s.x=b.x+b.w;s.vx=0}
  s.g=false;const pb=s.y+SH;s.y+=s.vy*dt;
  for(const b of solids)if(!b.broken&&!b.off&&ov(s,b)&&(!b.oneway||(s.vy>0&&pb<=b.y+1))){if(s.vy>0){s.y=b.y-SH;s.vy=0;s.g=true}else if(s.vy<0){s.y=b.y+b.h;s.vy=0}}
- if(sw){const a=HOOKS[s.hk],cx=s.x+SW/2,cy=s.y+SH/2,dx=cx-a.x,dy=cy-a.y,d=Math.hypot(dx,dy)||1;
+ if(sw&&s.hk>=0&&HOOKS[s.hk]){const a=HOOKS[s.hk],cx=s.x+SW/2,cy=s.y+SH/2,dx=cx-a.x,dy=cy-a.y,d=Math.hypot(dx,dy)||1;
   if(d>=s.hL-.5){const nx=dx/d,ny=dy/d,ex=Math.max(0,d-s.hL);s.x-=nx*ex;s.y-=ny*ex;const vr=s.vx*nx+s.vy*ny;if(vr>0){s.vx-=nx*vr;s.vy-=ny*vr}pushOut2(s);
    const ca=ny,cap=Math.sqrt(Math.max(0,2*G*s.hL*(ca-Math.cos(V2.maxAng)))),sp2=Math.hypot(s.vx,s.vy);if(sp2>cap+1&&!s.g){const k=(cap+1)/sp2;s.vx*=k;s.vy*=k}}}
  if(!s.g&&groundUnder2(s)&&s.vy>=0)s.g=true;
@@ -2484,7 +2484,7 @@ function frame(now){
   if(cut){acc=0;for(const r of['pip','bea']){KB[r]={};Q[r].j=0;Q[r].r=0;Q[r].k=0}}
   while(acc>=1/120){const h=1/120;acc-=h;
    if(demo){demo.tick(h);if(demo.done){const ok=!demo.failed;stopDemo(ok?'That\u2019s how! Your turn.':'');break}}
-   if(LV.v2){if(mode==='local'){step2(me,them,h);step2(them,me,h)}else step2(me,partnerHere()?them:null,h);world2(h)}
+   if(LV.v2){try{if(mode==='local'){step2(me,them,h);step2(them,me,h)}else step2(me,partnerHere()?them:null,h);world2(h)}catch(e){console.error(e);for(const s of[me,them])if(s&&!isFinite(s.x+s.y)){s.x=CP[0][0];s.y=CPY[0];s.vx=s.vy=0;s.hk=-1;s.onv=null}}}
    else{if(mode==='local'){step(me,them,h);step(them,me,h)}else step(me,partnerHere()?them:null,h);world(h)}}
   const cs=currentSec();if(cs>lastSec)lastSec=cs;
   if(!done&&!demo&&!LV.hub&&partnerHere()){const inG=s=>s.x+SW/2>goal.x+5&&s.x+SW/2<goal.x+goal.w-5&&s.y+SH<=goal.y+8;if(inG(me)&&inG(them))levelComplete()}
