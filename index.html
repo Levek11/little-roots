@@ -1044,7 +1044,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
   {id:'ibr',x:1140,y:894,w:100,h:12,k:'branch2',mv:{pos:[[1240,894],[1140,894]],when:'p:pp1',ghost:true,grow:1,rate:1.6}},
   {id:'bridge',x:1060,y:1000,w:500,h:24,k:'log',mv:{pos:[[1060,1120],[1060,1000]],when:'b:sun',show:'b:sun',rate:.45}},
   // C: hollow tree
-  {x:1560,y:1000,w:1000,h:300,k:'ground'},
+  {x:1560,y:1000,w:840,h:300,k:'ground'},
   {x:2000,y:950,w:40,h:50,k:'stump'},
   {x:2040,y:900,w:80,h:16,k:'twig',oneway:true},
   {x:2100,y:690,w:160,h:16,k:'twig',oneway:true},
@@ -1052,7 +1052,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
   {x:2120,y:540,w:70,h:16,k:'twig',oneway:true},
   {x:2190,y:465,w:150,h:16,k:'twig',oneway:true},
   // D: connecting platforms
-  {x:2560,y:1240,w:160,h:60,k:'bed'},
+  {x:2400,y:1240,w:320,h:60,k:'bed'},
   {x:2720,y:1000,w:390,h:300,k:'ground'},
   {id:'gateE',x:2860,y:300,w:30,h:700,k:'gate2',mv:{pos:[[2860,300],[2860,1000]],when:'b:leaf',rate:.5}},
   // E: moving canopy
@@ -1070,7 +1070,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
   {id:'walkway',x:4590,y:720,w:80,h:14,k:'twig',oneway:true,mv:{pos:[[4590,720],[4590,720]],show:'b:drop'}},
   {id:'walkway2',x:4650,y:850,w:80,h:14,k:'twig',oneway:true,mv:{pos:[[4650,850],[4650,850]],show:'b:drop'}},
   {id:'gateX',x:4780,y:300,w:30,h:700,k:'gate2',mv:{pos:[[4780,300],[4780,1000]],when:['b:sun','b:leaf','b:drop'],rate:.4}}],
- water:[{x:300,y:1040,w:180,h:200},{x:1060,y:1040,w:500,h:200},{x:2560,y:1040,w:160,h:200},{x:3110,y:1040,w:690,h:200}],
+ water:[{x:300,y:1040,w:180,h:200},{x:1060,y:1040,w:500,h:200},{x:2400,y:1040,w:320,h:200},{x:3110,y:1040,w:690,h:200}],
  anchors:[
   {x:390,y:860},                       // 0 learn-to-swing over the pond
   {x:700,y:740,on:'lbr'},                // 1 the Leaf branch (moves with the lever)
@@ -1080,7 +1080,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
   {x:1880,y:790},                       // 5 hollow tree: low
   {x:1880,y:540},                       // 6 hollow tree: high
   {x:2060,y:850},                       // 7 hollow tree: by the ledge
-  {x:2640,y:860},                       // 8 connecting pond
+  {x:2580,y:790},                       // 8 connecting pond
   {x:3156,y:796,on:'m1'},              // 9 moving branch 1
   {x:3336,y:796,on:'m2'},              // 10 moving branch 2
   {x:3960,y:660,on:'a5b',show:'p:pp3'},// 11 grows out while the lower stone is held
@@ -1096,10 +1096,8 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
   {id:'pp3',x:3880,y:1000,w:44},
   {id:'L2',x:4250,y:760,w:34,lever:true},
   {id:'drop',x:4500,y:600,w:46,btn:true,col:'#5bb8e8',sym:'drop'}],
- roots:[
-  {col:'#f2c447',lit:'b:sun',pts:[[600,1000],[900,1000],[1060,1000],[1560,1000],[1900,1000],[2200,1000],[2290,465]]},
-  {col:'#79c552',lit:'b:leaf',pts:[[1053,620],[1075,1000],[1560,1000],[2560,1000],[2720,1000],[2875,1000]]},
-  {col:'#5bb8e8',lit:'b:drop',pts:[[4523,600],[4600,1000],[4795,1000]]}],
+ roots:[],
+ pans:{sun:[[1310,960],[760,800]],leaf:[[2860,820],[3230,860]],ferry:[[3420,960]],drop:[[4640,760],[4795,700]],L1:[[790,600]],L2:[[4170,760]]},
  locks:{x:4795,y:620,list:['sun','leaf','drop']},
  goal:{x:4840,w:130,y:1000},
  signs:[{x:190,t:'Tap a glowing leaf to shoot your vine. Jump first to swing!'},{x:760,t:'Shoot from the ground and stand still: your vine pulls tight so your partner can climb it.'}],
@@ -1130,10 +1128,10 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
     {say:'Bea pulls the lever. The vine lifts Pip up high!',do:'walk',w:'B',x:839},{do:'use',w:'B'},{do:'wait',t:1.6},{say:'Pip swings over to the leaf button.',do:'vswing',w:'P',x:1050,rel:1000,y:620,apex:1},{do:'walk',w:'P',x:1053},{do:'waitc',c:'b:leaf'}]},
   {name:'The Moving Canopy',done:'x:3800',btn:['sun','leaf'],at:{pip:[3052,1000],bea:[3095,1000]},
    hints:['Two branches move over the water. The second one only moves while someone stands on the stone.','Ride the first branch, then grab the second one when it comes close.','One holds the stone. The other rides both branches across and presses the button on the far bank. It starts a raft for the one left behind.'],
-   solve:[{say:'Head right, past the hollow tree.',do:'both',x:[2530,2545],j:[[1975,1998]],max:30,unless:'x:2720'},{do:'vine',w:'P',a:8,jump:1,unless:'xs:P:2720'},{do:'vswing',w:'P',x:2770,rel:2700,y:1000,unless:'xs:P:2720'},{do:'vine',w:'B',a:8,jump:1,unless:'xs:B:2720'},{do:'vswing',w:'B',x:2790,rel:2700,y:1000,unless:'xs:B:2720'},
+   solve:[{say:'Head right, past the hollow tree.',do:'both',x:[2370,2385],j:[[1975,1998]],max:30,unless:'x:2720'},{do:'vine',w:'P',a:8,jump:1,dir:1,unless:'xs:P:2720'},{do:'vswing',w:'P',x:2760,rel:2700,y:1000,apex:1,unless:'xs:P:2720'},{do:'vine',w:'B',a:8,jump:1,dir:1,unless:'xs:B:2720'},{do:'vswing',w:'B',x:2780,rel:2700,y:1000,apex:1,unless:'xs:B:2720'},
     {say:'Pip holds the stone. The second branch starts moving.',do:'walk',w:'P',x:3052},{do:'walk',w:'B',x:3095},
     {say:'Bea catches the first moving branch…',do:'waitc',c:'near:B:9:228'},{do:'vine',w:'B',a:9,jump:1},
-    {say:'…and grabs the second one when it comes close.',do:'chain',w:'B',a:10,r:150,vx:1},{do:'waitc',c:'ax:10:3600'},{do:'vswing',w:'B',x:3860,rel:3660,y:1000},
+    {say:'…and grabs the second one when it comes close.',do:'chain',w:'B',a:10,r:170,rmin:110,vx:1,c:'axv:10:1:3460',max:30},{do:'waitc',c:'ax:10:3600'},{do:'vswing',w:'B',x:3860,rel:3660,y:1000},
     {say:'Bea presses the raft button.',do:'walk',w:'B',x:3873},{do:'waitc',c:'b:ferry'},
     {say:'Pip rides the raft across.',do:'walk',w:'P',x:3085},{do:'waitc',c:'mx:raft:3125',max:20},{do:'walk',w:'P',x:3160},{do:'waitc',c:'mx:raft:3690',max:20},{do:'walk',w:'P',x:3830}]},
   {name:'The Twin Pathways',done:'b:drop',btn:['sun','leaf','ferry'],at:{pip:[3900,1000],bea:[3950,1000]},
@@ -1151,7 +1149,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
 const levelId=(e,n)=>(e+1)+'-'+(n+1);
 const BRANCH_Y=k=>2060-k*425,fogFor=e=>BRANCH_Y(e)-110;
 let hubFog=-1e9,cut=null,pendingReveal=null;
-const veiled=b=>LV&&LV.hub&&b.y<hubFog+30&&!(b.k==='branch');
+const veiled=b=>LV&&LV.hub&&b.y<hubFog+106&&!(b.k==='branch');
 /* ---------- the big tree (interactive menu) ---------- */
 const HUBPADS=[];
 (function(){const S=[{x:0,y:2400,w:2700,h:120,k:'ground'}],signs=[{x:600,y:2400,t:'Climb the tree together. Each branch leads somewhere new.'}];
@@ -1185,7 +1183,7 @@ function loadLevelData(id){const d=LEVELS[id];LV=d;curId=id;WW=d.W;WH=d.H;
  if(d.v2){HINTS=d.puzzles.map(p=>p.hints);d.solve=d.puzzles.map(p=>p.solve);v2Load(d)}else{MOV=[];BTN=new Set()}}
 /* ---------- v2 mechanics: free sprouts, vines shot to leaf anchors ---------- */
 const V2={R:260,climbV:150,walkV:170,maxAng:1.31,grab:13},J2=()=>Math.sqrt(2*G*BASE_JUMPH);
-var MOV=[],BTN=new Set(),btnFx={},zoomOut=false,btnSeen=0;
+var CINE=null,MOV=[],BTN=new Set(),btnFx={},zoomOut=false,btnSeen=0;
 const isV2=()=>!!(LV&&LV.v2);
 function condOk(c){if(c==null||c===true)return true;if(Array.isArray(c))return c.every(condOk);if(c&&typeof c==='object'&&c.any)return c.any.some(condOk);if(typeof c!=='string')return !!c;
  if(c[0]==='!')return !condOk(c.slice(1));const i=c.indexOf(':'),k=c.slice(0,i),id=c.slice(i+1);
@@ -1210,7 +1208,7 @@ function v2Movers(dt,snap){
   else{const tg=condOk(M.when)?1:0;m.o=snap?tg:approach(m.o,tg,(M.rate||1)*dt)}
   const [nx,ny]=moverTarget(m);m.x=nx;m.y=ny;const dx=m.x-px,dy=m.y-py;m.moved=Math.abs(dx)+Math.abs(dy)>.01;
   if(!snap&&m.moved&&!m.off)for(const s of locals){if(!s||s.onv)continue;if(s.x+SW>m.x+1&&s.x<m.x+m.w-1&&Math.abs(s.y+SH-py)<3){s.x+=dx;s.y+=dy;if(dy<0)s.vy=Math.min(s.vy,0)}}}
- for(const a of HOOKS){const m=a.on?MOV.find(q=>q.id===a.on):null;if(m){const ox=a.x,oy=a.y;a.x=m.x+a.ox;a.y=m.y+a.oy;a.vis=m.shown&&condOk(a.show);
+ for(const a of HOOKS){const m=a.on?MOV.find(q=>q.id===a.on):null;if(m){const ox=a.x,oy=a.y;if(!snap)a.vxs=(a.x-(a.px??a.x));a.px=a.x;a.x=m.x+a.ox;a.y=m.y+a.oy;a.vis=m.shown&&condOk(a.show);
    if(a.slip&&!snap&&(Math.abs(a.x-ox)+Math.abs(a.y-oy)>.01))for(const s of [me,them])if(s&&s.hk===a.i)v2Release(s)}
   else a.vis=condOk(a.show)}}
 const solidOn=b=>!b.oneway&&!b.broken&&!b.off&&!veiled(b);
@@ -1226,12 +1224,16 @@ function v2Attach(s,i){const a=HOOKS[i];if(!a||!a.vis)return false;const cx=s.x+
  const grounded=s.g&&!s.onv&&!!groundUnder2(s);s.hk=i;s.hL=Math.max(24,d);s.vm=grounded?'t':'s';s.onv=null;if(grounded){s.vx=0;s.vy=0}return true}
 function v2Release(s){if(!s)return;s.hk=-1;s.vm=null}
 function nearLever(s){const cx=s.x+SW/2;let best=null,bd=40;for(const p of plates)if(p.lever){const d=Math.abs(cx-(p.x+p.w/2));if(d<bd&&Math.abs(s.y+SH-p.y)<30){bd=d;best=p}}return best}
-function v2Use(s){const p=nearLever(s);if(p){p.cnt[s.role]++;p.flip=performance.now()}}
+function v2Use(s){const p=nearLever(s);if(p){p.cnt[s.role]++;p.flip=performance.now();if(plateActive(p))v2Pan(p.id)}}
 function v2Respawn(s){const wet=inWater(s);if(wet)s.splashFx={x:s.x+SW/2,y:(WATER.find(w=>s.x+SW/2>w.x&&s.x+SW/2<w.x+w.w)||{y:s.y}).y,t:performance.now()};
  s.splash=(s.splash||0)+1;s.respawnFx=performance.now();v2Release(s);s.onv=null;
- const sf=s.safe||{x:CP[0][s.role==='pip'?0:1],y:CPY[0]};s.x=sf.x;s.y=sf.y;s.vx=s.vy=0;s.g=true}
+ s.vx=s.vy=0;s.dead={t:0,phase:0}}
+function v2Dead(s,dt){const D=s.dead,q=Q[s.role];q.j=0;q.v=null;q.k=0;q.r=0;D.t+=dt;
+ if(D.phase===0){s.vx=s.vy=0;if(D.t>=.55){const sf=s.safe||{x:CP[0][s.role==='pip'?0:1],y:CPY[0]};D.sf=sf;s.x=sf.x;s.y=sf.y-70;s.vy=0;s.g=false;D.phase=1}return}
+ s.vy=Math.min(s.vy+G*.45*dt,240);s.y+=s.vy*dt;if(s.y>=D.sf.y||D.t>2.5){s.y=D.sf.y;s.vy=0;s.g=true;s.dead=null}}
 function step2(s,o,dt){
- const h=hold(s.role),q=Q[s.role];
+ if(s.dead){v2Dead(s,dt);return}
+ let h=hold(s.role);const q=Q[s.role];if(CINE&&!demo){h={};q.j=0;q.v=null;q.k=0;q.r=0}
  if(q.v!=null){const v=q.v;q.v=null;if(v<0)v2Release(s);else{if(s.hk===v)v2Release(s);else{const had=s.hk;if(!v2Attach(s,v)&&had>=0){}}}}
  if(q.r){q.r=0;v2Use(s)}
  if(q.k){q.k=0;if(s.hk>=0)v2Release(s)}
@@ -1279,13 +1281,14 @@ function step2(s,o,dt){
 }
 function pushOut2(s){for(const b of solids)if(solidOn(b)&&ov(s,b)){const l=s.x+SW-b.x,r=b.x+b.w-s.x,u=s.y+SH-b.y,d=b.y+b.h-s.y,m=Math.min(l,r,u,d);
  if(m===u){s.y=b.y-SH;if(s.vy>0)s.vy=0;s.g=true}else if(m===d){s.y=b.y+b.h;if(s.vy<0)s.vy=0}else if(m===l){s.x=b.x-SW;if(s.vx>0)s.vx=0}else{s.x=b.x+b.w;if(s.vx<0)s.vx=0}}}
-function v2Safe(s){if(!s.g||s.onv)return;const b=groundUnder2(s);if(!b||b.mv||b.k==='lily'||b.nosafe)return;if(inWater(s))return;s.safe={x:s.x,y:s.y}}
+function v2Safe(s){if(!s.g||s.onv)return;const b=groundUnder2(s);if(!b||b.mv||b.k==='lily'||b.nosafe)return;if(inWater(s))return;const x=b.w>=SW+20?clamp(s.x,b.x+10,b.x+b.w-SW-10):s.x;s.safe={x,y:s.y}}
 function world2(dt){
  v2Movers(dt,false);
- for(const p of plates){if(p.btn&&!BTN.has(p.id)&&pressed(p)){BTN.add(p.id);btnFx[p.id]=performance.now();if(typeof onButton==='function')onButton(p.id)}}
+ v2Cine(dt);
+ for(const p of plates){if(p.btn&&!BTN.has(p.id)&&pressed(p)){BTN.add(p.id);btnFx[p.id]=performance.now();if(plateOn(p,me)||(mode==='local'&&plateOn(p,them)))v2Pan(p.id);if(typeof onButton==='function')onButton(p.id)}}
 }
 function v2Puzzle(){const P=LV.puzzles||[];for(let i=0;i<P.length;i++)if(!condOk(P[i].done))return i;return Math.max(0,P.length-1)}
-function v2Setup(i){const P=LV.puzzles[i];if(!P)return;BTN=new Set(P.btn||[]);
+function v2Setup(i){CINE=null;const P=LV.puzzles[i];if(!P)return;BTN=new Set(P.btn||[]);
  for(const p of plates)if(p.lever){p.cnt={pip:0,bea:0};p.prev={pip:false,bea:false};if(P.lev&&P.lev[p.id])p.cnt.pip=P.lev[p.id]}
  const put=(s,xy)=>{if(!s||!xy)return;s.x=xy[0]-SW/2;s.y=xy[1]-SH;s.vx=s.vy=0;v2Release(s);s.onv=null;s.safe={x:s.x,y:s.y};s.g=true};
  put(me,P.at[me.role]);if(mode==='local')put(them,P.at[them.role]);v2Movers(0,true)}
@@ -1294,6 +1297,7 @@ function v2Setup(i){const P=LV.puzzles[i];if(!P)return;BTN=new Set(P.btn||[]);
 function v2Cond(c){if(typeof c==='string'){const p=c.split(':');
  if(p[0]==='near'){const s=who(p[1]),a=HOOKS[+p[2]];return !!a&&a.vis&&Math.hypot(a.x-(s.x+SW/2),a.y-(s.y+SH/2))<=+p[3]}
  if(p[0]==='xs'){const s=who(p[1]);return s.x+SW/2>=+p[2]&&s.g}
+ if(p[0]==='axv'){const a=HOOKS[+p[1]];return !!a&&(a.vxs||0)*(+p[2])>0&&(p[3]==null||a.x<=+p[3])}
  if(p[0]==='ax'){const a=HOOKS[+p[1]];return !!a&&a.x>=+p[2]}
  if(p[0]==='mx'){const m=MOV.find(q=>q.id===p[1]);return !!m&&Math.abs(m.x-(+p[2]))<8}}
  return condOk(c)}
@@ -1322,8 +1326,12 @@ function v2Act(R,a,s,K,cx,steer){const q=s?Q[s.role]:null,fail=()=>{R.failed=tru
    if(!s.g&&past&&(a.apex?(s.vx*Math.sign(a.x-a.rel)<25):(Math.sign(s.vx)===Math.sign(a.x-a.rel)&&Math.abs(s.vx)>20))){q.k=1;R.st.rel=1;break}
    if(s.g){toward>0?K.r=true:K.l=true;break}
    (s.vx>=0?K.r=true:K.l=true);break}
-  case 'chain':{if(s.hk===a.a){R.fin=true;break}const A=HOOKS[a.a];if(!A||!A.vis)break;if(Math.hypot(A.x-cx,A.y-(s.y+SH/2))<(a.r||120)&&(!a.vx||s.vx*Math.sign(A.x-cx)>0)){q.v=a.a;break}(s.vx>=0?K.r=true:K.l=true);break}
+  case 'chain':{if(s.hk===a.a){R.fin=true;break}const A=HOOKS[a.a];if(!A||!A.vis)break;const dd=Math.hypot(A.x-cx,A.y-(s.y+SH/2));if(dd<(a.r||120)&&dd>(a.rmin||0)&&(!a.vx||s.vx*Math.sign(A.x-cx)>0)&&(!a.c||v2Cond(a.c))){q.v=a.a;break}(s.vx>=0?K.r=true:K.l=true);break}
  }}
+
+function v2Pan(id){if(demo||!LV.pans||!LV.pans[id])return;const c=mode==='local'?active:me,pts=LV.pans[id];
+ const near=pts.every(P=>Math.hypot(P[0]-(c.x+SW/2),P[1]-c.y)<320);CINE={pts,i:0,t:0,dur:near?1.3:2.3}}
+function v2Cine(dt){if(!CINE)return;CINE.t+=dt;if(CINE.t>=CINE.dur){CINE.t=0;CINE.i++;if(CINE.i>=CINE.pts.length)CINE=null}}
 
 loadLevelData('1-1');
 const COL={pip:{body:'#8fd16f',dark:'#4c9339',leaf:'#c9f2a2',name:'Pip'},bea:{body:'#f4a3bf',dark:'#bd5d7e',leaf:'#ffd9e6',name:'Bea'}};
@@ -1543,6 +1551,7 @@ function applyRemote0(s){
  {const sp=num(s.sp,0);if(them.spSeen==null)them.spSeen=sp;else if(sp>them.spSeen){them.spSeen=sp;const now=performance.now();if(num(s.spy,0)>0)them.splashFx={x:num(s.spx,them.x),y:num(s.spy,0),t:now};them.respawnFx=now+1}}
  them.hk=Number.isInteger(s.hk)&&s.hk>=0&&s.hk<HOOKS.length?s.hk:-1;them.hL=clamp(num(s.hL,0),0,400);them.f=s.f<0?-1:1;them.g=!!s.g;them.stamp=performance.now();
  them.cur=typeof s.cur==='string'&&LEVELS[s.cur]?s.cur:null;
+ them.dead=s.dd===1?{phase:0,t:0}:null;
  them.vm=s.vm==='t'?'t':s.vm==='s'?'s':null;them.onv=num(s.vt,-1)>=0?{t:num(s.vt,0)}:null;
  if(Array.isArray(s.bt)&&them.cur===curId&&isV2()&&performance.now()-(window.__rsT||0)>1500)for(const id of s.bt)if(typeof id==='string'&&plates.some(p=>p.id===id&&p.btn)&&!(demoStash?demoStash.btn:BTN).has(id)){(demoStash?demoStash.btn:BTN).add(id);btnFx[id]=performance.now()}
  const lv=s.lv&&typeof s.lv==='object'?s.lv:{n:0,id:null},ln=num(lv.n,0);
@@ -1562,7 +1571,7 @@ function onPeers(list){
 }
 function presenceState(){
  const realMode=demoStash?demoStash.mode:mode,realMe=demoStash?demoStash.me:me;
- const st=realMode==='online'?{id:myId,role:myRole,cur:playing?curId:null,x:Math.round(realMe.x*10)/10,y:Math.round(realMe.y*10)/10,vx:Math.round(realMe.vx),vy:Math.round(realMe.vy),a:realMe.a,L:Math.round(realMe.L),f:realMe.f,g:realMe.g,hk:realMe.hk,tg:plates.map(p=>p.toggle?p.cnt[myRole]:0),ob:PUSH.map(o=>o.by===myRole&&o.ts?[Math.round(o.x),Math.round(o.y),Math.round(o.ts)]:0),br:solids.filter(b=>b.k==='brittle').map(b=>b.broken?1:0),sp:realMe.splash||0,spx:realMe.splashFx?Math.round(realMe.splashFx.x):0,spy:realMe.splashFx?Math.round(realMe.splashFx.y):0,hL:Math.round(realMe.hL||0),vm:realMe.vm||'',vt:realMe.onv?Math.round(realMe.onv.t*1000)/1000:-1,bt:[...(demoStash?demoStash.btn:BTN)],rq:myRq,lv:myLv,done:Object.keys(progress).filter(k=>progress[k]===true)}:{id:myId,role:null};
+ const st=realMode==='online'?{id:myId,role:myRole,cur:playing?curId:null,x:Math.round(realMe.x*10)/10,y:Math.round(realMe.y*10)/10,vx:Math.round(realMe.vx),vy:Math.round(realMe.vy),a:realMe.a,L:Math.round(realMe.L),f:realMe.f,g:realMe.g,hk:realMe.hk,tg:plates.map(p=>p.toggle?p.cnt[myRole]:0),ob:PUSH.map(o=>o.by===myRole&&o.ts?[Math.round(o.x),Math.round(o.y),Math.round(o.ts)]:0),br:solids.filter(b=>b.k==='brittle').map(b=>b.broken?1:0),sp:realMe.splash||0,spx:realMe.splashFx?Math.round(realMe.splashFx.x):0,spy:realMe.splashFx?Math.round(realMe.splashFx.y):0,hL:Math.round(realMe.hL||0),vm:realMe.vm||'',dd:realMe.dead&&realMe.dead.phase===0?1:0,vt:realMe.onv?Math.round(realMe.onv.t*1000)/1000:-1,bt:[...(demoStash?demoStash.btn:BTN)],rq:myRq,lv:myLv,done:Object.keys(progress).filter(k=>progress[k]===true)}:{id:myId,role:null};
  return st}
 function sendPresence(){if(!room)return;const st=presenceState();try{const r=room.presence(st);if(r&&r.then)r.then(()=>{window.__presErr=''},e=>{window.__presErr=(e&&(e.code||e.message))||'error'})}catch(e){window.__presErr=String(e&&e.message||e)}}
 async function connect(){
@@ -1790,8 +1799,8 @@ const bandT=canvasTex(256,256,(x,y)=>{const dx=x-128,dy=y-128,d=Math.hypot(dx,dy
  const c1=[232,214,178],c2=[166,120,74],c3=[120,86,56];const k=d<.35?0:b;let c=[c1[0]+(c2[0]-c1[0])*k,c1[1]+(c2[1]-c1[1])*k,c1[2]+(c2[2]-c1[2])*k];if(edge)c=[240,228,200];if(d>.55&&d<.62)c=c3;return[c[0]*(.9+.1*n),c[1]*(.9+.1*n),c[2]*(.9+.1*n),b]},{rep:false});
 const fungTop=new THREE.MeshStandardMaterial({map:bandT,roughness:.85}),fungSide=new THREE.MeshStandardMaterial({color:'#c9a77a',roughness:.9}),fungUnder=new THREE.MeshStandardMaterial({color:'#efe3c6',roughness:1});
 function fungusShelf(cx,y,w){const zf=trunkFront(cx)-14,depth=Math.max(40,26-zf);const g=new THREE.Group();
- const shelf=new THREE.Mesh(new THREE.CylinderGeometry(1,.92,1,40,1,false,-Math.PI/2,Math.PI),[fungSide,fungTop,fungUnder]);shelf.scale.set(w/2+6,9,depth);shelf.position.set(cx,-y-4.5,zf);
- const lip=new THREE.Mesh(new THREE.TorusGeometry(1,.06,6,40,Math.PI),fungUnder);lip.rotation.set(Math.PI/2,0,Math.PI);lip.scale.set(w/2+6,depth,8);lip.position.set(cx,-y-8,zf);
+ const shelf=new THREE.Mesh(new THREE.CylinderGeometry(1,.92,1,40,1,false,-Math.PI/2,Math.PI),[fungSide,fungTop,fungUnder]);shelf.scale.set(w/2+6,9,depth);shelf.position.set(0,-4.5,0);g.position.set(cx,-y,zf);
+ const lip=new THREE.Mesh(new THREE.TorusGeometry(1,.06,6,40,Math.PI),fungUnder);lip.rotation.set(Math.PI/2,0,Math.PI);lip.scale.set(w/2+6,depth,8);lip.position.set(0,-8,0);
  g.add(shelf,lip);return shade(g)}
 function taperTube(pts,r0,r1,seg=40,radial=14,mat=M.bark){const curve=new THREE.CatmullRomCurve3(pts);const geo=new THREE.TubeGeometry(curve,seg,1,radial,false);const pos=geo.attributes.position,P=new THREE.Vector3(),v=new THREE.Vector3();
  for(let i=0;i<=seg;i++){const u=i/seg;curve.getPointAt(u,P);const rad=r0+(r1-r0)*Math.pow(u,.8);for(let j=0;j<=radial;j++){const k=i*(radial+1)+j;v.fromBufferAttribute(pos,k).sub(P).multiplyScalar(rad).add(P);pos.setXYZ(k,v.x,v.y,v.z)}}
@@ -1852,13 +1861,13 @@ function drawLasso(s){const m=lassoLines[s.role],tip=lassoTip[s.role],A=lassoAni
  if(k.obj&&u>=1&&t-A.t0<.35)k.obj.userData.halo.material.opacity=1}
 const cloudT=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const q=c.getContext('2d');for(let i=0;i<14;i++){const x=60+r2()*136,y=80+r2()*96,rad=40+r2()*60,g=q.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.6,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=g;q.fillRect(0,0,256,256)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
 let fogGroup=null;
-function buildFog(){fogGroup=new THREE.Group();for(let k=0;k<70;k++){const m=new THREE.SpriteMaterial({map:cloudT,color:'#f4f1ea',transparent:true,opacity:.92,depthWrite:false,fog:false});const s=new THREE.Sprite(m);const sz=260+r2()*360,band=r2();
-  s.scale.set(sz*1.5,sz,1);const x=-300+r2()*3300;s.position.set(x,sz*.25+band*420,-380+r2()*520);s.userData={x0:x,ph:r2()*6,r0:(r2()-.5)*.3};m.rotation=s.userData.r0;fogGroup.add(s)}
- const gc=document.createElement('canvas');gc.width=4;gc.height=256;{const q=gc.getContext('2d'),g=q.createLinearGradient(0,256,0,0);g.addColorStop(0,'rgba(240,236,226,0)');g.addColorStop(.12,'rgba(240,236,226,.55)');g.addColorStop(.26,'rgba(240,236,226,.97)');g.addColorStop(1,'rgba(240,236,226,1)');q.fillStyle=g;q.fillRect(0,0,4,256)}
- const gt=new THREE.CanvasTexture(gc);gt.colorSpace=THREE.SRGBColorSpace;
- const cap=new THREE.Mesh(new THREE.PlaneGeometry(7000,600),new THREE.MeshBasicMaterial({map:gt,fog:false,transparent:true,depthWrite:false}));cap.position.set(1300,-50+300,120);cap.renderOrder=20;cap.userData={x0:1300,ph:0,r0:0};cap.material.rotation=0;
- fogGroup.add(cap);
- for(let k=0;k<34;k++){const m=new THREE.SpriteMaterial({map:cloudT,color:'#f6f3ec',transparent:true,opacity:.95,depthWrite:false,fog:false});const s=new THREE.Sprite(m);const sz=140+r2()*160,x=-200+k*95+r2()*40;s.scale.set(sz*1.6,sz,1);s.position.set(x,sz*.18+r2()*30,70+r2()*90);s.renderOrder=21;s.userData={x0:x,ph:r2()*6,r0:(r2()-.5)*.3};fogGroup.add(s)}
+function fogTex(seed,col){let sd=seed;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;const W=1024,H=512,c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d');
+ q.fillStyle=col;q.fillRect(0,0,W,H-190);
+ for(let i=0;i<90;i++){const x=rr()*W,y=H-200+rr()*120,r=36+rr()*70;for(const dx of[-W,0,W]){const g=q.createRadialGradient(x+dx,y,0,x+dx,y,r);g.addColorStop(0,col);g.addColorStop(.55,col);g.addColorStop(1,'rgba(244,241,234,0)');q.fillStyle=g;q.beginPath();q.arc(x+dx,y,r,0,6.283);q.fill()}}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.repeat.set(3,1);t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;return t}
+function buildFog(){fogGroup=new THREE.Group();
+ const mk=(seed,col,z,yb,h,ro)=>{const m=new THREE.MeshBasicMaterial({map:fogTex(seed,col),transparent:true,depthWrite:false,fog:false,toneMapped:false});const pl=new THREE.Mesh(new THREE.PlaneGeometry(9000,h),m);pl.position.set(1300,yb+h/2,z);pl.renderOrder=ro;pl.userData={x0:1300,ph:seed%7,r0:0};fogGroup.add(pl)};
+ mk(11,'rgb(238,235,227)',-260,-60,1500,19);mk(29,'rgb(244,241,234)',130,-130,1500,21);
  LG.add(fogGroup)}
 
 function objMesh(b){const g=new THREE.Group(),inner=new THREE.Group();g.add(inner);const w=b.w,h=b.h;
@@ -2055,7 +2064,7 @@ function makeSprout(role){const c=COL[role],g=new THREE.Group(),rig=new THREE.Gr
  shade(g);scene.add(g);
  return{g,rig,body,eyes,leaves,feet,roots,ring,burst,halo,felt,leafM,leafBase:new THREE.Color(c.leaf),bodyC:new THREE.Color(c.body),rootM,burstT:9,phase:0,sq:0,sqv:0,wasG:true,lastVy:0,blinkT:2+Math.random()*3,blink:0,yaw:0,lean:0,rootK:0}}
 const RIG={pip:makeSprout('pip'),bea:makeSprout('bea')};
-function animSprout(s,o,dt){const R=RIG[s.role];R.g.visible=true;
+function animSprout(s,o,dt){const R=RIG[s.role];R.g.visible=!(s.dead&&s.dead.phase===0);if(!R.g.visible)return;
  const cx=s.x+SW/2,by=s.y+SH;R.g.position.set(cx,-by,0);
  const moving=s.g&&Math.abs(s.vx)>15;R.phase+=Math.abs(s.vx)*dt*.085;
  const bob=moving?Math.abs(Math.sin(R.phase))*2.6:0;
@@ -2161,6 +2170,7 @@ function render(dt){
  const dist=Math.max(zoomH/(2*halfH),zoomW/(2*halfH*camera.aspect));
  const visW=2*halfH*dist*camera.aspect,visH=2*halfH*dist;
  let tx=clamp(focus.x+SW/2+(playing?(focus.f||1)*40:0),visW*.42,WW-visW*.42),ty=clamp(focus.y-(LV.v2?80:30),visH*.3,WH-visH*.5);
+ if(LV.v2&&CINE){const P=CINE.pts[CINE.i];tx=clamp(P[0],visW*.42,WW-visW*.42);ty=clamp(P[1]-40,visH*.3,WH-visH*.5)}
  if(LV.hub&&cut){tx=clamp(1300,visW*.42,WW-visW*.42);ty=cut.t<1.4?cut.from+50:cut.t<4.4?hubFog+90:cut.to+150}
  else if(LV.hub&&hubFog>-1e8)ty=Math.max(ty,hubFog+visH*.18);
  if(snapNext){camX=tx;camY=ty;snapNext=false}else{const k=cut?5:3.2;camX+=(tx-camX)*Math.min(1,dt*k);camY+=(ty-camY)*Math.min(1,dt*k)}
@@ -2184,9 +2194,9 @@ function render(dt){
   if(cut.t>=1.5&&!cut.titled){cut.titled=1}
   if(cut.t>=4.4&&cut.titled<2){cut.titled=2;showTitle('A new branch is open','Climb up to '+ENVS[cut.env].name+'.',3000)}
   if(cut.t>=7.2){cut=null;hubFog=fogFor(reachedEnv())}}
- if(LV.hub){for(const b of solids)if(b.obj&&b.oneway)b.obj.visible=!veiled(b)&&(b.k!=='branch'||b.y>=hubFog-2);for(const p of HUBPADS)if(p.obj&&p.y<hubFog-2)p.obj.visible=false;
+ if(LV.hub){for(const b of solids)if(b.obj&&b.oneway){const v=!veiled(b)&&(b.k!=='branch'||b.y>=hubFog-2);if(v&&!b.obj.visible&&b.k==='fungus'&&cut)b.popT=t;b.obj.visible=v;if(b.popT!=null){const u=clamp((t-b.popT)/.45,0,1),e=1+Math.sin(u*Math.PI)*.25*(1-u);b.obj.scale.setScalar(Math.max(.01,u<1?u*e:1));if(u>=1)b.popT=null}}for(const p of HUBPADS)if(p.obj&&p.y<hubFog-2)p.obj.visible=false;
   for(const sg of signs)if(sg.wall&&sg.obj)sg.obj.visible=sg.y>=hubFog-2;
-  if(fogGroup){fogGroup.visible=hubFog>-1e8;fogGroup.position.y=-hubFog;for(const c of fogGroup.children){c.material.rotation=c.userData.r0+Math.sin(t*.15+c.userData.ph)*.08;c.position.x=c.userData.x0+Math.sin(t*.12+c.userData.ph)*30}}}
+  if(fogGroup){fogGroup.visible=hubFog>-1e8;fogGroup.position.y=-hubFog;for(const c of fogGroup.children){c.position.x=c.userData.x0+Math.sin(t*.12+c.userData.ph)*30}}}
  if(LV.hub){const fy=(mode==='local'&&active?active.y:me.y)+SH;const want=clamp((2100-fy)/425,0,4);const f=envF<0?want:envF+(want-envF)*Math.min(1,dt*3);if(Math.abs(f-envF)>.004)applyEnv(f);
   for(const p of HUBPADS){if(!p.obj)continue;const U=p.obj.userData,st=padState(p.id),on=padUnder(mode==='local'?active:me)===p;
    const reached=(st==='open'||st==='done')&&p.y>=hubFog-2;p.obj.visible=reached;if(!reached)continue;
@@ -2299,7 +2309,7 @@ function renderV2(dt){const c=!playing?null:mode==='local'?active:me;
  for(const L of V2R.locks){const on=BTN.has(L.id);if(L.lit!==on){L.lit=on;L.sm.map.dispose();L.sm.map=iconCanvas(L.p.sym,L.p.col,on);L.sm.needsUpdate=true}}}
 /* tap a leaf on screen to shoot your vine at it */
 function anchorAt(px,py){let best=-1,bd=52;for(const a of HOOKS){if(!a.vis)continue;proj.set(a.x,-a.y,6).project(camera);const sx=(proj.x*.5+.5)*innerWidth,sy=(-proj.y*.5+.5)*innerHeight,d=Math.hypot(sx-px,sy-py);if(d<bd){bd=d;best=a.i}}return best}
-cv.addEventListener('pointerdown',e=>{if(!playing||!isV2()||demo)return;const i=anchorAt(e.clientX,e.clientY);if(i>=0){Q[ctrlRole()].v=i;e.preventDefault()}});
+cv.addEventListener('pointerdown',e=>{if(!playing||!isV2()||demo)return;if(CINE){CINE=null;e.preventDefault();return}const i=anchorAt(e.clientX,e.clientY);if(i>=0){Q[ctrlRole()].v=i;e.preventDefault()}});
 /* ---------- sound: effects, ambience and music, all synthesized (Web Audio) ---------- */
 const AUD=(()=>{
  let ctx=null,started=false,master,sfxBus,ambBus,musBus,rev,revIn,noiseBuf;
