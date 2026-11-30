@@ -1239,6 +1239,7 @@ function step2(s,o,dt){
  s.offT=Math.max(0,(s.offT||0)-dt);
  const dir=(h.r?1:0)-(h.l?1:0);if(dir)s.f=dir;
  // holding a taut vine: stay put
+ if(s.hk>=0&&s.vm==='t'&&q.j)v2Release(s);
  if(s.hk>=0&&s.vm==='t'){q.j=0;s.vx=0;s.vy=0;s.onv=null;const a=HOOKS[s.hk],d=Math.hypot(a.x-(s.x+SW/2),a.y-(s.y+SH/2));
   if(d<=s.hL+6&&groundUnder2(s)){s.g=true;v2Safe(s);return}s.vm='s'}
  // walking or climbing on the partner's vine
