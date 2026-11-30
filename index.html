@@ -1102,7 +1102,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
   {col:'#5bb8e8',lit:'b:drop',pts:[[4523,600],[4600,1000],[4795,1000]]}],
  locks:{x:4795,y:620,list:['sun','leaf','drop']},
  goal:{x:4840,w:130,y:1000},
- signs:[{x:190,t:'Tap a glowing leaf to shoot your vine. Jump first to swing!'},{x:760,t:'Shoot from the ground and your vine pulls tight. Your partner can walk or climb it.'}],
+ signs:[{x:190,t:'Tap a glowing leaf to shoot your vine. Jump first to swing!'},{x:760,t:'Shoot from the ground and stand still: your vine pulls tight so your partner can climb it.'}],
  decor:[{k:'hollow',x:2140,y:1000,r:330,h:1500,hw:440,hh:640}],
  cps:[[100,140,972]],
  sec:[0],
@@ -1240,6 +1240,7 @@ function step2(s,o,dt){
  const dir=(h.r?1:0)-(h.l?1:0);if(dir)s.f=dir;
  // holding a taut vine: stay put
  if(s.hk>=0&&s.vm==='t'&&q.j)v2Release(s);
+ if(s.hk>=0&&s.vm==='t'&&((h.r?1:0)-(h.l?1:0))!==0)s.vm='s';
  if(s.hk>=0&&s.vm==='t'){q.j=0;s.vx=0;s.vy=0;s.onv=null;const a=HOOKS[s.hk],d=Math.hypot(a.x-(s.x+SW/2),a.y-(s.y+SH/2));
   if(d<=s.hL+6&&groundUnder2(s)){s.g=true;v2Safe(s);return}s.vm='s'}
  // walking or climbing on the partner's vine
