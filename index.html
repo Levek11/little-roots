@@ -183,6 +183,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #startOv .pickttl{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#4c7a3a;margin:4px 0 10px}#netNote:empty{display:none}
 .spland{display:none}@media (orientation:landscape){#splash .spbox{width:100%;aspect-ratio:auto}#splash .spart:not(.spland){display:none}#splash .spland{display:block}#splash .sptitle{left:5%;right:auto;width:44%;top:13%}#splash .spname{font-size:16vh;-webkit-text-stroke:1.1vh #2f5e22}#splash .sptag{font-size:3vh}#splash .sploading{left:5%;right:auto;width:44%;bottom:9%}#splash .spbar{width:70%}}
 #rootB.b.useon{background:#5fae3e;border-color:#cdeeb4;color:#fffdf2;box-shadow:0 0 18px rgba(143,209,111,.75);opacity:1}
+#fadeBlk{position:fixed;inset:0;background:#0d0a06;opacity:0;pointer-events:none;transition:opacity .6s ease;z-index:9000}#fadeBlk.on{opacity:1}
 </style></head><body>
 <div class="splash" id="splash" aria-label="Little Roots">
 <div class="spbox">
@@ -322,6 +323,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 <script>(function(){function fit(){var pt=matchMedia("(orientation:portrait)").matches,h=pt?Math.max(innerHeight,screen.height,screen.width>screen.height?0:screen.height):innerHeight;var els=[document.getElementById("splash"),document.querySelector(".rotate")];for(var i=0;i<els.length;i++){var e=els[i];if(e){e.style.height=h+"px";e.style.bottom="auto"}}document.documentElement.style.background=pt?(document.getElementById("splash")?"#4f7d3e":"#f4ead0"):"";}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});setTimeout(fit,500)})();</script>
 <script>setTimeout(()=>{const s=document.getElementById("splash");if(s){s.classList.add("out");setTimeout(()=>{s.remove();if(matchMedia("(orientation:portrait)").matches)document.documentElement.style.background="#f4ead0"},700)}},5800)</script>
 
+<div id="fadeBlk"></div>
 <div class="hud hide" id="hud">
   <span class="pill" id="status">Little Roots</span><span class="sp"></span>
   <button class="small hide" id="zoomBtn">Zoom out</button>
@@ -1132,8 +1134,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
   {x:4330,y:840,w:100,h:16,k:'twig',oneway:true},
   {x:4460,y:600,w:120,h:16,k:'twig',oneway:true},
   {id:'walkway',x:4590,y:720,w:80,h:14,k:'twig',oneway:true,mv:{pos:[[4590,720],[4590,720]],show:'b:drop'}},
-  {id:'walkway2',x:4650,y:850,w:80,h:14,k:'twig',oneway:true,mv:{pos:[[4650,850],[4650,850]],show:'b:drop'}},
-  {id:'gateX',x:4780,y:300,w:30,h:700,k:'gate2',mv:{pos:[[4780,300],[4780,1000]],when:['b:sun','b:leaf','b:drop@3.1'],rate:.4}}],
+  {id:'walkway2',x:4650,y:850,w:80,h:14,k:'twig',oneway:true,mv:{pos:[[4650,850],[4650,850]],show:'b:drop'}}],
  water:[{x:255,y:1040,w:270,h:200},{x:1060,y:1040,w:230,h:200},{x:2400,y:1040,w:320,h:200},{x:3110,y:1040,w:690,h:200}],
  anchors:[
   {x:390,y:760},                       // 0 learn-to-swing over the pond
@@ -1161,8 +1162,8 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
   {id:'L2',x:4250,y:760,w:34,lever:true},
   {id:'drop',x:4500,y:600,w:46,btn:true,col:'#5bb8e8',sym:'drop'}],
  roots:[],
- pans:{sun:[[1220,960,4.1],[760,780]],leaf:[[2860,820],[3230,860]],ferry:[[3420,960]],drop:[[4640,760],[4795,700]],L1:[[790,600]],L2:[[4170,760]]},
- locks:{x:4795,y:620,list:['sun','leaf','drop'],delay:{drop:3.1}},
+ pans:{sun:[[1220,960,4.1],[760,780]],leaf:[[2860,820],[3230,860]],ferry:[[3420,960]],drop:[[4640,760],[4905,880]],L1:[[790,600]],L2:[[4170,760]]},
+ exitDoor:'b:drop@3.1',
  goal:{x:4840,w:130,y:1000},
  signs:[{x:190,t:'Tap a glowing leaf to shoot your vine. Jump first to swing!'},{x:760,t:'Shoot from the ground and stand still: your vine pulls tight so your partner can walk or climb it.'}],
  decor:[{k:'hollow',x:2140,y:1000,r:330,h:1500,hw:440,hh:640}],
@@ -1203,7 +1204,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
     {say:'Pip shoots a tight vine up toward the droplet.',do:'walk',w:'P',x:4419},{do:'vine',w:'P',a:13},
     {say:'Bea jumps over, climbs Pip’s vine and hops up to the droplet.',do:'walk',w:'B',x:4289},{do:'mount',w:'B',t:.97,jump:1,dir:1},{do:'vjump',w:'B',x:4510,y:600},{do:'walk',w:'B',x:4523},{do:'waitc',c:'b:drop'}]},
   {name:'The Root Door',done:false,btn:['sun','leaf','ferry','drop'],at:{pip:[4560,1000],bea:[4520,1000]},
-   hints:['All three locks are open. Walk through the door together.'],
+   hints:['The tree door is open. Walk in together!'],
    solve:[{say:'Pip lets go. Walk through the door together.',do:'let',w:'P'},{do:'both',x:[4900,4870]}]}]};
 
 const levelId=(e,n)=>(e+1)+'-'+(n+1);
@@ -1243,7 +1244,7 @@ function loadLevelData(id){const d=LEVELS[id];LV=d;curId=id;WW=d.W;WH=d.H;
  if(d.v2){HINTS=d.puzzles.map(p=>p.hints);d.solve=d.puzzles.map(p=>p.solve);v2Load(d)}else{MOV=[];BTN=new Set()}}
 /* ---------- v2 mechanics: free sprouts, vines shot to leaf anchors ---------- */
 const V2={R:260,climbV:150,walkV:170,maxAng:1.31,grab:13},J2=()=>Math.sqrt(2*G*BASE_JUMPH);
-var btnT={},v2Now=()=>globalThis.__simT!=null?globalThis.__simT:performance.now()/1000,CINE=null,MOV=[],BTN=new Set(),btnFx={},zoomOut=false,btnSeen=0;
+var EXIT=null,btnT={},v2Now=()=>globalThis.__simT!=null?globalThis.__simT:performance.now()/1000,CINE=null,MOV=[],BTN=new Set(),btnFx={},zoomOut=false,btnSeen=0;
 const isV2=()=>!!(LV&&LV.v2);
 function condOk(c){if(c==null||c===true)return true;if(Array.isArray(c))return c.every(condOk);if(c&&typeof c==='object'&&c.any)return c.any.some(condOk);if(typeof c!=='string')return !!c;
  if(c[0]==='!')return !condOk(c.slice(1));const i=c.indexOf(':'),k=c.slice(0,i),id=c.slice(i+1);
@@ -1294,7 +1295,8 @@ function v2Dead(s,dt){const D=s.dead,q=Q[s.role];q.j=0;q.v=null;q.k=0;q.r=0;D.t+
  s.vy=Math.min(s.vy+G*.45*dt,240);s.y+=s.vy*dt;if(s.y>=D.sf.y||D.t>2.5){s.y=D.sf.y;s.vy=0;s.g=true;s.dead=null}}
 function step2(s,o,dt){
  if(s.dead){v2Dead(s,dt);return}
- let h=hold(s.role);const q=Q[s.role];if(CINE&&!demo){h={};q.j=0;q.v=null;q.k=0;q.r=0}
+ let h=hold(s.role);const q=Q[s.role];if((CINE&&!demo)||EXIT){h={};q.j=0;q.v=null;q.k=0;q.r=0}
+ if(EXIT){const gx=goal.x+goal.w/2-SW/2+(s.role==='pip'?-14:14);s.x+=(gx-s.x)*Math.min(1,dt*2.5);s.vx=0}
  if(q.v!=null){const v=q.v;q.v=null;if(v<0)v2Release(s);else{if(s.hk===v)v2Release(s);else{const had=s.hk;if(!v2Attach(s,v)&&had>=0){}}}}
  if(q.r){q.r=0;v2Use(s)}
  if(q.k){q.k=0;if(s.hk>=0)v2Release(s)}
@@ -1345,12 +1347,12 @@ function pushOut2(s){for(const b of solids)if(solidOn(b)&&ov(s,b)){const l=s.x+S
 function v2Safe(s){if(!s.g||s.onv)return;const b=groundUnder2(s);if(!b||b.mv||b.k==='lily'||b.nosafe)return;if(inWater(s))return;const x=b.w>=SW+20?clamp(s.x,b.x+10,b.x+b.w-SW-10):s.x;s.safe={x,y:s.y}}
 function world2(dt){
  v2Movers(dt,false);
- v2Cine(dt);
+ v2Cine(dt);v2Exit(dt);
  for(const p of plates)if(p.btn&&p.base){const ty=p.gy-(BTN.has(p.id)?9:14);p.base.y=ty;p.base.h=p.gy-ty;p.y=ty}
  for(const p of plates){if(p.btn&&!BTN.has(p.id)&&pressed(p)){BTN.add(p.id);btnFx[p.id]=performance.now();btnT[p.id]=v2Now();if(plateOn(p,me)||(mode==='local'&&plateOn(p,them)))v2Pan(p.id);if(typeof onButton==='function')onButton(p.id)}}
 }
 function v2Puzzle(){const P=LV.puzzles||[];for(let i=0;i<P.length;i++)if(!condOk(P[i].done))return i;return Math.max(0,P.length-1)}
-function v2Setup(i){CINE=null;btnT={};const P=LV.puzzles[i];if(!P)return;BTN=new Set(P.btn||[]);
+function v2Setup(i){CINE=null;EXIT=null;btnT={};const P=LV.puzzles[i];if(!P)return;BTN=new Set(P.btn||[]);
  for(const p of plates)if(p.lever){p.cnt={pip:0,bea:0};p.prev={pip:false,bea:false};if(P.lev&&P.lev[p.id])p.cnt.pip=P.lev[p.id]}
  const put=(s,xy)=>{if(!s||!xy)return;s.x=xy[0]-SW/2;s.y=xy[1]-SH;s.vx=s.vy=0;v2Release(s);s.onv=null;s.safe={x:s.x,y:s.y};s.g=true};
  put(me,P.at[me.role]);if(mode==='local')put(them,P.at[them.role]);v2Movers(0,true)}
@@ -1394,6 +1396,11 @@ function v2Act(R,a,s,K,cx,steer){const q=s?Q[s.role]:null,fail=()=>{R.failed=tru
 function v2Pan(id){if(demo||!LV.pans||!LV.pans[id])return;const c=mode==='local'?active:me,pts=LV.pans[id];
  const near=pts.every(P=>Math.hypot(P[0]-(c.x+SW/2),P[1]-c.y)<320);CINE={pts,i:0,t:0,wait:.2,dur:near?1.3:2.3}}
 function v2Cine(dt){if(!CINE)return;if(CINE.wait>0){CINE.wait-=dt;return}CINE.t+=dt;if(CINE.t>=(CINE.pts[CINE.i][2]||CINE.dur)){CINE.t=0;CINE.i++;if(CINE.i>=CINE.pts.length)CINE=null}}
+
+function startExit(){done=true;EXIT={t:0,faded:false,fin:false};v2Release(me);if(mode==='local')v2Release(them)}
+function v2Exit(dt){if(!EXIT)return;EXIT.t+=dt;const f=document.getElementById('fadeBlk');
+ if(EXIT.t>1.4&&!EXIT.faded){EXIT.faded=true;if(f)f.classList.add('on')}
+ if(EXIT.t>2.1&&!EXIT.fin){EXIT.fin=true;levelComplete();setTimeout(()=>{if(f)f.classList.remove('on')},150)}}
 
 loadLevelData('1-1');
 const COL={pip:{body:'#8fd16f',dark:'#4c9339',leaf:'#c9f2a2',name:'Pip'},bea:{body:'#f4a3bf',dark:'#bd5d7e',leaf:'#ffd9e6',name:'Bea'}};
@@ -2137,7 +2144,8 @@ function animSprout(s,o,dt){const R=RIG[s.role];R.g.visible=!(s.dead&&s.dead.pha
  const target=s.a?-.26:(!s.g?clamp(-s.vy/4000,-.12,.18):0);R.sqv+=(target-R.sq)*160*dt;R.sqv*=Math.pow(.0009,dt);R.sq+=R.sqv*dt;
  const sy=1+R.sq,sxz=1-R.sq*.55;R.body.scale.set(sxz,sy,sxz);R.body.position.y=bob;
  // facing: three-quarter turn
- R.yaw+=((s.f>0?.55:-.55)-R.yaw)*Math.min(1,dt*10);R.rig.rotation.y=R.yaw;
+ const ex=typeof EXIT!=='undefined'&&EXIT&&LV.v2?EXIT.t:-1;R.yaw+=((ex>.3?Math.PI:(s.f>0?.55:-.55))-R.yaw)*Math.min(1,dt*(ex>0?5:10));R.rig.rotation.y=R.yaw;
+ if(ex>=0){const u=clamp((ex-.55)/1.1,0,1);R.g.position.z=-u*110;R.g.scale.setScalar(1-u*.35);if(u>0&&u<1)R.body.position.y=Math.abs(Math.sin(ex*14))*2.4}else{R.g.position.z=0;R.g.scale.setScalar(1)}
  // lean: into running, or along the vine when hanging
  let lean=clamp(-s.vx*.0009,-.28,.28);
  if(o&&!s.g&&(s.taut||o.a)){const dx=(o.x-s.x),dy=-(o.y-s.y);lean=clamp(Math.atan2(-dx,dy)*.85,-1.1,1.1)}
@@ -2344,6 +2352,11 @@ function buildV2(){V2R={anchors:[],btns:[],levers:[],movers:[],roots:[],locks:[]
    const c=document.createElement('canvas');c.width=256;c.height=512;{const q=c.getContext('2d'),gr=q.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#2a1d12');gr.addColorStop(1,'#120c07');q.fillStyle=gr;q.beginPath();q.moveTo(20,512);q.lineTo(20,150);q.bezierCurveTo(30,20,226,20,236,150);q.lineTo(236,512);q.fill()}
    const ht=new THREE.CanvasTexture(c);ht.colorSpace=THREE.SRGBColorSpace;const hole=new THREE.Mesh(new THREE.PlaneGeometry(d.hw,d.hh),new THREE.MeshBasicMaterial({map:ht,transparent:true,depthWrite:false}));hole.position.set(d.x,-(d.y-d.hh/2),-58);g.add(hole);
    for(const a of[-1.4,-1,1,1.4]){const rt=new THREE.Mesh(new THREE.ConeGeometry(40,260,8),M.bark);rt.position.set(d.x+Math.sin(a)*d.r*1.1,-d.y+30,-d.r-60+Math.cos(a)*d.r*.9);rt.rotation.z=-Math.sin(a)*1.2;rt.rotation.x=Math.cos(a)*1.2;g.add(rt)}LG.add(shade(g))}}
+ if(LV.exitDoor){const cx=goal.x+goal.w/2,d=new THREE.Group(),inner=new THREE.Group();d.position.set(cx,-goal.y,-26);d.add(inner);
+  for(let k=-3;k<=3;k++){const h=176-Math.abs(k)*k*0+(Math.abs(k)===3?-40:Math.abs(k)===2?-12:0),rt=new THREE.Mesh(new THREE.CylinderGeometry(5.5,8,h,8),M.bark);rt.position.set(k*21,h/2,(k%2)*3);rt.rotation.z=Math.sin(k*1.7)*.05;inner.add(rt)}
+  for(const y of[40,95,145]){const band=new THREE.Mesh(new THREE.TorusGeometry(70-(y>120?14:0),3.2,6,24,Math.PI),M.moss);band.position.set(0,y-60,6);band.scale.set(1,.35,1);band.rotation.z=0;inner.add(band)}
+  for(let k=0;k<8;k++){const lf=new THREE.Mesh(leafGeo,new THREE.MeshStandardMaterial({color:'#6fa648',side:THREE.DoubleSide}));lf.position.set((r2()-.5)*130,20+r2()*140,8);lf.rotation.set(0,0,r2()*6);lf.scale.setScalar(1.6);inner.add(lf)}
+  shade(d);LG.add(d);V2R.door={g:d,inner,open:0}}
  for(const a of HOOKS){const g=anchorMesh(a);g.position.set(a.x,-a.y,6);LG.add(g);a.obj=g;V2R.anchors.push(a)}
  for(const p of plates){if(p.btn){if(p.obj){LG.remove(p.obj)}const g=new THREE.Group();g.position.set(p.x+p.w/2,-(p.gy??p.y),0);
    const base=new THREE.Mesh(new THREE.CylinderGeometry(p.w/2+6,p.w/2+9,8,24),new THREE.MeshStandardMaterial({map:stoneT,color:'#9c9484',roughness:.9}));base.position.y=4;
@@ -2372,6 +2385,7 @@ function renderV2(dt){const c=!playing?null:mode==='local'?active:me;
   if(V.lit!==on){V.lit=on;V.iconM.map.dispose();V.iconM.map=iconCanvas(p.sym,p.col,on);V.iconM.needsUpdate=true}V.iconM.opacity=1;}
  for(const p of V2R.levers){const on=plateActive(p),V=p.v2,want=on?.6:-.6;V.arm.rotation.z+=(want-V.arm.rotation.z)*Math.min(1,dt*10);const near=c&&nearLever(c)===p;V.knob.material.emissiveIntensity=near?.9+.3*Math.sin(t*6):.25}
  for(const R of V2R.roots){const on=condOk(R.r.lit);R.m.emissiveIntensity+=((on?1.1+.25*Math.sin(t*2.2):0)-R.m.emissiveIntensity)*Math.min(1,dt*3);R.m.color.copy(on?new THREE.Color(R.r.col):R.dim)}
+ if(V2R.door){const D=V2R.door,on=condOk(LV.exitDoor);D.open+=((on?1:0)-D.open)*Math.min(1,dt*1.6);D.inner.scale.y=Math.max(.001,1-D.open);D.inner.visible=D.open<.995;if(objs.home&&objs.home.userData.light)objs.home.userData.light.intensity=1.2+D.open*3.5}
  for(const L of V2R.locks){const dl=LV.locks.delay&&LV.locks.delay[L.id],on=dl?condOk('b:'+L.id+'@'+dl):BTN.has(L.id);if(L.lit!==on){L.lit=on;L.sm.map.dispose();L.sm.map=iconCanvas(L.p.sym,L.p.col,on);L.sm.needsUpdate=true}}}
 /* tap a leaf on screen to shoot your vine at it */
 function anchorAt(px,py){let best=-1,bd=52;for(const a of HOOKS){if(!a.vis)continue;proj.set(a.x,-a.y,6).project(camera);const sx=(proj.x*.5+.5)*innerWidth,sy=(-proj.y*.5+.5)*innerHeight,d=Math.hypot(sx-px,sy-py);if(d<bd){bd=d;best=a.i}}return best}
@@ -2568,7 +2582,7 @@ function frame(now){
    if(LV.v2||LV.hub){try{if(mode==='local'){step2(me,them,h);step2(them,me,h)}else step2(me,partnerHere()?them:null,h);world2(h)}catch(e){console.error(e);for(const s of[me,them])if(s&&!isFinite(s.x+s.y)){s.x=CP[0][0];s.y=CPY[0];s.vx=s.vy=0;s.hk=-1;s.onv=null}}}
    else{if(mode==='local'){step(me,them,h);step(them,me,h)}else step(me,partnerHere()?them:null,h);world(h)}}
   const cs=currentSec();if(cs>lastSec)lastSec=cs;
-  if(!done&&!demo&&!LV.hub&&partnerHere()){const inG=s=>s.x+SW/2>goal.x+5&&s.x+SW/2<goal.x+goal.w-5&&s.y+SH<=goal.y+8;if(inG(me)&&inG(them))levelComplete()}
+  if(!done&&!demo&&!LV.hub&&partnerHere()){const inG=s=>s.x+SW/2>goal.x+5&&s.x+SW/2<goal.x+goal.w-5&&s.y+SH<=goal.y+8;if(inG(me)&&inG(them)&&(!LV.exitDoor||condOk(LV.exitDoor))){if(LV.v2)startExit();else levelComplete()}}
   if(LV.v2||LV.hub){const c=mode==='local'?active:me,near=!!nearLever(c),hk=c.hk>=0,cl=!!(c.onv&&!c.onv.walk),key='v'+(+near)+(+hk)+(+cl);
    if(uiRoot!==key){uiRoot=key;const rb=$('rootB'),pb=$('pullB'),sb=$('slackB'),ab=$('actB');rb.textContent='Use';rb.classList.remove('on');rb.classList.toggle('dis',!near);rb.classList.toggle('useon',near);pb.textContent='Up';sb.textContent='Down';pb.classList.toggle('dis',!cl);sb.classList.toggle('dis',!cl);ab.textContent='Let go';ab.classList.toggle('hide',!hk);ab.classList.add('on')}}
   else{const c=mode==='local'?active:me,hk=c.hk>=0,ni=!hk&&!c.a?nearHook(c):-1,key=(c.a?1:0)+'|'+(hk?1:0)+'|'+(ni>=0?1:0);
