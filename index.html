@@ -1125,7 +1125,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5700,H:1300,
   {x:3110,y:1240,w:690,h:60,k:'bed'},
   {id:'m1',x:3150,y:790,w:12,h:12,k:'hang',mv:{path:[[3150,790],[3290,790]],period:5,run:'b:leaf@3.1',clock:true,ghost:true}},
   {id:'m2',x:3330,y:790,w:12,h:12,k:'hang',mv:{path:[[3330,790],[3620,790]],period:6,run:'p:pp2',ghost:true,home:true}},
-  {id:'raft',x:3115,y:1000,w:100,h:20,k:'raft',mv:{path:[[3115,1000],[3700,1000]],period:12,run:'b:ferry',show:'b:ferry',clock:true}},
+  {id:'raft',x:3115,y:1000,w:100,h:20,k:'raft',mv:{path:[[3115,1000],[3700,1000]],period:12,btnPath:'ferry',delay:1.4,riseT:1.3,depth:70,start:.5}},
   // F: twin pathways
   {x:3800,y:1000,w:1900,h:300,k:'ground'},
   {x:5140,y:925,w:100,h:16,k:'twig',oneway:true},
@@ -1166,7 +1166,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5700,H:1300,
   {id:'L2',x:4250,y:760,w:34,lever:true},
   {id:'drop',x:4500,y:600,w:46,btn:true,col:'#5bb8e8',sym:'drop'}],
  roots:[],
- pans:{sun:[[1220,960,4.1],[760,780]],leaf:[[2860,820],[3230,860]],ferry:[[3420,960]],drop:[[4640,760],[4905,880]],L1:[[790,600]],L2:[[4170,760]]},
+ pans:{sun:[[1220,960,4.1],[760,780]],leaf:[[2860,820],[3230,860]],ferry:[[3560,960,3.2]],drop:[[4640,760],[4905,880]],L1:[[790,600]],L2:[[4170,760]]},
  exitDoor:'b:drop@3.1',
  goal:{x:4840,w:130,y:1000},
  signs:[{x:190,t:'Tap a glowing leaf to shoot your vine. Jump first to swing!'},{x:760,t:'Shoot from the ground and stand still: your vine pulls tight so your partner can walk or climb it.'}],
@@ -1272,7 +1272,9 @@ function v2Movers(dt,snap){
   if(M.path){if(M.home&&!condOk(M.run)&&!M.clock){const fl=Math.floor(m.ph),fr=m.ph-fl;if(fr>1e-4){m.ph=fr<.5?Math.max(fl,m.ph-dt*2/M.period):Math.min(fl+1,m.ph+dt*2/M.period)}}
    if(condOk(M.run)){if(M.clock)m.ph=((globalThis.__simT!=null?globalThis.__simT:Date.now()/1000)/M.period)%1;else m.ph+=dt/M.period}}
   else{const tg=condOk(M.when)?1:0;m.o=snap?tg:approach(m.o,tg,(M.rate||1)*dt)}
-  const [nx,ny]=moverTarget(m);m.x=nx;m.y=ny;const dx=m.x-px,dy=m.y-py;m.moved=Math.abs(dx)+Math.abs(dy)>.01;
+  let rise=0;if(M.btnPath){const id=M.btnPath,el=BTN.has(id)?v2Now()-(btnT[id]??-1e9):-1;m.shown=el>=M.delay;m.off=!m.shown;
+   if(el>=M.delay){const r=el-M.delay;if(r<M.riseT){m.ph=M.start;rise=(1-(r/M.riseT)*(2-r/M.riseT))*M.depth}else m.ph=M.start+(r-M.riseT)/M.period;}}
+  const [nx,ny0]=moverTarget(m),ny=ny0+rise;m.x=nx;m.y=ny;if(rise>2)m.off=true;const dx=m.x-px,dy=m.y-py;m.moved=Math.abs(dx)+Math.abs(dy)>.01;
   if(!snap&&m.moved&&!m.off)for(const s of locals){if(!s||s.onv)continue;if(s.x+SW>m.x+1&&s.x<m.x+m.w-1&&Math.abs(s.y+SH-py)<3){s.x+=dx;s.y+=dy;if(dy<0)s.vy=Math.min(s.vy,0)}}}
  for(const a of HOOKS){const m=a.on?MOV.find(q=>q.id===a.on):null;if(m){const ox=a.x,oy=a.y;if(!snap)a.vxs=(a.x-(a.px??a.x));a.px=a.x;a.x=m.x+a.ox;a.y=m.y+a.oy;a.vis=m.shown&&condOk(a.show);
    if(a.slip&&!snap&&(Math.abs(a.x-ox)+Math.abs(a.y-oy)>.01))for(const s of [me,them])if(s&&s.hk===a.i)v2Release(s)}
