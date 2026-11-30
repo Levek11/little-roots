@@ -1033,10 +1033,10 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
   {x:0,y:1000,w:300,h:300,k:'ground'},
   {x:300,y:1240,w:180,h:60,k:'bed'},
   {x:480,y:1000,w:580,h:300,k:'ground'},
-  {x:740,y:800,w:130,h:16,k:'twig',oneway:true},
-  {x:930,y:600,w:110,h:16,k:'twig',oneway:true},
-  {id:'lbr',x:520,y:692,w:160,h:14,k:'branch2',mv:{pos:[[520,692],[700,512]],when:'l:L1',show:'b:sun',ghost:true,rate:1.4}},
-  {id:'stair',x:860,y:700,w:70,h:14,k:'twig',oneway:true,mv:{pos:[[860,700],[860,700]],show:'b:leaf'}},
+  {x:720,y:760,w:140,h:16,k:'twig',oneway:true},
+  {x:990,y:620,w:120,h:16,k:'twig',oneway:true},
+  {id:'lbr',x:640,y:736,w:120,h:14,k:'branch2',mv:{pos:[[640,736],[740,466]],when:'l:L1',show:'b:sun',ghost:true,rate:1.4}},
+  {id:'stair',x:900,y:710,w:80,h:14,k:'twig',oneway:true,mv:{pos:[[900,710],[900,710]],show:'b:leaf'}},
   // B: flooded ravine
   {x:960,y:880,w:100,h:78,k:'rock'},
   {x:1060,y:1240,w:500,h:60,k:'bed'},
@@ -1073,7 +1073,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
  water:[{x:300,y:1040,w:180,h:200},{x:1060,y:1040,w:500,h:200},{x:2560,y:1040,w:160,h:200},{x:3110,y:1040,w:690,h:200}],
  anchors:[
   {x:390,y:860},                       // 0 learn-to-swing over the pond
-  {x:660,y:700,on:'lbr',slip:true},     // 1 the Leaf branch (moves with the lever)
+  {x:700,y:740,on:'lbr'},                // 1 the Leaf branch (moves with the lever)
   {x:1230,y:830},                       // 2 above the island
   {x:1150,y:900,on:'ibr',show:'p:pp1'}, // 3 grows out while the island stone is held
   {x:1480,y:830},                       // 4 swing to the far bank
@@ -1087,8 +1087,8 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
   {x:4170,y:700,on:'br2',show:'l:L2',slip:true}, // 12 lever branch above the lower path
   {x:4440,y:640}],                      // 13 by the final platform
  plates:[
-  {id:'L1',x:556,y:1000,w:34,lever:true},
-  {id:'leaf',x:962,y:600,w:46,btn:true,col:'#79c552',sym:'leaf'},
+  {id:'L1',x:822,y:760,w:34,lever:true},
+  {id:'leaf',x:1030,y:620,w:46,btn:true,col:'#79c552',sym:'leaf'},
   {id:'pp1',x:1288,y:1000,w:44},
   {id:'sun',x:2260,y:465,w:46,btn:true,col:'#f2c447',sym:'sun'},
   {id:'pp2',x:3030,y:1000,w:44},
@@ -1098,7 +1098,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
   {id:'drop',x:4500,y:600,w:46,btn:true,col:'#5bb8e8',sym:'drop'}],
  roots:[
   {col:'#f2c447',lit:'b:sun',pts:[[600,1000],[900,1000],[1060,1000],[1560,1000],[1900,1000],[2200,1000],[2290,465]]},
-  {col:'#79c552',lit:'b:leaf',pts:[[985,600],[1000,1000],[1560,1000],[2560,1000],[2720,1000],[2875,1000]]},
+  {col:'#79c552',lit:'b:leaf',pts:[[1053,620],[1075,1000],[1560,1000],[2560,1000],[2720,1000],[2875,1000]]},
   {col:'#5bb8e8',lit:'b:drop',pts:[[4523,600],[4600,1000],[4795,1000]]}],
  locks:{x:4795,y:620,list:['sun','leaf','drop']},
  goal:{x:4840,w:130,y:1000},
@@ -1123,11 +1123,11 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5000,H:1300,
     {say:'Bea sends a tight vine down to the leaf by the ledge.',do:'walk',w:'B',x:2112},{do:'vine',w:'B',a:7},
     {say:'Pip jumps up, grabs Bea\u2019s vine and climbs up to her.',do:'walk',w:'P',x:2062},{do:'mount',w:'P',t:.02,jump:1},{do:'vjump',w:'P',x:2150,y:690},{do:'let',w:'B'},
     {say:'Climb up together and press the sun.',do:'jump',w:'B',x:2235,y:615},{do:'jump',w:'B',x:2150,y:540},{do:'walk',w:'B',x:2180},{do:'jump',w:'B',x:2250,y:465},{do:'walk',w:'B',x:2283},{do:'waitc',c:'b:sun'}]},
-  {name:'Return to the Roots',done:'b:leaf',btn:['sun'],at:{pip:[620,1000],bea:[520,1000]},
-   hints:['The sun opened a way back across the ravine, and a branch has appeared back at the start.','The lever moves the branch between two places. Neither one gets you all the way up on its own.','With the branch low, swing onto the first platform. Then have your partner pull the lever, and swing from the raised branch to the leaf button.'],
-   solve:[{say:'Pip catches the low branch and swings onto the first platform.',do:'walk',w:'P',x:625},{do:'vine',w:'P',a:1,jump:1},{do:'vswing',w:'P',x:820,rel:790,y:800,apex:1},{do:'let',w:'P'},
-    {say:'Bea pulls the lever. The branch swings up high.',do:'walk',w:'B',x:573},{do:'use',w:'B'},{do:'wait',t:1.4},
-    {say:'Pip swings from the raised branch to the leaf button.',do:'walk',w:'P',x:805},{do:'vine',w:'P',a:1,jump:1},{do:'vswing',w:'P',x:985,rel:960,y:600,apex:1},{do:'let',w:'P'},{do:'walk',w:'P',x:985},{do:'waitc',c:'b:leaf'}]},
+  {name:'Return to the Roots',done:'b:leaf',btn:['sun'],at:{pip:[650,1000],bea:[600,1000]},
+   hints:['The sun opened a way back across the ravine, and a hanging vine has appeared back at the start. The lever is up on the wooden platform.','A moving leaf carries whoever is holding on. Anyone hanging from the vine when the lever is pulled gets lifted up.','One of you shoots a tight vine to the low leaf. The other climbs it, hops onto the platform and pulls the lever. Whoever is still holding the vine gets lifted. Swing to the leaf button.'],
+   solve:[{say:'Pip shoots a tight vine to the low leaf.',do:'walk',w:'P',x:650},{do:'vine',w:'P',a:1},
+    {say:'Bea climbs it and hops onto the platform.',do:'walk',w:'B',x:600,max:30},{do:'mount',w:'B',t:.98},{do:'vjump',w:'B',x:790,y:760},
+    {say:'Bea pulls the lever. The vine lifts Pip up high!',do:'walk',w:'B',x:839},{do:'use',w:'B'},{do:'wait',t:1.6},{say:'Pip swings over to the leaf button.',do:'vswing',w:'P',x:1050,rel:1000,y:620,apex:1},{do:'walk',w:'P',x:1053},{do:'waitc',c:'b:leaf'}]},
   {name:'The Moving Canopy',done:'x:3800',btn:['sun','leaf'],at:{pip:[3052,1000],bea:[3095,1000]},
    hints:['Two branches move over the water. The second one only moves while someone stands on the stone.','Ride the first branch, then grab the second one when it comes close.','One holds the stone. The other rides both branches across and presses the button on the far bank. It starts a raft for the one left behind.'],
    solve:[{say:'Head right, past the hollow tree.',do:'both',x:[2530,2545],j:[[1975,1998]],max:30,unless:'x:2720'},{do:'vine',w:'P',a:8,jump:1,unless:'xs:P:2720'},{do:'vswing',w:'P',x:2770,rel:2700,y:1000,unless:'xs:P:2720'},{do:'vine',w:'B',a:8,jump:1,unless:'xs:B:2720'},{do:'vswing',w:'B',x:2790,rel:2700,y:1000,unless:'xs:B:2720'},
