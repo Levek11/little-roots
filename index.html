@@ -254,7 +254,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </div></div>
 <div class="rotate" role="alert"><h1 class="rtitle">Little<br>Roots</h1><p class="rdesc">Two sprouts, one vine, a whole forest to cross together.</p><svg viewBox="0 0 48 48"><rect x="14" y="6" width="20" height="36" rx="4"/><line x1="22" y1="37" x2="26" y2="37"/></svg><p>Rotate your phone to play</p></div>
 <canvas id="c" aria-label="Little Roots game"></canvas>
-<script>setTimeout(()=>{const s=document.getElementById("splash");if(s){s.classList.add("out");setTimeout(()=>s.remove(),700)}},5800)</script>
+<script>(function(){function fit(){var pt=matchMedia("(orientation:portrait)").matches,h=pt?Math.max(innerHeight,screen.height,screen.width>screen.height?0:screen.height):innerHeight;var els=[document.getElementById("splash"),document.querySelector(".rotate")];for(var i=0;i<els.length;i++){var e=els[i];if(e){e.style.height=h+"px";e.style.bottom="auto"}}document.documentElement.style.background=pt?(document.getElementById("splash")?"#4f7d3e":"#f4ead0"):"";}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});setTimeout(fit,500)})();</script>
+<script>setTimeout(()=>{const s=document.getElementById("splash");if(s){s.classList.add("out");setTimeout(()=>{s.remove();if(matchMedia("(orientation:portrait)").matches)document.documentElement.style.background="#f4ead0"},700)}},5800)</script>
 
 <div class="hud hide" id="hud">
   <span class="pill" id="status">Little Roots</span><span class="sp"></span>
