@@ -2248,17 +2248,22 @@ function branchMesh(w,h,leafy){const g=new THREE.Group();const c=new THREE.Mesh(
  if(leafy){const lm=new THREE.MeshStandardMaterial({color:'#6fa648',roughness:.8,side:THREE.DoubleSide});for(let k=0;k<Math.max(3,w/22);k++){const lf=new THREE.Mesh(leafGeo,lm);lf.position.set(r2()*w,-h/2+(r2()-.5)*8,-8+r2()*16);lf.rotation.set(Math.PI*(r2()<.5?0:1)+r2()*.8-.4,r2()*3,r2()-.5);lf.scale.setScalar(1.6+r2());g.add(lf)}}
  return shade(g)}
 function ropeUp(x,y,len){const rp=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.3,len,6),M.rope);rp.position.set(x,y+len/2,0);return rp}
+var VINE_M;function vineM(){return VINE_M||(VINE_M=new THREE.MeshStandardMaterial({color:'#5f9a3a',roughness:.75}))}
+function tendril(w,leafy){const g=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.8,w,8),vineM());c.rotation.z=Math.PI/2;c.position.set(w/2,0,0);g.add(c);
+ if(leafy){const lm=new THREE.MeshStandardMaterial({color:'#7cbd4f',roughness:.8,side:THREE.DoubleSide});for(let k=0;k<Math.max(2,w/26);k++){const lf=new THREE.Mesh(leafGeo,lm);lf.position.set(8+r2()*(w-16),(r2()<.5?-3:3),-4+r2()*8);lf.rotation.set(r2()*.6,r2()*3,(r2()<.5?0:Math.PI)+r2()-.5);lf.scale.setScalar(1.1+r2()*.5);g.add(lf)}}return g}
+function hangVine(x,y,len){const g=new THREE.Group();const rp=new THREE.Mesh(new THREE.CylinderGeometry(2,2,len,8),vineM());rp.position.set(x,y+len/2,0);g.add(rp);
+ const lm=new THREE.MeshStandardMaterial({color:'#7cbd4f',roughness:.8,side:THREE.DoubleSide});for(let k=0;k<6;k++){const lf=new THREE.Mesh(leafGeo,lm);lf.position.set(x+(r2()-.5)*6,y+14+k*22+r2()*8,(r2()-.5)*6);lf.rotation.set(0,r2()*3,(k%2?1:-1)*(.6+r2()*.4));g.add(lf)}return g}
 function buildV2(){V2R={anchors:[],btns:[],levers:[],movers:[],roots:[],locks:[]};
  for(const b of solids)if(b.mv){b.bx=b.x;b.by=b.y;const M2=b.mv;let o=null;
   if(b.k==='branch2'){const ext=M2.pos?M2.pos[1]:[b.x,b.y],ret=M2.pos?M2.pos[0]:[b.x,b.y];
-   if(M2.grow){const left=ret[0]>ext[0],root=left?ext[0]+b.w:ext[0];o=new THREE.Group();const arm=branchMesh(b.w,b.h,true);const pivot=new THREE.Group();pivot.add(arm);arm.position.x=left?-b.w:0;pivot.position.set(root,-ext[1],0);o.add(pivot);
-    const gy=groundBelow(root+(left?6:-6),ext[1]),tr=new THREE.Mesh(uvScale(new THREE.CylinderGeometry(9,13,gy-ext[1]+30,12),1,2),M.bark);tr.position.set(root+(left?6:-6),-(ext[1]+gy)/2+10,-6);o.add(shade(tr));
+   if(M2.grow){const left=ret[0]>ext[0],root=left?ext[0]+b.w:ext[0];o=new THREE.Group();const arm=tendril(b.w,true);const pivot=new THREE.Group();pivot.add(arm);arm.position.set(left?-b.w:0,-b.h/2,0);pivot.position.set(root,-ext[1],0);o.add(pivot);
+    const gy=groundBelow(root+(left?4:-4),ext[1]),pts=[];for(let k=0;k<=8;k++){const f=k/8;pts.push(new THREE.Vector3(root+(left?4:-4)+Math.sin(f*5)*6,-(gy-(gy-ext[1]-b.h/2)*f),-4))}const st=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,2.8,6),vineM());o.add(st);
     b.grow={pivot,left,root,ext,ret};LG.add(o);b.obj=o;continue}
-   o=new THREE.Group();const arm=branchMesh(b.w,b.h,true);o.add(arm);o.add(ropeUp(16,0,1400),ropeUp(b.w-16,0,1400))}
+   o=new THREE.Group();for(const a of HOOKS)if(a.on===b.id)o.add(hangVine(a.ox,-a.oy,1400));}
   else if(b.k==='gate2'){o=new THREE.Group();const lg=new THREE.Mesh(uvScale(new THREE.CylinderGeometry(b.w/2+3,b.w/2+5,b.h,18),1.5,4),M.bark);lg.position.set(b.w/2,-b.h/2,0);o.add(lg);
    for(let k=0;k<5;k++){const rt=new THREE.Mesh(new THREE.TorusGeometry(b.w/2+5,2.4,6,16),M.moss);rt.rotation.x=Math.PI/2;rt.position.set(b.w/2,-60-k*120,0);o.add(rt)}shade(o)}
-  else if(b.k==='hang'){o=new THREE.Group();const arm=branchMesh(110,10,true);arm.position.set(-49,4,0);o.add(arm,ropeUp(-40,4,1400),ropeUp(56,4,1400));
-   const P=M2.path;if(P){const rail=branchMesh(P[1][0]-P[0][0]+160,14,true);rail.position.set(P[0][0]-80,-(P[0][1]-150),-30);LG.add(rail)}}
+  else if(b.k==='hang'){o=new THREE.Group();for(const a of HOOKS)if(a.on===b.id)o.add(hangVine(a.ox,-a.oy,150));
+   const P=M2.path;if(P){const rail=tendril(P[1][0]-P[0][0]+160,true);rail.position.set(P[0][0]-80,-(P[0][1]-144),-6);LG.add(rail)}}
   else if(b.k==='raft'){o=new THREE.Group();for(let k=0;k<5;k++){const lg=new THREE.Mesh(uvScale(new THREE.CylinderGeometry(b.h/2,b.h/2,60,10),1,1),M.bark);lg.rotation.x=Math.PI/2;lg.position.set(10+k*20,-b.h/2,0);o.add(lg)}const cr=new THREE.Mesh(new THREE.BoxGeometry(b.w,4,8),M.rope);cr.position.set(b.w/2,-2,24);o.add(cr,cr.clone());o.children[o.children.length-1].position.z=-24;shade(o)}
   if(o){o.position.set(b.x,-b.y,0);LG.add(o);b.obj=o}
   else if(b.obj){b.objBase=b.obj.position.clone()}}
@@ -2479,7 +2484,7 @@ let last=performance.now(),acc=0,uiRoot=null;
 function frame(now){
  let dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
  if(mode&&playing){acc+=dt;
-  if(mode==='online'&&them&&them.stamp){const age=Math.min(.15,(now-them.stamp)/1000),gx=them.tx+(them.a?0:them.vx*age),gy=them.ty+(them.a?0:them.vy*age);
+  if(mode==='online'&&them&&them.stamp){const age=Math.min(.15,(now-them.stamp)/1000),gx=them.tx+(them.a||them.onv?0:them.vx*age),gy=them.ty+(them.a||them.onv?0:them.vy*age);
    if(Math.hypot(gx-them.x,gy-them.y)>220){them.x=gx;them.y=gy}else{const k=Math.min(1,dt*14);them.x+=(gx-them.x)*k;them.y+=(gy-them.y)*k}}
   if(cut){acc=0;for(const r of['pip','bea']){KB[r]={};Q[r].j=0;Q[r].r=0;Q[r].k=0}}
   while(acc>=1/120){const h=1/120;acc-=h;
