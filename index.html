@@ -1665,7 +1665,7 @@ let padShown=null;
 const padState=id=>!LEVELS[id]?'soon':isDone(id)?'done':isOpen(id)?'open':'locked';
 function reachedEnv(){let e=0;for(const id of ORDER)if(LEVELS[id]&&isOpen(id))e=Math.max(e,LEVELS[id].env);return e}
 function padUnder(s){if(!s||!s.g)return null;const cx=s.x+SW/2;return HUBPADS.find(p=>(padState(p.id)==='open'||padState(p.id)==='done')&&cx>p.x-4&&cx<p.x+p.w+4&&Math.abs(s.y+SH-p.y)<3)||null}
-function updatePadCard(){const s=mode==='local'?active:me,p=LV&&LV.hub&&playing?padUnder(s):null,id=p?p.id:null,st=id?padState(id):null,key=id?id+st:null;
+function updatePadCard(){if(['menuOv','hintOv','doneOv','startOv','waitOv'].some(i=>!$(i).classList.contains('hide'))){if(padShown!=='__ov'){padShown='__ov';show('padCard',false)}return}const s=mode==='local'?active:me,p=LV&&LV.hub&&playing?padUnder(s):null,id=p?p.id:null,st=id?padState(id):null,key=id?id+st:null;
  if(key===padShown)return;padShown=key;show('padCard',!!p);if(!p)return;
  const E=ENVS[p.env],lv=LEVELS[id];$('padTitle').textContent='Level '+levelNum(id)+(lv?' \u00b7 '+lv.name:'');
  const prev='Level '+(levelNum(id)-1);
@@ -1677,7 +1677,7 @@ $('pickPip').onclick=()=>chooseMode('online','pip');$('pickBea').onclick=()=>cho
 $('changeMode').onclick=()=>{mode=null;playing=false;['hud','padL','padR','menuOv','padCard'].forEach(i=>show(i,false));show('startOv',true);them=mk('bea');me=mk('pip');sendPresence();updateStart()};
 $('padPlay').onclick=()=>{const p=padUnder(mode==='local'?active:me);if(p&&(padState(p.id)==='open'||padState(p.id)==='done'))startLevel(p.id,true)};
 $('testBtn').textContent='Test mode: '+(TEST?'On':'Off');$('testBtn').onclick=()=>{try{localStorage.setItem('lrTest',TEST?'0':'1')}catch(e){}location.reload()};$('resetBtn').onclick=resetProgress;
-$('menuBtn').onclick=()=>show('menuOv',true);$('resumeBtn').onclick=()=>show('menuOv',false);
+$('menuBtn').onclick=()=>{show('padCard',false);padShown='__ov';show('menuOv',true)};$('resumeBtn').onclick=()=>show('menuOv',false);
 $('hopBtn').onclick=()=>{hop();show('menuOv',false)};
 $('redoBtn').onclick=()=>{resetTo(currentSec(),true);show('menuOv',false)};
 $('restartBtn').onclick=()=>{resetTo(0,true);lastSec=0;show('menuOv',false)};
