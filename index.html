@@ -1213,9 +1213,9 @@ function v2Movers(dt,snap){
  for(const a of HOOKS){const m=a.on?MOV.find(q=>q.id===a.on):null;if(m){const ox=a.x,oy=a.y;a.x=m.x+a.ox;a.y=m.y+a.oy;a.vis=m.shown&&condOk(a.show);
    if(a.slip&&!snap&&(Math.abs(a.x-ox)+Math.abs(a.y-oy)>.01))for(const s of [me,them])if(s&&s.hk===a.i)v2Release(s)}
   else a.vis=condOk(a.show)}}
-const solidOn=b=>!b.oneway&&!b.broken&&!b.off;
+const solidOn=b=>!b.oneway&&!b.broken&&!b.off&&!veiled(b);
 function blocked2(x,y){for(const b of solids)if(solidOn(b)&&x<b.x+b.w&&x+SW>b.x&&y<b.y+b.h&&y+SH>b.y)return true;return false}
-function groundUnder2(s){for(const b of solids)if(!b.broken&&!b.off&&s.x+SW>b.x+1&&s.x<b.x+b.w-1&&Math.abs(s.y+SH-b.y)<2.5)return b;return null}
+function groundUnder2(s){for(const b of solids)if(!b.broken&&!b.off&&!veiled(b)&&s.x+SW>b.x+1&&s.x<b.x+b.w-1&&Math.abs(s.y+SH-b.y)<2.5)return b;return null}
 function vSeg(o){if(!o||o.hk<0||o.vm!=='t')return null;const a=HOOKS[o.hk];if(!a||!a.vis)return null;
  const ax=o.x+SW/2,ay=o.y+SH/2-2,bx=a.x,by=a.y,dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy)||1;
  return{ax,ay,bx,by,dx,dy,len,walk:Math.abs(dy)<=Math.abs(dx)*.75}}
@@ -1262,7 +1262,7 @@ function step2(s,o,dt){
  const wasG=s.g;
  s.x+=s.vx*dt;for(const b of solids)if(solidOn(b)&&ov(s,b)){if(!b.mv&&s.y+SH-b.y<=(wasG?10:22)&&!blocked2(s.x,b.y-SH)){s.y=b.y-SH;if(s.vy>0)s.vy=0;continue}if(s.vx>0)s.x=b.x-SW;else if(s.vx<0)s.x=b.x+b.w;s.vx=0}
  s.g=false;const pb=s.y+SH;s.y+=s.vy*dt;
- for(const b of solids)if(!b.broken&&!b.off&&ov(s,b)&&(!b.oneway||(s.vy>0&&pb<=b.y+1))){if(s.vy>0){s.y=b.y-SH;s.vy=0;s.g=true}else if(s.vy<0){s.y=b.y+b.h;s.vy=0}}
+ for(const b of solids)if(!b.broken&&!b.off&&!veiled(b)&&ov(s,b)&&(!b.oneway||(s.vy>0&&pb<=b.y+1))){if(s.vy>0){s.y=b.y-SH;s.vy=0;s.g=true}else if(s.vy<0){s.y=b.y+b.h;s.vy=0}}
  if(sw&&s.hk>=0&&HOOKS[s.hk]){const a=HOOKS[s.hk],cx=s.x+SW/2,cy=s.y+SH/2,dx=cx-a.x,dy=cy-a.y,d=Math.hypot(dx,dy)||1;
   if(d>=s.hL-.5){const nx=dx/d,ny=dy/d,ex=Math.max(0,d-s.hL);s.x-=nx*ex;s.y-=ny*ex;const vr=s.vx*nx+s.vy*ny;if(vr>0){s.vx-=nx*vr;s.vy-=ny*vr}pushOut2(s);
    const ca=ny,cap=Math.sqrt(Math.max(0,2*G*s.hL*(ca-Math.cos(V2.maxAng)))),sp2=Math.hypot(s.vx,s.vy);if(sp2>cap+1&&!s.g){const k=(cap+1)/sp2;s.vx*=k;s.vy*=k}}}
@@ -2153,7 +2153,7 @@ const aV=new THREE.Vector2(),bV=new THREE.Vector2();
 let perfN=0,perfT=0;
 function render(dt){
  if(dt>0&&quality>0&&perfN<240){perfN++;if(perfN>60)perfT+=dt;if(perfN===240){const avg=perfT/180;if(avg>1/42){quality=0;resize();sun.shadow.mapSize.set(512,512);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}}
- const lead=playing?(mode==='local'?active:me):{x:CP[0][0]+120,y:CPY[0]-20,f:1},pal=!playing||LV.v2?null:mode==='local'?(active===me?them:me):(partnerHere()?them:null);
+ const lead=playing?(mode==='local'?active:me):{x:CP[0][0]+120,y:CPY[0]-20,f:1},pal=!playing||LV.v2||LV.hub?null:mode==='local'?(active===me?them:me):(partnerHere()?them:null);
  const focus=pal?{x:lead.x*.62+pal.x*.38,y:lead.y*.62+pal.y*.38,f:lead.f}:lead;
  const spanX=pal?Math.abs(lead.x-pal.x):0,spanY=pal?Math.abs(lead.y-pal.y):0;
  const halfH=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),base=LV.v2?(zoomOut?[640,1240]:[380,720]):[330,640],needH=clamp(Math.max(base[0],spanY+190),base[0],Math.max(560,base[0])),needW=clamp(Math.max(base[1],spanX+300),base[1],Math.max(960,base[1]));
@@ -2211,7 +2211,7 @@ function render(dt){
  for(const r of['pip','bea'])if(r!==me.role&&(!other||other.role!==r))RIG[r].g.visible=false;
  stepFx(dt);checkFx(me);if(them)checkFx(them);
  drawLasso(me);if(other)drawLasso(other);else lassoLines[me.role==='pip'?'bea':'pip'].visible=false;
- if(other&&LV.v2){animSprout(other,me,dt);hideVine()}else if(other){animSprout(other,me,dt);aV.set(me.x+SW/2,me.y+SH*.55);bV.set(other.x+SW/2,other.y+SH*.55);vineMesh.visible=true;vineStep(aV,bV,ropeLen(me,other),Math.min(dt,1/30))}else hideVine();
+ if(other&&(LV.v2||LV.hub)){animSprout(other,me,dt);hideVine()}else if(other){animSprout(other,me,dt);aV.set(me.x+SW/2,me.y+SH*.55);bV.set(other.x+SW/2,other.y+SH*.55);vineMesh.visible=true;vineStep(aV,bV,ropeLen(me,other),Math.min(dt,1/30))}else hideVine();
  // overlays
  const c=!playing?null:mode==='local'?active:me,o=c&&(c===me?other:me);
  const swingTip=c&&o&&o.a&&!c.g&&swingSpot(o)&&c.y>o.y+30;place2D(tipEl,0,0,false);
@@ -2484,11 +2484,11 @@ function frame(now){
   if(cut){acc=0;for(const r of['pip','bea']){KB[r]={};Q[r].j=0;Q[r].r=0;Q[r].k=0}}
   while(acc>=1/120){const h=1/120;acc-=h;
    if(demo){demo.tick(h);if(demo.done){const ok=!demo.failed;stopDemo(ok?'That\u2019s how! Your turn.':'');break}}
-   if(LV.v2){try{if(mode==='local'){step2(me,them,h);step2(them,me,h)}else step2(me,partnerHere()?them:null,h);world2(h)}catch(e){console.error(e);for(const s of[me,them])if(s&&!isFinite(s.x+s.y)){s.x=CP[0][0];s.y=CPY[0];s.vx=s.vy=0;s.hk=-1;s.onv=null}}}
+   if(LV.v2||LV.hub){try{if(mode==='local'){step2(me,them,h);step2(them,me,h)}else step2(me,partnerHere()?them:null,h);world2(h)}catch(e){console.error(e);for(const s of[me,them])if(s&&!isFinite(s.x+s.y)){s.x=CP[0][0];s.y=CPY[0];s.vx=s.vy=0;s.hk=-1;s.onv=null}}}
    else{if(mode==='local'){step(me,them,h);step(them,me,h)}else step(me,partnerHere()?them:null,h);world(h)}}
   const cs=currentSec();if(cs>lastSec)lastSec=cs;
   if(!done&&!demo&&!LV.hub&&partnerHere()){const inG=s=>s.x+SW/2>goal.x+5&&s.x+SW/2<goal.x+goal.w-5&&s.y+SH<=goal.y+8;if(inG(me)&&inG(them))levelComplete()}
-  if(LV.v2){const c=mode==='local'?active:me,near=!!nearLever(c),hk=c.hk>=0,cl=!!(c.onv&&!c.onv.walk),key='v'+(+near)+(+hk)+(+cl);
+  if(LV.v2||LV.hub){const c=mode==='local'?active:me,near=!!nearLever(c),hk=c.hk>=0,cl=!!(c.onv&&!c.onv.walk),key='v'+(+near)+(+hk)+(+cl);
    if(uiRoot!==key){uiRoot=key;const rb=$('rootB'),pb=$('pullB'),sb=$('slackB'),ab=$('actB');rb.textContent='Use';rb.classList.remove('on');rb.classList.toggle('dis',!near);pb.textContent='Up';sb.textContent='Down';pb.classList.toggle('dis',!cl);sb.classList.toggle('dis',!cl);ab.textContent='Let go';ab.classList.toggle('hide',!hk);ab.classList.add('on')}}
   else{const c=mode==='local'?active:me,hk=c.hk>=0,ni=!hk&&!c.a?nearHook(c):-1,key=(c.a?1:0)+'|'+(hk?1:0)+'|'+(ni>=0?1:0);
    if(uiRoot!==key){uiRoot=key;$('rootB').textContent='Root';$('pullB').textContent='Pull';$('slackB').textContent='Slack';$('rootB').classList.remove('dis');$('rootB').classList.toggle('on',c.a);$('pullB').classList.toggle('dis',!(c.a||hk));$('slackB').classList.toggle('dis',!(c.a||hk));
