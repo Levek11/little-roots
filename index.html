@@ -1250,8 +1250,8 @@ function step2(s,o,dt){
    if(g.walk)t+=dir*sx*V2.walkV*dt/g.len;
    else{const v=((h.pull?1:0)-(h.slack?1:0))*up+(dir?dir*sx:0);t+=clamp(v,-1,1)*V2.climbV*dt/g.len}
    if(g.walk&&(t>1.02||t<-.02)){s.onv=null;s.g=false;s.vx=dir*SPEED*.6;s.vy=0;s.offT=.25}
-   else{t=clamp(t,0,1);const [px,py]=segPt(g,t),nx=px-SW/2,ny=g.walk?py-SH:py-SH/2;
-    s.x=nx;s.y=ny;s.onv.t=t;s.vx=0;s.vy=0;s.g=g.walk;s.onv.walk=g.walk;return}}}}
+   else{t=clamp(t,0,1);const [px,py]=segPt(g,t),nx=px-SW/2,ny=py-SH,ox=s.x;
+    s.x=nx;s.y=ny;s.onv.t=t;s.vx=clamp((nx-ox)/Math.max(dt,1e-4),-SPEED,SPEED);if(Math.abs(s.vx)<15&&Math.abs(nx-ox)>.05)s.vx=Math.sign(nx-ox)*20;s.vy=0;s.g=true;s.onv.walk=g.walk;return}}}}
  let sw=s.hk>=0&&s.vm==='s';
  if(s.g)s.vx=approach(s.vx,dir*SPEED,2400*dt);else if(!sw)s.vx=approach(s.vx,dir*SPEED,1300*dt);
  if(q.j){q.j=0;if(s.g){s.vy=-J2();s.g=false}else if(sw){v2Release(s);s.offT=.15;sw=false}}
@@ -1272,7 +1272,7 @@ function step2(s,o,dt){
  if(g&&!s.offT&&s.hk<0){const cx=s.x+SW/2;
   if(g.walk){const t=(cx-g.ax)/(g.dx||1);if(t>=0&&t<=1){const ly=g.ay+g.dy*t,feet=s.y+SH;
     if((!s.g&&s.vy>=0&&pb<=ly+3&&feet>=ly-3)||(s.g&&dir&&dir*Math.sign(g.dx)>0&&feet-ly>=-2&&feet-ly<=20&&t<.25)){s.onv={t,walk:true};s.x=cx-SW/2;s.y=ly-SH;s.vx=s.vy=0;s.g=true}}}
-  else{const c=segClosest(g,cx,s.y+SH/2);if(c.d<V2.grab&&(!s.g||h.pull||(dir&&dir*Math.sign(g.dx)>0&&c.t<.3))){s.onv={t:c.t,walk:false};s.vx=s.vy=0;s.g=false}}}
+  else{const c=segClosest(g,cx,s.y+SH*.75);if(c.d<V2.grab+4&&(!s.g||h.pull||(dir&&dir*Math.sign(g.dx)>0&&c.t<.3))){s.onv={t:c.t,walk:false};s.vx=s.vy=0;s.g=false}}}
  v2Safe(s);
  if(inWater(s)||s.y>WH+40)v2Respawn(s);
  s.x=clamp(s.x,0,WW-SW);
