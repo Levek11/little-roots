@@ -1961,7 +1961,10 @@ function drawVine2(s,A,B,e,taut){const V=vineSet(s.role),d=A.distanceTo(B);if(d<
  const nl=Math.min(V.leaves.length,Math.floor(d/22));V.leaves.forEach((l,i)=>{if(i>=nl){l.visible=false;return}const f=(i+.6)/(nl+.2),p=A.clone().lerp(B,f),sd=i%2?1:-1;p.addScaledVector(nrm,sd*3);l.position.copy(p);
   const ang=Math.atan2(dir.y,dir.x);l.rotation.set(0,0,ang+sd*1.1+(i%3)*.15);l.scale.setScalar(.95+(i%3)*.15);l.visible=true});
  V.curl.visible=e<1;V.curl.position.copy(B);V.curl.rotation.set(0,0,t*10)}
-function drawLasso(s){const m=lassoLines[s.role],tip=lassoTip[s.role],A=lassoAnim[s.role];if(!s||s.hk<0||!HOOKS[s.hk]){m.visible=false;tip.visible=false;A.hk=-1;if(VINEY&&s){const V=vineSet(s.role);V.strands.forEach(q=>q.visible=false);V.leaves.forEach(l=>l.visible=false);V.curl.visible=false}return}const k=HOOKS[s.hk];
+function drawLasso(s){const m=lassoLines[s.role],tip=lassoTip[s.role],A=lassoAnim[s.role];if(!s||s.hk<0||!HOOKS[s.hk]){m.visible=false;tip.visible=false;
+  if(A.hk>=0&&HOOKS[A.hk]&&VINEY&&s&&!s.dead){const H=HOOKS[A.hk];A.rel={x:H.x,y:H.y,t0:t}}A.hk=-1;
+  if(VINEY&&s&&A.rel&&t-A.rel.t0<(window.__RELT||.24)&&!s.dead){const u=(t-A.rel.t0)/(window.__RELT||.24),e=u*u;_a.set(s.x+SW/2,-(s.y+SH*.45),2);_b.set(A.rel.x,-A.rel.y,0);const tp=_b.clone().lerp(_a,e);tp.y+=Math.sin(e*Math.PI)*14;drawVine2(s,_a,tp,0,false);return}
+  if(VINEY&&s){const V=vineSet(s.role);V.strands.forEach(q=>q.visible=false);V.leaves.forEach(l=>l.visible=false);V.curl.visible=false}return}const k=HOOKS[s.hk];
  if(A.hk!==s.hk){A.hk=s.hk;A.t0=t}const u=clamp((t-A.t0)/.22,0,1),e=1-Math.pow(1-u,3);
  _a.set(s.x+SW/2,-(s.y+SH*.45),2);_b.set(k.x,-k.y,0);const tipP=_a.clone().lerp(_b,e);tipP.y+=Math.sin(e*Math.PI)*22;
  const d=_a.distanceTo(tipP);m.position.copy(_a).add(tipP).multiplyScalar(.5);m.scale.set(1,Math.max(.01,d),1);m.quaternion.setFromUnitVectors(_up,tipP.clone().sub(_a).normalize());m.visible=true;
