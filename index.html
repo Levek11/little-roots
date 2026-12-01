@@ -2006,7 +2006,7 @@ function groundBlock(b){const g=new THREE.Group();
  const top=new THREE.Mesh(uvScale(new THREE.BoxGeometry(b.w+6,10,DEPTH+6),b.w/160,DEPTH/160),M.moss);top.position.set(b.x+b.w/2,-b.y-3,(ZB+ZF)/2);
  // mossy overhang lip at the front
  const lip=new THREE.Mesh(new THREE.CylinderGeometry(7,7,b.w+4,8,1),M.moss);lip.rotation.z=Math.PI/2;lip.position.set(b.x+b.w/2,-b.y-4,ZF);
- g.add(body,top,lip);if(typeof NEWLOOK!=='undefined'&&NEWLOOK&&typeof mossRim==='function')mossRim(g,b);return shade(g)}
+ g.add(body,top,lip);return shade(g)}
 function cylX(x0,x1,yTop,r,mat=M.bark){const g=new THREE.Group(),len=x1-x0;const c=new THREE.Mesh(uvScale(new THREE.CylinderGeometry(r,r*1.04,len,24,1,true),2,len/140),mat);c.rotation.z=Math.PI/2;c.position.set(x0+len/2,-(yTop+r),0);
  const cap=new THREE.Mesh(new THREE.CircleGeometry(r,24),M.ring);cap.rotation.y=Math.PI/2;cap.position.set(x1,-(yTop+r),0);const cap2=cap.clone();cap2.rotation.y=-Math.PI/2;cap2.position.x=x0;
  const mo=new THREE.Mesh(uvScale(new THREE.CylinderGeometry(r+1.2,r+1.2,len*.8,24,1,true,-.6,1.2),2,len/140),M.moss);mo.rotation.z=Math.PI/2;mo.position.copy(c.position);mo.rotation.x=0;
@@ -2273,7 +2273,7 @@ function applyEnv(i){envF=i;ENV=Number.isInteger(i)?{...ENVP[clamp(i,0,4)],stars
  sun.color.set(ENV.sun);sun.intensity=ENV.sunI;hemi.color.set(ENV.hemi[0]);hemi.groundColor.set(ENV.hemi[1]);hemi.intensity=ENV.hemi[2];fill.intensity=ENV.fill;
  renderer.toneMappingExposure=ENV.exp;sunGlow.material.color.set(ENV.glow);sunGlow.scale.set(ENV.glowS,ENV.glowS,1);
  dust.material.color.set(ENV.dust);dust.material.opacity=ENV.dustO;dust.material.size=ENV.night?7:5;
- if(typeof lookGrade==='function'&&NEWLOOK)lookGrade();if(LV&&LV.look==='clean'&&typeof cleanGrade==='function')cleanGrade();
+ if(typeof lookOn==='function'&&lookOn())lookGrade();if(LV&&LV.look==='clean'&&typeof cleanGrade==='function')cleanGrade();
  for(const b of fgBokeh)b.material.color.set(ENV.bokehC);const sc2=new THREE.Color('#ffffff').lerp(new THREE.Color('#9fb8ff'),ENV.stars);for(const s of shafts)s.material.color.copy(sc2)}
 let snapNext=false;function snapCamera(){snapNext=true}
 /* --- camera, overlays, render --- */
@@ -2490,6 +2490,8 @@ function anchorAt(px,py){let best=-1,bd=52;for(const a of HOOKS){if(!a.vis)conti
 cv.addEventListener('pointerdown',e=>{if(!playing||!isV2()||demo)return;if(CINE){CINE=null;e.preventDefault();return}const i=anchorAt(e.clientX,e.clientY);if(i>=0){Q[ctrlRole()].v=i;e.preventDefault()}});
 /* ---------- "new look" mockup: layered forest backdrop, warmer grade, god rays, vignette ---------- */
 var NEWLOOK=(()=>{try{return localStorage.getItem('lrLook')==='1'}catch(e){return false}})();
+/* the warm forest-floor look is live on Level 1 (the lrLook flag still previews it anywhere) */
+function lookOn(){return !!(LV&&LV.look!=='clean'&&(curId==='1-1'||NEWLOOK))}
 var LOOK=null;
 function silTex(seed,col,kind){let sd=seed;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;const W=2048,H=1024,c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d');q.fillStyle=col;
  if(kind==='trees'){for(let i=0;i<22;i++){const x=rr()*W,w=18+rr()*60,lean=(rr()-.5)*30;q.beginPath();q.moveTo(x-w/2,H);q.bezierCurveTo(x-w*.45+lean*.3,H*.6,x-w*.35+lean,H*.25,x-w*.3+lean,0);q.lineTo(x+w*.3+lean,0);q.bezierCurveTo(x+w*.35+lean,H*.25,x+w*.45+lean*.3,H*.6,x+w/2,H);q.fill();
@@ -2533,15 +2535,14 @@ function buildLookLevel(L,fy){if(L.lvl){L.g.remove(L.lvl);L.lvl.traverse(o=>{if(
   else if(typ<.88){const bu=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),bushM);bu.scale.set(40+rr()*60,30+rr()*35,40+rr()*50);bu.position.y=12;o.add(bu)}
   else{for(let m=0;m<3;m++)o.add(miniShroom((rr()-.5)*30,0,(rr()-.5)*20,1.6+rr()*1.4,['#d9503f','#e9a64a','#f1e6c8'][m%3]))}
   props.add(o)}
- buildStyleLevel(L,G,fy,wr)}
-function lookTick(){if(typeof cleanTick==='function'&&cleanTick())return;const on=NEWLOOK&&LV;if(!on){if(LOOK){LOOK.g.visible=false;LOOK.v.style.display='none'}return}const L=buildLook();L.g.visible=true;L.v.style.display='block';
+ }
+function lookTick(){if(typeof cleanTick==='function'&&cleanTick())return;const on=lookOn();if(!on){if(LOOK){LOOK.g.visible=false;LOOK.v.style.display='none'}return}const L=buildLook();L.g.visible=true;L.v.style.display='block';
  const fy=LV.hub?2400:floorY();if(L.fy!==fy||L.lvlId!==curId){L.fy=fy;L.lvlId=curId;L.rivers=[];buildLookLevel(L,fy);for(const p of L.sil)p.position.set(2600,-fy+p.userData.h/2-60,p.userData.z)}
- styleTick(L,fy);
  if(L.rivers)for(const tm of L.rivers)tm.map.offset.x=t*1.5*.035;
  for(const b of L.insects){const u=b.userData,a=t*u.sp+u.ph;b.position.set(u.x0+Math.sin(a)*u.r*2+Math.sin(a*.37)*u.r,-fy+u.h+Math.sin(a*1.3)*u.r*.4,u.z+Math.cos(a*.7)*40);
   if(u.kind==='mote')b.material.opacity=.35+.45*Math.max(0,Math.sin(t*1.7+u.ph*3));else{const f=Math.sin(t*14+u.ph)*1.1;u.pl.rotation.y=f;u.pr.rotation.y=-f;b.rotation.y=Math.cos(a)>0?0:Math.PI}}
 }
-function lookGrade(){const warm=new THREE.Color('#a9c6bc');scene.fog.color.lerp(warm,.7);if(!LV||!LV.hub){scene.fog.near=520;scene.fog.far=2700}renderer.toneMappingExposure=1.08;hemi.intensity=1.45;M.moss.color.set('#d8f07a');moss2().cap.color.set('#c4de4e');scene.background.copy(scene.fog.color);sun.color.set('#ffd78e');sun.intensity=Math.max(sun.intensity,3.4);hemi.color.lerp(new THREE.Color('#dcefd0'),.6);hemi.groundColor.lerp(new THREE.Color('#4a3a22'),.5)}
+function lookGrade(){const warm=new THREE.Color('#c9b08a');scene.fog.color.lerp(warm,.6);if(!LV||!LV.hub){scene.fog.near=700;scene.fog.far=3300}renderer.toneMappingExposure=1.02;hemi.intensity=1.45;scene.background.copy(scene.fog.color);sun.color.set('#ffd78e');sun.intensity=Math.max(sun.intensity,3.4);hemi.color.lerp(new THREE.Color('#ffe8c4'),.4);hemi.groundColor.lerp(new THREE.Color('#4a3a22'),.5)}
 
 /* --- style-reference pass: thick mossy caps, drooping moss, teal haze, warm god rays, arching roots, waterfall, foreground framing --- */
 var MOSS2;function moss2(){return MOSS2||(MOSS2={cap:new THREE.MeshStandardMaterial({map:mossT,color:'#b6d24a',roughness:1}),drip:new THREE.MeshStandardMaterial({color:'#8fb437',roughness:1,side:THREE.DoubleSide}),stone:new THREE.MeshStandardMaterial({map:stoneT,color:'#8a7a63',roughness:1})})}
