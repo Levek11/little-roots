@@ -2346,7 +2346,16 @@ function iconCanvas(sym,col,lit){const c=document.createElement('canvas');c.widt
 var V2R,POOFS=[];
 function poof(x,y){const g=new THREE.Group();g.position.set(x,-y,10);const parts=[];for(let k=0;k<12;k++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:dotT,color:k%3?'#fffbe8':'#cfe9a8',transparent:true,depthWrite:false,opacity:.9}));const a=k/12*6.283;sp.userData={vx:Math.cos(a)*(40+r2()*40),vy:Math.sin(a)*(40+r2()*40)+30};sp.scale.setScalar(18+r2()*12);g.add(sp);parts.push(sp)}LG.add(g);POOFS.push({g,parts,t0:t})}
 function groundBelow(x,y){let gy=WH;for(const b of solids)if(!b.mv&&!b.oneway&&x>=b.x&&x<=b.x+b.w&&b.y>=y&&b.y<gy)gy=b.y;return gy}
-function anchorMesh(a){const g=new THREE.Group();
+var NEWVIS=true;
+function anchorMesh2(a){const g=new THREE.Group();
+ const glowM=new THREE.MeshStandardMaterial({color:'#fff4d6',roughness:.55,emissive:'#fff0b8',emissiveIntensity:.25});
+ const flower=new THREE.Group();for(let k=0;k<5;k++){const an=k/5*6.283+.3,pt=new THREE.Mesh(new THREE.SphereGeometry(4.6,14,10),glowM);pt.scale.set(1,1.55,.45);pt.position.set(Math.cos(an)*6.4,Math.sin(an)*6.4,0);pt.rotation.z=an-1.5708;flower.add(pt)}
+ const ctr=new THREE.Mesh(new THREE.SphereGeometry(3.6,14,10),new THREE.MeshStandardMaterial({color:'#f2b93b',roughness:.5,emissive:'#f6a91f',emissiveIntensity:.35}));ctr.scale.z=.7;ctr.position.z=1.6;flower.add(ctr);
+ const lm=new THREE.MeshStandardMaterial({color:'#6fb24a',roughness:.7,side:THREE.DoubleSide});for(const sd of[-1,1]){const lf=new THREE.Mesh(leafGeo,lm);lf.scale.setScalar(1.5);lf.rotation.z=sd*1.05+Math.PI;lf.position.set(sd*6,-8,-1.5);g.add(lf)}
+ const ringM=new THREE.MeshBasicMaterial({color:'#fff8d8',transparent:true,opacity:0}),ring=new THREE.Mesh(new THREE.TorusGeometry(17,1.1,6,36),ringM);
+ const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:dotT,color:'#fff2b0',transparent:true,opacity:.2,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(60,60,1);halo.position.z=-2;
+ g.add(flower,ring,halo);g.userData={ringM,halo,glowM,ring,flower};return g}
+function anchorMesh(a){if(NEWVIS)return anchorMesh2(a);const g=new THREE.Group();
  const glowM=new THREE.MeshStandardMaterial({color:'#bfe86a',roughness:.5,emissive:'#d4ff6a',emissiveIntensity:.25,side:THREE.DoubleSide});
  const bud=new THREE.Mesh(new THREE.SphereGeometry(5,14,10),glowM);bud.scale.set(1,1.2,1);
  for(let k=0;k<4;k++){const lf=new THREE.Mesh(leafGeo,glowM);const an=k/4*6.283+.4;lf.rotation.set(0,0,an);lf.position.set(Math.cos(an+1.57)*2,Math.sin(an+1.57)*2,0);lf.scale.setScalar(1.25);g.add(lf)}
@@ -2386,7 +2395,21 @@ function buildV2(){V2R={anchors:[],btns:[],levers:[],movers:[],roots:[],locks:[]
   for(let k=0;k<8;k++){const lf=new THREE.Mesh(leafGeo,new THREE.MeshStandardMaterial({color:'#6fa648',side:THREE.DoubleSide}));lf.position.set((r2()-.5)*130,20+r2()*140,8);lf.rotation.set(0,0,r2()*6);lf.scale.setScalar(1.6);inner.add(lf)}
   shade(d);LG.add(d);V2R.door={g:d,inner,open:0}}
  for(const a of HOOKS){const g=anchorMesh(a);g.position.set(a.x,-a.y,6);LG.add(g);a.obj=g;V2R.anchors.push(a)}
- for(const p of plates){if(p.btn){if(p.obj){LG.remove(p.obj)}const g=new THREE.Group();g.position.set(p.x+p.w/2,-(p.gy??p.y),0);
+ for(const p of plates){if(p.btn&&NEWVIS){if(p.obj){LG.remove(p.obj)}const g=new THREE.Group();g.position.set(p.x+p.w/2,-(p.gy??p.y),0);
+   const sm=new THREE.MeshStandardMaterial({map:stoneT,color:'#a59d8c',roughness:.95,flatShading:true}),base=new THREE.Mesh(new THREE.CylinderGeometry(p.w/2+8,p.w/2+12,9,10),sm);base.position.y=4.5;
+   const moss=new THREE.Mesh(new THREE.TorusGeometry(p.w/2+8,2.6,6,20),M.moss);moss.rotation.x=Math.PI/2;moss.position.y=9;
+   const cap=new THREE.Group(),stalk=new THREE.Mesh(new THREE.CylinderGeometry(p.w*.22,p.w*.28,8,14),new THREE.MeshStandardMaterial({color:'#f1e6c8',roughness:.8}));stalk.position.y=-2;
+   const capM=new THREE.MeshStandardMaterial({color:'#d9503f',roughness:.5,emissive:'#ff7a50',emissiveIntensity:.08}),dome=new THREE.Mesh(new THREE.SphereGeometry(p.w/2,24,12,0,Math.PI*2,0,Math.PI/2),capM);dome.scale.y=.55;dome.position.y=2;
+   const rim=new THREE.Mesh(new THREE.TorusGeometry(p.w/2-1,1.6,6,24),capM);rim.rotation.x=Math.PI/2;rim.position.y=2.2;
+   const spotM=new THREE.MeshStandardMaterial({color:'#fff3dc',roughness:.6});for(let k=0;k<6;k++){const a=k/6*6.283+.4,r=k%2?p.w*.3:p.w*.18,sp=new THREE.Mesh(new THREE.SphereGeometry(k%2?2.6:3.4,10,8),spotM);const yy=Math.sqrt(Math.max(0,1-(r/(p.w/2))**2))*p.w/2*.55;sp.position.set(Math.cos(a)*r,2+yy,Math.sin(a)*r);sp.scale.y=.4;cap.add(sp)}
+   cap.add(stalk,dome,rim);cap.position.y=12;g.add(base,moss,cap);shade(g);LG.add(g);p.v2={g,cap,capM,iconM:{opacity:1,map:{dispose(){}}},lit:false};V2R.btns.push(p)}
+  else if(p.lever&&false){const g=new THREE.Group();g.position.set(p.x+p.w/2,-p.y,0);
+   const st=new THREE.Mesh(uvScale(new THREE.CylinderGeometry(13,16,14,16),1,.4),M.bark);st.position.y=7;const top=new THREE.Mesh(new THREE.CylinderGeometry(13,13,.6,16),M.ring);top.position.y=14.2;
+   const arm=new THREE.Group(),pts=[];for(let k=0;k<=6;k++){const f=k/6;pts.push(new THREE.Vector3(Math.sin(f*2.2)*5,f*42,0))}const stick=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),16,2.4,7),M.bark);
+   const knob=new THREE.Mesh(new THREE.SphereGeometry(5,12,10),new THREE.MeshStandardMaterial({color:'#8fd16f',roughness:.5,emissive:'#b6f08a',emissiveIntensity:.3}));knob.scale.set(1,1.3,1);knob.position.set(Math.sin(2.2)*5,44,0);
+   const lm=new THREE.MeshStandardMaterial({color:'#6fb24a',side:THREE.DoubleSide});for(const sd of[-1,1]){const lf=new THREE.Mesh(leafGeo,lm);lf.scale.setScalar(1.3);lf.rotation.z=sd*.8;lf.position.set(Math.sin(2.2)*5+sd*5,47,0);arm.add(lf)}
+   arm.add(stick,knob);arm.position.y=13;g.add(st,top,arm);shade(g);LG.add(g);p.v2={g,arm,knob};V2R.levers.push(p)}
+  else if(p.btn){if(p.obj){LG.remove(p.obj)}const g=new THREE.Group();g.position.set(p.x+p.w/2,-(p.gy??p.y),0);
    const base=new THREE.Mesh(new THREE.CylinderGeometry(p.w/2+6,p.w/2+9,8,24),new THREE.MeshStandardMaterial({map:stoneT,color:'#9c9484',roughness:.9}));base.position.y=4;
    const capM=new THREE.MeshStandardMaterial({color:p.col,roughness:.45,emissive:p.col,emissiveIntensity:.15}),cap=new THREE.Mesh(new THREE.CylinderGeometry(p.w/2-2,p.w/2,10,24),capM);cap.position.y=12;
    const iconM=new THREE.SpriteMaterial({map:iconCanvas(p.sym,p.col,false),transparent:true,depthWrite:false}),icon=new THREE.Sprite(iconM);icon.scale.set(30,30,1);icon.position.set(0,46,4);
@@ -2408,7 +2431,7 @@ function renderV2(dt){const c=!playing?null:mode==='local'?active:me;
  for(const a of V2R.anchors){const g=a.obj,U=g.userData,mo=a.on?solids.find(q=>q.id===a.on):null;g.position.set(a.x,-a.y+(mo&&mo.dropOff||0),6);const show=a.vis;if(a.poof&&a.wasVis&&!show)poof(a.x,a.y);a.wasVis=show;if(a.pop){a.sc=a.sc??(show?1:0);a.sc+=((show?1:0)-a.sc)*Math.min(1,dt*14);const e=show?1+Math.sin(Math.min(1,a.sc)*Math.PI)*.25:1;g.scale.setScalar(Math.max(.001,a.sc*e));g.visible=a.sc>.02;if(!g.visible)continue}else{g.visible=show;if(!show)continue}
   const inR=c&&c.hk!==a.i&&Math.hypot(a.x-(c.x+SW/2),a.y-(c.y+SH/2))<=V2.R,mine=c&&c.hk===a.i;
   U.glowM.emissiveIntensity=mine?1.1:inR?.7+.25*Math.sin(t*4+a.i):.12;U.halo.material.opacity=mine?.7:inR?.45+.15*Math.sin(t*4+a.i):.08;
-  U.ringM.opacity=inR?.55+.3*Math.sin(t*4):0;U.ring.scale.setScalar(inR?1+.08*Math.sin(t*4):1);g.rotation.z=Math.sin(t*1.3+a.i)*.12}
+  U.ringM.opacity=inR?.55+.3*Math.sin(t*4):0;if(U.flower)U.flower.rotation.z+=dt*(mine?2.2:inR?.9:.15);U.ring.scale.setScalar(inR?1+.08*Math.sin(t*4):1);g.rotation.z=Math.sin(t*1.3+a.i)*.12}
  for(const p of V2R.btns){const on=BTN.has(p.id),V=p.v2;V.cap.position.y+=((on?6:12)-V.cap.position.y)*Math.min(1,dt*10);V.capM.emissiveIntensity=on?1+.2*Math.sin(t*3):.12;
   if(p.sym&&V.lit!==on){V.lit=on;V.iconM.map.dispose();V.iconM.map=iconCanvas(p.sym,p.col,on);V.iconM.needsUpdate=true}V.iconM.opacity=1;}
  for(const p of V2R.levers){const on=plateActive(p),V=p.v2,want=on?.6:-.6;V.arm.rotation.z+=(want-V.arm.rotation.z)*Math.min(1,dt*10);const near=c&&nearLever(c)===p;V.knob.material.emissiveIntensity=near?.9+.3*Math.sin(t*6):.25}
