@@ -1135,9 +1135,8 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5700,H:1300,
   {x:5235,y:850,w:100,h:16,k:'twig',oneway:true},
   {x:5330,y:775,w:100,h:16,k:'twig',oneway:true},
   {x:5425,y:700,w:170,h:16,k:'twig',oneway:true},
-  {x:4040,y:855,w:260,h:16,k:'twig',oneway:true},
+  {x:4040,y:830,w:390,h:16,k:'twig',oneway:true},
   {id:'br2',x:4110,y:692,w:70,h:14,k:'branch2',mv:{pos:[[4110,420],[4110,692]],when:'l:L2',ghost:true,rate:1.4}},
-  {x:4330,y:840,w:100,h:16,k:'twig',oneway:true},
   {x:4460,y:600,w:120,h:16,k:'twig',oneway:true}],
  water:[{x:255,y:1040,w:270,h:200},{x:1060,y:1040,w:230,h:200},{x:2400,y:1040,w:320,h:200},{x:3110,y:1040,w:690,h:200}],
  anchors:[
@@ -1152,7 +1151,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5700,H:1300,
   {x:2580,y:790},                       // 8 connecting pond
   {x:3156,y:796,on:'m1'},              // 9 moving branch 1
   {x:3336,y:796,on:'m2'},              // 10 moving branch 2
-  {x:3960,y:790,show:'p:pp3',pop:1},     // 11 grows out while the lower stone is held
+  {x:3960,y:765,show:'p:pp3',pop:1},     // 11 grows out while the lower stone is held
   {x:4170,y:700,on:'br2',show:'l:L2',slip:true}, // 12 lever branch above the lower path
   {x:4440,y:640}],                      // 13 by the final platform
  plates:[
@@ -1163,14 +1162,14 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5700,H:1300,
   {id:'pp2',x:3030,y:1000,w:44},
   {id:'ferry',x:5500,y:700,w:46,btn:true,col:'#b9ad95'},
   {id:'pp3',x:3890,y:1000,w:44},
-  {id:'L2',x:4130,y:855,w:34,lever:true},
+  {id:'L2',x:4335,y:830,w:34,lever:true},
   {id:'drop',x:4500,y:600,w:46,btn:true,col:'#5bb8e8'}],
  roots:[],
- pans:{sun:[[1220,960,3.6],[760,780]],leaf:[[2860,820],[3230,860]],ferry:[[3560,960,3.2]],drop:[[4905,880,3.8]],L1:[[790,600]],L2:[[4170,820]]},
+ pans:{sun:[[1220,960,3.6],[760,780]],leaf:[[2860,820],[3230,860]],ferry:[[3560,960,3.2]],drop:[[4905,880,3.8]],L1:[[790,600]],L2:[[4250,790]]},
  exitDoor:'b:drop@1.5',
  goal:{x:4840,w:130,y:1000},
  signs:[{x:190,t:'Tap a glowing leaf to shoot your vine. Jump first to swing!'},{x:760,t:'Shoot from the ground and stand still: your vine pulls tight so your partner can walk or climb it.'}],
- decor:[{k:'stem',x:3960,y:-600,top:800,down:1},{k:'hollow',x:2140,y:1000,r:330,h:1500,hw:440,hh:640}],
+ decor:[{k:'stem',x:3960,y:-600,top:775,down:1},{k:'hollow',x:2140,y:1000,r:330,h:1500,hw:440,hh:640}],
  cps:[[100,140,972]],
  sec:[0],
  puzzles:[
@@ -1203,9 +1202,9 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5700,H:1300,
   {name:'The Twin Pathways',done:'b:drop',btn:['sun','leaf','ferry'],at:{pip:[3912,1000],bea:[3950,1000]},
    hints:['The blue droplet button is up high between the trees. There’s a high path and a low path.','The low stone grows a branch for whoever is up top. The lever up top moves a branch for whoever is down low.','One holds the low stone so the other can swing up high and pull the lever. Then swing to the low platform, shoot a vine toward the droplet, and let your partner climb it from above.'],
    solve:[{say:'Pip holds the low stone. A branch grows out.',do:'walk',w:'P',x:3912},{do:'waitc',c:'p:pp3'},{do:'wait',t:.8},
-    {say:'Bea swings up to the high path.',do:'walk',w:'B',x:3940},{do:'vine',w:'B',a:11,jump:1},{do:'vswing',w:'B',x:4070,rel:4040,y:855,apex:1},{do:'let',w:'B'},
-    {say:'Bea pulls the lever. A branch lowers over Pip.',do:'walk',w:'B',x:4147},{do:'use',w:'B'},{do:'wait',t:1.2},
-    {say:'Pip swings onto the low platform.',do:'walk',w:'P',x:4130},{do:'vine',w:'P',a:12,jump:1},{do:'vswing',w:'P',x:4380,rel:4330,y:840,apex:1},{do:'let',w:'P'},
+    {say:'Bea swings up to the high path.',do:'walk',w:'B',x:3940},{do:'vine',w:'B',a:11,jump:1},{do:'vswing',w:'B',x:4070,rel:4040,y:830,apex:1},{do:'let',w:'B'},
+    {say:'Bea walks to the end and pulls the lever. A branch lowers over Pip.',do:'walk',w:'B',x:4352},{do:'use',w:'B'},{do:'wait',t:1.2},
+    {say:'Pip swings up onto the platform.',do:'walk',w:'P',x:4130},{do:'vine',w:'P',a:12,jump:1},{do:'vswing',w:'P',x:4300,rel:4250,y:830,apex:1},{do:'let',w:'P'},
     {say:'Pip shoots a tight vine up toward the droplet.',do:'walk',w:'P',x:4419},{do:'vine',w:'P',a:13},
     {say:'Bea jumps over, climbs Pip’s vine and hops up to the droplet.',do:'walk',w:'B',x:4270},{do:'mount',w:'B',t:.97,jump:1,dir:1},{do:'vjump',w:'B',x:4510,y:600},{do:'walk',w:'B',x:4523},{do:'waitc',c:'b:drop'}]},
   {name:'The Root Door',done:false,btn:['sun','leaf','ferry','drop'],at:{pip:[4560,1000],bea:[4520,1000]},
@@ -1370,7 +1369,7 @@ function v2Cond(c){if(typeof c==='string'){const p=c.split(':');
  if(p[0]==='xs'){const s=who(p[1]);return s.x+SW/2>=+p[2]&&s.g}
  if(p[0]==='axv'){const a=HOOKS[+p[1]];return !!a&&(a.vxs||0)*(+p[2])>0&&(p[3]==null||a.x<=+p[3])}
  if(p[0]==='ax'){const a=HOOKS[+p[1]];return !!a&&a.x>=+p[2]}
- if(p[0]==='mx'){const m=MOV.find(q=>q.id===p[1]);return !!m&&Math.abs(m.x-(+p[2]))<8}}
+ if(p[0]==='mx'){const m=MOV.find(q=>q.id===p[1]);return !!m&&!m.off&&Math.abs(m.x-(+p[2]))<8}}
  return condOk(c)}
 function v2Act(R,a,s,K,cx,steer){const q=s?Q[s.role]:null,fail=()=>{R.failed=true;R.done=true};
  switch(a.do){
