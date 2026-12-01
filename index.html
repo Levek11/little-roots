@@ -183,7 +183,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #startOv .pickttl{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#4c7a3a;margin:4px 0 10px}#netNote:empty{display:none}
 .spland{display:none}@media (orientation:landscape){#splash .spbox{width:100%;aspect-ratio:auto}#splash .spart:not(.spland){display:none}#splash .spland{display:block}#splash .sptitle{left:5%;right:auto;width:44%;top:13%}#splash .spname{font-size:16vh;-webkit-text-stroke:1.1vh #2f5e22}#splash .sptag{font-size:3vh}#splash .sploading{left:5%;right:auto;width:44%;bottom:9%}#splash .spbar{width:70%}}
 #rootB.b.useon{background:#5fae3e;border-color:#cdeeb4;color:#fffdf2;box-shadow:0 0 18px rgba(143,209,111,.75);opacity:1}
-#fadeBlk{position:fixed;inset:0;background:#0d0a06;opacity:0;pointer-events:none;transition:opacity .6s ease;z-index:9000}#fadeBlk.on{opacity:1}
+#fadeBlk{position:fixed;inset:0;background:#fbf7ec;opacity:0;pointer-events:none;transition:opacity .6s ease;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}#fadeBlk.on{opacity:1}#fadeBlk .fbig,#fadeBlk .fsmall{opacity:0;transition:opacity .45s ease}#fadeBlk.txt .fbig,#fadeBlk.txt .fsmall{opacity:1}#fadeBlk .fbig{font-size:clamp(34px,7vw,56px);font-weight:700;color:#2f5e22}#fadeBlk .fsmall{margin-top:8px;font-size:18px;font-weight:700;color:#4c7a3a;letter-spacing:.04em}
 #autoBtnH.autoon{background:#5fae3e;color:#fffdf2;border-color:#cdeeb4}
 </style></head><body>
 <div class="splash" id="splash" aria-label="Little Roots">
@@ -324,7 +324,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 <script>(function(){function fit(){var pt=matchMedia("(orientation:portrait)").matches,h=pt?Math.max(innerHeight,screen.height,screen.width>screen.height?0:screen.height):innerHeight;var els=[document.getElementById("splash"),document.querySelector(".rotate")];for(var i=0;i<els.length;i++){var e=els[i];if(e){e.style.height=h+"px";e.style.bottom="auto"}}document.documentElement.style.background=pt?(document.getElementById("splash")?"#4f7d3e":"#f4ead0"):"";}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});setTimeout(fit,500)})();</script>
 <script>setTimeout(()=>{const s=document.getElementById("splash");if(s){s.classList.add("out");setTimeout(()=>{s.remove();if(matchMedia("(orientation:portrait)").matches)document.documentElement.style.background="#f4ead0"},700)}},5800)</script>
 
-<div id="fadeBlk"></div>
+<div id="fadeBlk"><div class="fbig" id="fadeBig"></div><div class="fsmall" id="fadeSmall"></div></div>
 <div class="hud hide" id="hud">
   <span class="pill" id="status">Little Roots</span><span class="sp"></span>
   <button class="small hide" id="autoBtnH">Auto: Off</button>
@@ -1406,7 +1406,7 @@ function v2Cine(dt){if(!CINE)return;if(CINE.wait>0){CINE.wait-=dt;return}CINE.t+
 function startExit(){done=true;EXIT={t:0,faded:false,fin:false};v2Release(me);if(mode==='local')v2Release(them)}
 function v2Exit(dt){if(!EXIT)return;EXIT.t+=dt;const f=document.getElementById('fadeBlk');
  if(EXIT.t>1.4&&!EXIT.faded){EXIT.faded=true;if(f)f.classList.add('on')}
- if(EXIT.t>2.1&&!EXIT.fin){EXIT.fin=true;levelComplete();setTimeout(()=>{if(f)f.classList.remove('on')},150)}}
+ if(EXIT.t>2.1&&!EXIT.fin){EXIT.fin=true;levelComplete();if(!fadeBusy)setTimeout(()=>{if(f)f.classList.remove('on')},150)}}
 
 loadLevelData('1-1');
 const COL={pip:{body:'#8fd16f',dark:'#4c9339',leaf:'#c9f2a2',name:'Pip'},bea:{body:'#f4a3bf',dark:'#bd5d7e',leaf:'#ffd9e6',name:'Bea'}};
@@ -1718,7 +1718,7 @@ function startLevel(id,mine,from){if(AUTO)stopAuto('');
  ['startOv','menuOv','doneOv','hintOv','padCard'].forEach(i=>show(i,false));['hud','padL','padR'].forEach(i=>show(i,true));show('swapBtn',mode==='local');show('zoomBtn',!!LV.v2);show('hopBtn',!LV.v2);show('autoBtn',TEST&&!!LV.v2);show('autoBtnH',TEST&&!!LV.v2&&mode==='local');autoBtnUI();
  ['redoBtn','restartBtn','mapBtn','howBtn'].forEach(i=>show(i,!LV.hub));show('hintHow',!LV.hub);show('changeMode',!!LV.hub);padShown=null;
  if(typeof snapCamera==='function')snapCamera();clearTimeout(advanceT);
- if(!LV.hub){const E=ENVS[LV.env];showTitle('Level '+levelNum(id),LV.name+' \u00b7 '+E.name)}else{clearTimeout(titleT);$('lvTitle').classList.remove('show');$('lvTitle').classList.add('hide')}
+ if(!LV.hub&&!window.__quietTitle){const E=ENVS[LV.env];showTitle('Level '+levelNum(id),LV.name+' \u00b7 '+E.name)}else{clearTimeout(titleT);$('lvTitle').classList.remove('show');$('lvTitle').classList.add('hide')}
  updateStatus();sendPresence();
 }
 function resetTo(i,mine){
@@ -1751,7 +1751,17 @@ function renderHint(){const h=HINTS[hintSec],last=hintSec>=HINTS.length-1;$('hin
 let advanceT=0,titleT=0;
 const levelNum=id=>ORDER.indexOf(id)+1;
 function showTitle(big,small,ms=2600){const el=$('lvTitle');$('lvBig').textContent=big;$('lvSmall').textContent=small||'';el.classList.remove('hide');void el.offsetWidth;el.classList.add('show');clearTimeout(titleT);titleT=setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{if(!el.classList.contains('show'))el.classList.add('hide')},600)},ms)}
+let fadeBusy=false;
+function whiteTransition(nx,preFaded){if(fadeBusy)return;fadeBusy=true;const f=$('fadeBlk'),from=curId,toHub=LEVELS[nx].env!==LV.env;
+ if(toHub)pendingReveal={from:LV.env,to:LEVELS[nx].env};
+ const target=toHub?'hub':nx,big=toHub?'The Big Tree':'Level '+levelNum(nx),small=toHub?'':LEVELS[nx].name;
+ $('fadeBig').textContent=big;$('fadeSmall').textContent=small;$('fadeSmall').style.display=small?'':'none';
+ f.classList.add('on');
+ setTimeout(()=>{f.classList.add('txt');
+  setTimeout(()=>{if(playing&&curId===from){window.__quietTitle=true;startLevel(target,true,from);window.__quietTitle=false}
+   setTimeout(()=>{f.classList.remove('txt');setTimeout(()=>{f.classList.remove('on');fadeBusy=false},500)},1300)},400)},preFaded?50:650)}
 function levelComplete(){done=true;markDone(curId);const nx=nextId(curId),ready=nx&&LEVELS[nx];sendPresence();
+ if(ready){clearTimeout(advanceT);whiteTransition(nx,!!(LV.v2&&EXIT));return}
  if(ready&&LEVELS[nx].env!==LV.env){showTitle('Level '+levelNum(curId)+' complete','',1500);clearTimeout(advanceT);const from=curId;pendingReveal={from:LV.env,to:LEVELS[nx].env};advanceT=setTimeout(()=>{if(playing&&curId===from&&done){startLevel('hub',true,from)}},1700);return}
  if(ready){showTitle('Level '+levelNum(curId)+' complete','',1500);clearTimeout(advanceT);const from=curId;advanceT=setTimeout(()=>{if(playing&&curId===from&&done)startLevel(nx,true)},1700);return}
  $('doneTitle').textContent='Home, together';
