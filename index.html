@@ -1127,7 +1127,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5700,H:1300,
   // E: moving canopy
   {x:3110,y:1240,w:690,h:60,k:'bed'},
   {id:'m1',x:3150,y:790,w:12,h:12,k:'hang',mv:{path:[[3150,790],[3290,790]],period:5,run:'b:leaf@3.1',clock:true,ghost:true}},
-  {id:'m2',x:3330,y:790,w:12,h:12,k:'hang',mv:{path:[[3330,790],[3620,790]],period:6,run:'p:pp2',ghost:true,home:true}},
+  {id:'m2',x:3874,y:790,w:12,h:12,k:'hang',mv:{path:[[3874,790],[3330,790]],period:7,run:'p:pp2',ghost:true,home:true}},
   {id:'raft',x:3115,y:1000,w:100,h:20,k:'raft',mv:{path:[[3115,1000],[3700,1000]],period:12,btnPath:'ferry',delay:1.4,riseT:1.3,depth:70,start:.5}},
   // F: twin pathways
   {x:3800,y:1000,w:1900,h:300,k:'ground'},
@@ -1150,7 +1150,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5700,H:1300,
   {x:2060,y:850,show:false},           // 7 (removed)
   {x:2580,y:790},                       // 8 connecting pond
   {x:3156,y:796,on:'m1'},              // 9 moving branch 1
-  {x:3336,y:796,on:'m2'},              // 10 moving branch 2
+  {x:3880,y:796,on:'m2'},              // 10 moving branch 2
   {x:3960,y:765,show:'p:pp3',pop:1},     // 11 grows out while the lower stone is held
   {x:4170,y:700,on:'br2',show:'l:L2',slip:true}, // 12 lever branch above the lower path
   {x:4440,y:640}],                      // 13 by the final platform
@@ -1196,7 +1196,7 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5700,H:1300,
    solve:[{say:'Head right, past the hollow tree.',do:'both',x:[2370,2385],j:[[1975,1998]],max:30,unless:'x:2720'},{do:'vine',w:'P',a:8,jump:1,dir:1,unless:'xs:P:2720'},{do:'vswing',w:'P',x:2760,rel:2700,y:1000,apex:1,unless:'xs:P:2720'},{do:'vine',w:'B',a:8,jump:1,dir:1,unless:'xs:B:2720'},{do:'vswing',w:'B',x:2780,rel:2700,y:1000,apex:1,unless:'xs:B:2720'},
     {say:'Pip holds the stone. The second branch starts moving.',do:'walk',w:'P',x:3052},{do:'walk',w:'B',x:3095},
     {say:'Bea catches the first moving branch…',do:'waitc',c:'near:B:9:228'},{do:'vine',w:'B',a:9,jump:1},
-    {say:'…and grabs the second one when it comes close.',do:'chain',w:'B',a:10,r:170,rmin:110,vx:1,c:'axv:10:1:3460',max:30},{do:'waitc',c:'ax:10:3600'},{do:'vswing',w:'B',x:3860,rel:3660,y:1000},
+    {say:'…and grabs the second one when it comes close.',do:'chain',w:'B',a:10,r:215,rmin:60,c:'axv:10:1:3520',max:40},{say:'Bea rides it over to the far bank and lets go.',do:'waitc',c:'cx:B:3815'},{do:'let',w:'B'},{do:'walk',w:'B',x:3860},
     {say:'Bea heads past the big tree and climbs up to a button.',do:'walk',w:'B',x:5150,max:20},{do:'jump',w:'B',x:5195,y:925},{do:'jump',w:'B',x:5290,y:850},{do:'jump',w:'B',x:5385,y:775},{do:'jump',w:'B',x:5470,y:700},{do:'walk',w:'B',x:5523},{do:'waitc',c:'b:ferry'},
     {say:'Pip rides the raft across.',do:'walk',w:'P',x:3085},{do:'waitc',c:'mx:raft:3116',max:20},{do:'walk',w:'P',x:3170},{do:'waitc',c:'mx:raft:3690',max:20},{do:'walk',w:'P',x:3830}]},
   {name:'The Twin Pathways',done:'b:drop',btn:['sun','leaf','ferry'],at:{pip:[3912,1000],bea:[3950,1000]},
@@ -1366,6 +1366,7 @@ function v2Setup(i){CINE=null;EXIT=null;btnT={};const P=LV.puzzles[i];if(!P)retu
 /* v2 answer-key actions */
 function v2Cond(c){if(typeof c==='string'){const p=c.split(':');
  if(p[0]==='near'){const s=who(p[1]),a=HOOKS[+p[2]];return !!a&&a.vis&&Math.hypot(a.x-(s.x+SW/2),a.y-(s.y+SH/2))<=+p[3]}
+ if(p[0]==='cx'){const s=who(p[1]);return s.x+SW/2>=+p[2]}
  if(p[0]==='xs'){const s=who(p[1]);return s.x+SW/2>=+p[2]&&s.g}
  if(p[0]==='axv'){const a=HOOKS[+p[1]];return !!a&&(a.vxs||0)*(+p[2])>0&&(p[3]==null||a.x<=+p[3])}
  if(p[0]==='ax'){const a=HOOKS[+p[1]];return !!a&&a.x>=+p[2]}
