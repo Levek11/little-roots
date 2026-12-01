@@ -2551,9 +2551,16 @@ const AUD=(()=>{
   pickup(){[0,4,7,12,16].forEach((n,i)=>{const f=mtof(72+n);tone({f0:f,dur:1.1,vol:.08,at:i*.085,wet:.5});tone({f0:f*2.76,dur:.35,vol:.02,at:i*.085})})},
   complete(){[60,64,67,72].forEach(m=>tone({type:'triangle',f0:mtof(m),dur:2.4,vol:.05,att:.25,lp:1800,wet:.5}));[72,76,79,84,88].forEach((m,i)=>tone({f0:mtof(m),dur:1,vol:.07,at:.15+i*.11,wet:.5}))},
   fog(){noise({f0:500,f1:1600,q:.8,dur:3.4,vol:.11,att:1.4,wet:.4});[79,83,86,91].forEach((m,i)=>tone({f0:mtof(m),dur:1.6,vol:.04,at:1.2+i*.32,wet:.7}))},
-  tap(){tone({f0:880,dur:.05,vol:.04})}
+  tap(){tone({f0:880,dur:.05,vol:.04})},
+  shroom(){tone({f0:210,f1:110,dur:.16,vol:.2,vib:30,vibD:25});noise({ft:'lowpass',f0:900,f1:300,dur:.14,vol:.09});[76,83,88].forEach((m,i)=>tone({type:'triangle',f0:mtof(m),dur:.9,vol:.05,at:.12+i*.09,wet:.6}))},
+  lever(){noise({ft:'bandpass',f0:1800,q:3,dur:.03,vol:.2});tone({type:'square',f0:180,f1:120,dur:.05,vol:.05,lp:900});noise({ft:'bandpass',f0:1200,q:4,dur:.04,vol:.16,at:.09});tone({type:'triangle',f0:140,dur:.08,vol:.08,at:.09})},
+  poof(){noise({ft:'bandpass',f0:600,f1:3200,q:.7,dur:.35,vol:.16});[84,91,96].forEach((m,i)=>tone({f0:mtof(m),dur:.4,vol:.035,at:.05+i*.05,wet:.6}))},
+  rise(){noise({ft:'lowpass',f0:500,f1:1400,dur:1.3,vol:.14,att:.25});for(let i=0;i<9;i++)tone({f0:R(250,500),f1:R(600,900),dur:.08,vol:.04,at:.1+i*R(.09,.15),wet:.4});tone({type:'triangle',f0:mtof(67),dur:1.2,vol:.04,at:1.1,wet:.6})},
+  vineDrop(){noise({f0:2600,f1:900,q:1.3,dur:.9,vol:.08,att:.05});tone({type:'triangle',f0:mtof(79),f1:mtof(72),dur:.8,vol:.04,wet:.6})},
+  door(){noise({ft:'lowpass',f0:260,dur:1.4,vol:.22,att:.2});tone({type:'sawtooth',f0:70,f1:55,dur:1.2,vol:.05,lp:400});[60,67,72,76,79].forEach((m,i)=>tone({f0:mtof(m),dur:1.6,vol:.05,at:.6+i*.12,wet:.7}))},
+  retract(s){noise({f0:2400,f1:420,q:2,dur:.2,vol:.09,pan:panOf(s)});tone({type:'triangle',f0:900,f1:500,dur:.08,vol:.03,at:.18,pan:panOf(s)})}
  };
- function play(name,...a){if(!ctx||!started||!P.sfx)return;try{FX[name](...a)}catch(e){}}
+ function play(name,...a){if(window.__fxLog)window.__fxLog.push(name);if(!ctx||!started||!P.sfx)return;try{FX[name](...a)}catch(e){}}
 
  /* --- ambience: birds, wind, creek, bees, crickets/owl --- */
  let amb=null,ambW=[1,0,0,0,0],birdT=1,crickT=0,owlT=8,gustT=0,babT=0,beeT=0;
@@ -2616,7 +2623,7 @@ const AUD=(()=>{
  function musicStart(){if(!ctx)return;nextT=ctx.currentTime+.4;switchTheme();if(!schedT)schedT=setInterval(sched,60)}
 
  /* --- watching the game to know when to make sounds --- */
- const prev={pip:{},bea:{}};let pPlates=null,pGates=null,pObjs=null,pBroken=null,pGot=0,pDone=false,pCut=null,pLevel=null,quiet=0;
+ const prev={pip:{},bea:{}};let pBtn=null,pMov=null,pDoor=null,pPlates=null,pGates=null,pObjs=null,pBroken=null,pGot=0,pDone=false,pCut=null,pLevel=null,quiet=0;
  function snapshot(){pPlates=plates.map(p=>plateActive(p));pGates=gates.map(g=>g.y+(g.x||0));pObjs=PUSH.map(o=>o.x);pBroken=solids.filter(b=>b.k==='brittle').map(b=>!!b.broken);pGot=pickups.filter(p=>p.got).length;pDone=done;
   for(const s of[me,them])if(s)prev[s.role]={g:s.g,vy:s.vy,a:s.a,hk:s.hk,x:s.x,y:s.y,stepT:.2}}
  function tick(dt){
@@ -2624,7 +2631,7 @@ const AUD=(()=>{
   const e=!LV?0:LV.hub?(envF>=0?envF:0):(LV.env||0);ambTick(dt,e);
   wantTheme=!LV||LV.hub||!mode?'hub':'e'+clamp(LV.env||0,0,4);
   if(!mode||!LV){return}
-  if(curId!==pLevel){pLevel=curId;quiet=.4;snapshot();return}
+  if(curId!==pLevel){pLevel=curId;quiet=.4;pBtn=null;pMov=null;pDoor=null;snapshot();return}
   if(quiet>0){quiet-=dt;snapshot();return}
   const ss=[me];if(them&&partnerHere())ss.push(them);
   let pulling=0;
@@ -2636,12 +2643,16 @@ const AUD=(()=>{
     if(!p.g&&s.g&&p.vy>330)play('land',s,p.vy);
     if(s.a&&!p.a)play('root',s);if(!s.a&&p.a)play('unroot',s);
     if(s.hk>=0&&!(p.hk>=0))play('lasso',s);
+    if(!(s.hk>=0)&&p.hk>=0&&!s.dead&&LV.v2)play('retract',s);
     if(s.g&&!s.a&&Math.abs(s.x-p.x)>.6){p.stepT=(p.stepT||0)-dt;if(p.stepT<=0){p.stepT=.27;play('step',s)}}}
    if(s.pulling){const o=partnerOf(s);pulling=Math.max(pulling,o&&(Math.abs(o.vx)+Math.abs(o.vy))>25?1:.25)}
    prev[s.role]={g:s.g,vy:s.vy,a:s.a,hk:s.hk,x:s.x,y:s.y,stepT:p.stepT}}
   const t=ctx.currentTime;
   amb.creak.g.gain.setTargetAtTime(P.sfx?.05*pulling:0,t,.08);
-  const pl=plates.map(p=>plateActive(p));pl.forEach((v,i)=>{if(pPlates&&v!==pPlates[i])play(v?'plateOn':'plateOff')});pPlates=pl;
+  const pl=plates.map(p=>plateActive(p));pl.forEach((v,i)=>{if(pPlates&&v!==pPlates[i]){const P0=plates[i];if(P0.btn){}else if(P0.lever)play('lever');else play(v?'plateOn':'plateOff')}});pPlates=pl;
+  if(LV.v2){const nb=BTN.size;if(pBtn!=null&&nb>pBtn)play('shroom');pBtn=nb;
+   const sh={};for(const m of MOV)sh[m.id]=!!m.shown&&!(m.mv.btnPath&&m.off);for(const id in sh){if(pMov&&pMov[id]===false&&sh[id]){const m=MOV.find(q=>q.id===id);if(id==='bridge'||m.mv.btnPath)play('rise');else if(m.mv.drop)play('vineDrop')}}pMov=sh;
+   const dr=LV.exitDoor?condOk(LV.exitDoor):false;if(pDoor===false&&dr)play('door');pDoor=dr}else{pBtn=null;pMov=null;pDoor=null}
   let gm=0;const gp=gates.map(g=>g.y+(g.x||0));gp.forEach((v,i)=>{if(pGates&&pGates[i]!=null)gm+=Math.abs(v-pGates[i])});pGates=gp;
   amb.rumble.g.gain.setTargetAtTime(P.sfx?clamp(gm/dt/160,0,1)*.22:0,t,.06);
   let om=0;const op=PUSH.map(o=>o.x);op.forEach((v,i)=>{if(pObjs&&pObjs[i]!=null){const d=Math.abs(v-pObjs[i]);if(d<40)om+=d}});pObjs=op;
@@ -2656,6 +2667,7 @@ const AUD=(()=>{
  return{tick,play,P,setMusic,setSfx,unlock,dbg:()=>({ctx,master,started})};
 })();
 {const _sp=spawnSplash;spawnSplash=function(x,y){AUD.play('splash');return _sp(x,y)}}
+if(typeof poof==='function'){const _pf=poof;poof=function(x,y){AUD.play('poof');return _pf(x,y)}}
 function updSoundBtns(){const m=$('musicBtn'),s=$('sfxBtn');if(m)m.textContent='Music: '+(AUD.P.music?'On':'Off');if(s)s.textContent='Sounds: '+(AUD.P.sfx?'On':'Off')}
 if($('musicBtn')){$('musicBtn').onclick=()=>{AUD.setMusic(!AUD.P.music);updSoundBtns()};$('sfxBtn').onclick=()=>{AUD.setSfx(!AUD.P.sfx);updSoundBtns()};updSoundBtns()}
 window.__AUD=AUD;
