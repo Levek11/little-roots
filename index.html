@@ -1214,6 +1214,137 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5700,H:1300,
 /* Level 3 — same layout as Level 1, rebuilt with the clean-slate "mossy haven" look */
 LEVELS['1-3']=Object.assign(JSON.parse(JSON.stringify(LEVELS['1-1'])),{name:'The Mossy Haven',look:'clean'});
 
+/* Level 2 — The Broken Crossing (v2 mechanics, built from the Level 2 blueprint; 1 ft = 28 px, ground line y=1000) */
+LEVELS['1-2']={name:'The Broken Crossing',env:0,v2:true,W:4950,H:1300,
+ solids:[
+  // A: start bank, root wall, distant lever
+  {x:0,y:1000,w:392,h:300,k:'ground'},
+  {id:'rwall',x:196,y:300,w:30,h:700,k:'gate2',mv:{pos:[[196,300],[196,1000]],when:'b:grove',rate:.5}},
+  // B: pond 1 — alternating bridge
+  {x:392,y:1240,w:224,h:60,k:'bed'},
+  {x:616,y:1000,w:112,h:300,k:'ground'},
+  {x:728,y:1240,w:224,h:60,k:'bed'},
+  {id:'platA',x:392,y:1000,w:224,h:24,k:'log',mv:{pos:[[392,1120],[392,1000]],when:{any:['!l:BL','b:grove']},rate:.8}},
+  {id:'platB',x:728,y:1000,w:224,h:24,k:'log',mv:{pos:[[728,1120],[728,1000]],when:{any:['l:BL','b:bbtn']},rate:.8}},
+  // C: branch grove — vertical exchange
+  {x:952,y:1000,w:784,h:300,k:'ground'},
+  {x:1120,y:832,w:168,h:16,k:'twig',oneway:true},
+  {x:1484,y:622,w:224,h:16,k:'twig',oneway:true},
+  {id:'lift2',x:1366,y:672,w:12,h:12,k:'hang',mv:{stops:[[1366,840,'p:lo'],[1366,462,'p:up'],[1366,672]],speed:130,ghost:true}},
+  // D: sunken creek — distant lever
+  {x:1736,y:1240,w:840,h:60,k:'bed'},
+  {id:'cbr',x:1736,y:1000,w:840,h:24,k:'log',mv:{pos:[[1736,1120],[1736,1000]],when:'b:creek@1.3',show:'b:creek@1.3',rate:.45}},
+  {id:'swb',x:2152,y:490,w:70,h:14,k:'branch2',mv:{pos:[[2152,490],[1788,518]],when:'l:DL',ghost:true,rate:.5}},
+  {x:1932,y:664,w:112,h:16,k:'twig',oneway:true},
+  {x:2352,y:664,w:168,h:16,k:'twig',oneway:true},
+  // E: elevator bank + deep creek — vine elevator
+  {x:2576,y:1000,w:252,h:300,k:'ground'},
+  {id:'liftV',x:2794,y:406,w:12,h:12,k:'hang',mv:{pos:[[2794,406],[2794,784]],when:'l:IL',ghost:true,rate:.6}},
+  {id:'slide',x:2850,y:742,w:12,h:12,k:'hang',mv:{path:[[2850,742],[3130,594]],period:8,run:'p:sl',ghost:true,home:true}},
+  {x:2828,y:1240,w:308,h:60,k:'bed'},
+  {x:2884,y:622,w:140,h:16,k:'twig',oneway:true},
+  {x:3136,y:888,w:112,h:352,k:'ground'},
+  {x:3098,y:944,w:38,h:14,k:'twig',oneway:true},
+  {x:3248,y:944,w:38,h:14,k:'twig',oneway:true},
+  {x:3248,y:1240,w:224,h:60,k:'bed'},
+  {x:3300,y:608,w:168,h:16,k:'twig',oneway:true},
+  {id:'dbr1',x:2828,y:1000,w:308,h:24,k:'log',mv:{pos:[[2828,1120],[2828,1000]],when:'b:elev@1.3',show:'b:elev@1.3',rate:.45}},
+  {id:'dbr2',x:3248,y:1000,w:224,h:24,k:'log',mv:{pos:[[3248,1120],[3248,1000]],when:'b:elev@1.3',show:'b:elev@1.3',rate:.45}},
+  // F: exit clearing — two locks
+  {x:3472,y:1000,w:1478,h:300,k:'ground'},
+  {x:3948,y:832,w:112,h:16,k:'twig',oneway:true},
+  {id:'lbr2',x:4364,y:378,w:70,h:14,k:'branch2',mv:{pos:[[4364,378],[4084,594]],when:'l:LB',ghost:true,rate:1}},
+  {x:4228,y:734,w:140,h:16,k:'twig',oneway:true},
+  {id:'lockA',x:4480,y:300,w:30,h:700,k:'gate2',mv:{pos:[[4480,300],[4480,1000]],when:{any:['p:pA','l:LK']},rate:.8}},
+  {id:'lockB',x:4564,y:300,w:30,h:700,k:'gate2',mv:{pos:[[4564,300],[4564,1000]],when:{any:['p:pB','l:LK']},rate:.8}}],
+ water:[{x:392,y:1040,w:224,h:200},{x:728,y:1040,w:224,h:200},{x:1736,y:1040,w:840,h:200},{x:2828,y:1040,w:308,h:200},{x:3248,y:1040,w:224,h:200}],
+ anchors:[
+  {x:1092,y:748,show:'p:up',pop:1},                    // 0 helper flower (upper stone held)
+  {x:1372,y:678,on:'lift2'},                           // 1 elevator branch: low / middle / high
+  {x:1320,y:770,show:'u:1484,1708,622',pop:1},         // 2 ramp flower (only while someone is on the upper platform)
+  {x:1848,y:524,show:['l:DL','ls:DL@2'],poof:1},       // 3 swinging branch: first spot
+  {x:2212,y:496,show:['!l:DL','ls:DL@2'],poof:1},      // 4 swinging branch: far spot
+  {x:2800,y:412,on:'liftV'},                           // 5 lift flower
+  {x:2856,y:748,on:'slide'},                           // 6 sliding flower
+  {x:3150,y:804},                                      // 7 low flower above the island
+  {x:3190,y:412},                                      // 8 top flower
+  {x:3864,y:734,show:'p:pA',pop:1},                    // 9 stone A flower
+  {x:4424,y:384,on:'lbr2'}],                           // 10 lock branch flower
+ plates:[
+  {id:'BL',x:333,y:1000,w:34,lever:true},
+  {id:'DL',x:95,y:1000,w:34,lever:true},
+  {id:'lo',x:972,y:1000,w:44},
+  {id:'bbtn',x:1027,y:1000,w:46,btn:true,col:'#79c552'},
+  {id:'up',x:1126,y:832,w:44},
+  {id:'grove',x:1629,y:622,w:46,btn:true,col:'#f2c447'},
+  {id:'creek',x:2441,y:664,w:46,btn:true,col:'#b9ad95'},
+  {id:'pA',x:2596,y:1000,w:44,hide:'!b:elev'},
+  {id:'sl',x:2694,y:1000,w:44},
+  {id:'IL',x:3203,y:888,w:34,lever:true},
+  {id:'elev',x:3333,y:608,w:46,btn:true,col:'#5bb8e8'},
+  {id:'LB',x:4015,y:832,w:34,lever:true},
+  {id:'pB',x:4248,y:734,w:44,hide:'!b:elev'},
+  {id:'LK',x:4285,y:734,w:34,lever:true,once:true}],
+ roots:[],
+ pans:{BL:[[670,960]],bbtn:[[840,980]],grove:[[210,820],[670,980,2.6]],DL:[[2000,560]],creek:[[2150,960,3]],IL:[[2800,560]],elev:[[3150,990],[2618,990],[4290,720,2.6]],LB:[[4250,620]],LK:[[4520,860,3]]},
+ exitDoor:'l:LK',
+ goal:{x:4704,w:140,y:1000},
+ signs:[{x:470,t:'The lever only raises one bridge at a time. Keep an eye on your partner!'}],
+ decor:[],
+ cps:[[252,308,972]],
+ sec:[0],
+ puzzles:[
+  {name:'The Alternating Bridge',done:'x:960',btn:[],at:{pip:[300,1000],bea:[260,1000]},
+   hints:['The lever raises one bridge and lowers the other. Nobody can cross both on their own.','Whoever is on the island needs the lever flipped while they wait. The far bank has a button.','One crosses the first bridge to the island. The other flips the lever so the second bridge comes up. On the far bank, press the green button: the second bridge stays up for good. Flip the lever back and cross.'],
+   solve:[{say:'Bea crosses the first bridge to the island.',do:'walk',w:'B',x:672},
+    {say:'Pip flips the lever. The first bridge sinks and the second one rises.',do:'walk',w:'P',x:350},{do:'use',w:'P'},{do:'wait',t:1.6},
+    {say:'Bea crosses and presses the green button. The second bridge stays up for good.',do:'walk',w:'B',x:1050},{do:'waitc',c:'b:bbtn'},
+    {say:'Pip flips the lever back and crosses both bridges.',do:'use',w:'P'},{do:'wait',t:1.6},{do:'both',x:[1060,1030],max:20}]},
+  {name:'The Vertical Exchange',done:'b:grove',btn:['bbtn'],at:{pip:[1060,1000],bea:[1030,1000]},
+   hints:['The branch moves between three heights. The low stone pulls it down, the stone up on the platform sends it up high.','Anyone holding a vine on the branch rides it when it moves. Step on and off the stones to move your partner.','Pip holds the low stone while Bea grabs the branch. Pip steps off and Bea rides up. Bea stands on the upper stone so Pip can swing up. Bea steps off, Pip grabs the branch, Bea steps back on: up Pip goes! Then Pip shoots a vine down for Bea.'],
+   solve:[{say:'Pip holds the low stone. The branch drops down.',do:'walk',w:'P',x:994},{do:'waitc',c:'p:lo'},
+    {say:'Bea shoots a vine at the branch.',do:'walk',w:'B',x:1345},{do:'wait',t:1.6},{do:'vine',w:'B',a:1},
+    {say:'Pip steps off. The branch rises and carries Bea up.',do:'walk',w:'P',x:900},{do:'wait',t:1.8},
+    {say:'Bea swings onto the middle platform…',do:'vswing',w:'B',x:1200,rel:1270,y:832,apex:1},
+    {say:'…and stands on the upper stone. A flower appears for Pip.',do:'walk',w:'B',x:1148},{do:'waitc',c:'p:up'},{do:'wait',t:.6},
+    {say:'Pip swings up onto the middle platform.',do:'walk',w:'P',x:1060},{do:'vine',w:'P',a:0,jump:1,dir:1},{do:'vswing',w:'P',x:1200,rel:1130,y:832,apex:1},
+    {say:'Bea steps off so the branch comes back to the middle.',do:'walk',w:'B',x:1240},{do:'wait',t:3},
+    {say:'Pip shoots a vine at the branch.',do:'walk',w:'P',x:1278},{do:'vine',w:'P',a:1},
+    {say:'Bea steps back on. The branch lifts Pip up high!',do:'walk',w:'B',x:1148},{do:'waitc',c:'p:up'},{do:'wait',t:3},
+    {say:'Pip swings onto the upper platform.',do:'vswing',w:'P',x:1530,rel:1490,y:622,apex:1},
+    {say:'Pip shoots a vine down to the ramp flower.',do:'walk',w:'P',x:1496},{do:'vine',w:'P',a:2},
+    {say:'Bea jumps onto it and climbs up to Pip.',do:'walk',w:'B',x:1280},{do:'mount',w:'B',t:.03,jump:1,dir:1},{do:'vjump',w:'B',x:1560,y:622},
+    {say:'Bea presses the yellow button.',do:'let',w:'P'},{do:'walk',w:'B',x:1652},{do:'waitc',c:'b:grove'}]},
+  {name:'The Distant Lever',done:'b:creek',btn:['bbtn','grove'],at:{pip:[1520,622],bea:[1690,622]},
+   hints:['The yellow button opened the root wall back at the start. There’s a lever behind it.','That lever swings a branch over the creek. One stays up high while the other goes back to the lever.','Pip runs back and flips the lever: the branch swings close. Bea swings to the small platform. Pip flips it again: the branch swings far. Bea swings to the button.'],
+   solve:[{say:'Pip heads back to the lever behind the root wall.',do:'walk',w:'P',x:112,max:30},
+    {say:'Pip flips it. The branch swings in close to Bea.',do:'use',w:'P'},{do:'waitc',c:'ls:DL@2.1'},
+    {say:'Bea swings to the small platform.',do:'walk',w:'B',x:1700},{do:'vine',w:'B',a:3,jump:1,dir:1},{do:'vswing',w:'B',x:1985,rel:1940,y:664,apex:1},{do:'walk',w:'B',x:2030},
+    {say:'Pip flips the lever again. The branch swings far.',do:'use',w:'P'},{do:'waitc',c:'ls:DL@2.1'},
+    {say:'Bea swings to the far platform and presses the button.',do:'vine',w:'B',a:4,jump:1,dir:1},{do:'vswing',w:'B',x:2420,rel:2360,y:664,apex:1},{do:'walk',w:'B',x:2464},{do:'waitc',c:'b:creek'},
+    {say:'A log bridge rises. Pip walks over to Bea.',do:'wait',t:3.5},{do:'walk',w:'P',x:2600,max:30},{do:'walk',w:'B',x:2640,max:20}]},
+  {name:'The Vine Elevator',done:'b:elev',btn:['bbtn','grove','creek'],at:{pip:[2640,1000],bea:[2600,1000]},
+   hints:['The stone sends a flower out over the water, and the lever on the island moves another flower up and down.','Whoever holds a vine rides a moving flower. Once you’re up high, a tight vine down to the island lets your partner climb up.','Bea grabs the sliding flower and Pip holds the stone. Bea drops on the island and flips the lever. Pip grabs the lowered flower and Bea flips it back. From the ledge, Pip shoots a vine down for Bea, then swing from the top flower to the button.'],
+   solve:[{say:'Bea grabs the sliding flower.',do:'walk',w:'B',x:2810},{do:'vine',w:'B',a:6},
+    {say:'Pip holds the stone. The flower carries Bea out over the water.',do:'walk',w:'P',x:2716},{do:'waitc',c:'p:sl'},{do:'waitc',c:'cx:B:3175',max:12},{do:'let',w:'B'},
+    {say:'Bea flips the island lever. A flower lowers near Pip.',do:'walk',w:'B',x:3220},{do:'use',w:'B'},{do:'wait',t:2},
+    {say:'Pip grabs it.',do:'walk',w:'P',x:2790},{do:'vine',w:'P',a:5},
+    {say:'Bea flips it back. The flower lifts Pip up high.',do:'use',w:'B'},{do:'wait',t:2.2},
+    {say:'Pip swings onto the high ledge.',do:'vswing',w:'P',x:2930,rel:2890,y:622,apex:1},
+    {say:'Pip shoots a vine down to the low flower.',do:'walk',w:'P',x:3016},{do:'vine',w:'P',a:7},
+    {say:'Bea jumps up, grabs it and climbs to Pip.',do:'walk',w:'B',x:3160},{do:'mount',w:'B',t:.03,jump:1,dir:-1},{do:'vjump',w:'B',x:2990,y:622},
+    {say:'Bea swings from the top flower to the button.',do:'let',w:'P'},{do:'walk',w:'B',x:3016},{do:'vine',w:'B',a:8,jump:1,dir:1},{do:'vswing',w:'B',x:3350,rel:3308,y:608,apex:1},{do:'walk',w:'B',x:3356},{do:'waitc',c:'b:elev'},
+    {say:'Logs rise from the creek. Down you go!',do:'wait',t:3.5},{do:'walk',w:'P',x:3090},{do:'jump',w:'P',x:3117,y:944},{do:'jump',w:'P',x:3190,y:888},{do:'walk',w:'P',x:3540,max:20},{do:'walk',w:'B',x:3560,max:20}]},
+  {name:'The Two Locks',done:'l:LK',btn:['bbtn','grove','creek','elev'],at:{pip:[3540,1000],bea:[3600,1000]},
+   hints:['Two root locks block the tree. Each one opens while its stone is held, and the stones are far apart.','Stone A grows a flower near the low ledge. The lever up there swings a branch toward stone B.','Pip goes back to stone A. Bea swings to the ledge, flips the lever, and swings to stone B. Standing on stone B, Bea pulls the lock lever beside it.'],
+   solve:[{say:'Pip walks back to stone A.',do:'walk',w:'P',x:3290,max:20},{do:'jump',w:'P',x:3267,y:944},{do:'jump',w:'P',x:3190,y:888},{do:'walk',w:'P',x:2618,max:20},{do:'waitc',c:'p:pA'},{do:'wait',t:.6},
+    {say:'Bea swings onto the ledge and flips the lever.',do:'walk',w:'B',x:3840},{do:'vine',w:'B',a:9,jump:1,dir:1},{do:'vswing',w:'B',x:3990,rel:3955,y:832,apex:1},{do:'walk',w:'B',x:4032},{do:'use',w:'B'},{do:'wait',t:1.4},
+    {say:'Bea swings over to stone B.',do:'walk',w:'B',x:4052},{do:'vine',w:'B',a:10,jump:1,dir:1},{do:'vswing',w:'B',x:4280,rel:4235,y:734,apex:1},
+    {say:'Both stones held. Bea pulls the lock lever!',do:'walk',w:'B',x:4290},{do:'waitc',c:['p:pA','p:pB']},{do:'use',w:'B'},{do:'waitc',c:'l:LK'}]},
+  {name:'The Root Door',done:false,btn:['bbtn','grove','creek','elev'],lev:{LK:1},at:{pip:[3600,1000],bea:[4300,734]},
+   hints:['Both locks are open for good. Meet up and walk into the tree together!'],
+   solve:[{say:'Meet up and walk through the door together.',do:'both',x:[4770,4740],j:[[3070,3136]],max:30}]}]};
+
 const levelId=(e,n)=>(e+1)+'-'+(n+1);
 const BRANCH_Y=k=>2060-k*425,fogFor=e=>BRANCH_Y(e)-110;
 let hubFog=-1e9,cut=null,pendingReveal=null;
@@ -1259,6 +1390,9 @@ function condOk(c){if(c==null||c===true)return true;if(Array.isArray(c))return c
  if(k==='x'){const n=+id,ok=q=>q&&q.x+SW/2>=n;return ok(me)&&(!partnerHere()||ok(them))}
  if(k==='p'){const p=plates.find(q=>q.id===id);return !!p&&!(p.hide&&condOk(p.hide))&&pressed(p)}
  if(k==='l'){const p=plates.find(q=>q.id===id);return !!p&&plateActive(p)}
+ if(k==='ls'){const j=id.indexOf('@'),p=plates.find(q=>q.id===id.slice(0,j));return !!p&&(v2Now()-(p.chT??-1e9))>=+id.slice(j+1)}
+ if(k==='u'){const [x0,x1,yy]=id.split(',').map(Number),ok=q=>q&&q.g&&!q.onv&&q.x+SW/2>=x0&&q.x+SW/2<=x1&&Math.abs(q.y+SH-yy)<6;return ok(me)||(partnerHere()&&ok(them))}
+ if(k==='v'){const [a,b]=id.split('-').map(Number),ok=q=>q&&q.onv&&q.x+SW/2>=a&&q.x+SW/2<=b;return ok(me)||(partnerHere()&&ok(them))}
  return false}
 function v2Load(d){
  MOV=solids.filter(b=>b.mv);for(const m of MOV){m.x0=m.x;m.y0=m.y;m.o=0;m.ph=0;m.shown=true;m.off=false}
@@ -1267,13 +1401,15 @@ function v2Load(d){
  for(const p of plates)if(p.lever){p.toggle=true}
  for(const p of plates)if(p.btn){p.gy=p.gy??p.y;const b={x:p.x-4,y:p.gy-14,w:p.w+8,h:14,k:'btnbase',btnOf:p.id};p.base=b;solids.push(b);p.y=b.y}
  try{v2Movers(0,true)}catch(e){}}
-function moverTarget(m){const M=m.mv;if(M.path){const f=(Math.sin((m.ph%1)*Math.PI*2-Math.PI/2)+1)/2;return[M.path[0][0]+(M.path[1][0]-M.path[0][0])*f,M.path[0][1]+(M.path[1][1]-M.path[0][1])*f]}
+function moverTarget(m){const M=m.mv;if(M.stops)return[m.sx,m.sy];if(M.path){const f=(Math.sin((m.ph%1)*Math.PI*2-Math.PI/2)+1)/2;return[M.path[0][0]+(M.path[1][0]-M.path[0][0])*f,M.path[0][1]+(M.path[1][1]-M.path[0][1])*f]}
  const e=m.o*m.o*(3-2*m.o),A=M.pos[0],B=M.pos[1];return[A[0]+(B[0]-A[0])*e,A[1]+(B[1]-A[1])*e]}
 function v2Movers(dt,snap){
  const locals=mode==='local'?[me,them]:[me];
+ for(const p of plates)if(p.lever){const act=plateActive(p);if(p.la===undefined)p.la=act;else if(act!==p.la){p.la=act;p.chT=v2Now()}}
  for(const m of MOV){const M=m.mv,px=m.x,py=m.y;m.shown=condOk(M.show);m.off=!m.shown||!!M.ghost;
   if(M.path){if(M.home&&!condOk(M.run)&&!M.clock){const fl=Math.floor(m.ph),fr=m.ph-fl;if(fr>1e-4){m.ph=fr<.5?Math.max(fl,m.ph-dt*2/M.period):Math.min(fl+1,m.ph+dt*2/M.period)}}
    if(condOk(M.run)){if(M.clock)m.ph=((globalThis.__simT!=null?globalThis.__simT:Date.now()/1000)/M.period)%1;else m.ph+=dt/M.period}}
+  else if(M.stops){const st=M.stops.find(q=>q[2]==null||condOk(q[2]));if(snap||m.sx==null){m.sx=st[0];m.sy=st[1]}else{const dx=st[0]-m.sx,dy=st[1]-m.sy,d=Math.hypot(dx,dy),k=d<1e-6?0:Math.min(1,(M.speed||120)*dt/d);m.sx+=dx*k;m.sy+=dy*k}}
   else{const tg=condOk(M.when)?1:0;m.o=snap?tg:approach(m.o,tg,(M.rate||1)*dt)}
   let rise=0;if(M.btnPath){const id=M.btnPath,el=BTN.has(id)?v2Now()-(btnT[id]??-1e9):-1;m.shown=el>=M.delay;m.off=!m.shown;
    if(el>=M.delay){const r=el-M.delay;if(r<M.riseT){m.ph=M.start;rise=(1-(r/M.riseT)*(2-r/M.riseT))*M.depth}else m.ph=M.start+(r-M.riseT)/M.period;}}
@@ -1294,8 +1430,8 @@ function v2Attach(s,i){const a=HOOKS[i];if(!a||!a.vis)return false;const cx=s.x+
  if(d>V2.R){s.tooFar=performance.now();return false}
  const grounded=s.g&&!s.onv&&!!groundUnder2(s);s.hk=i;s.hL=Math.max(24,d);s.vm=grounded?'t':'s';s.onv=null;if(grounded){s.vx=0;s.vy=0}return true}
 function v2Release(s){if(!s)return;s.hk=-1;s.vm=null}
-function nearLever(s){const cx=s.x+SW/2;let best=null,bd=40;for(const p of plates)if(p.lever){const d=Math.abs(cx-(p.x+p.w/2));if(d<bd&&Math.abs(s.y+SH-p.y)<30){bd=d;best=p}}return best}
-function v2Use(s){const p=nearLever(s);if(p){p.cnt[s.role]++;p.flip=performance.now();if(plateActive(p))v2Pan(p.id)}}
+function nearLever(s){const cx=s.x+SW/2;let best=null,bd=40;for(const p of plates)if(p.lever&&!(p.hide&&condOk(p.hide))){const d=Math.abs(cx-(p.x+p.w/2));if(d<bd&&Math.abs(s.y+SH-p.y)<30){bd=d;best=p}}return best}
+function v2Use(s){const p=nearLever(s);if(p){if(p.once&&plateActive(p))return;p.cnt[s.role]++;p.flip=performance.now();if(plateActive(p))v2Pan(p.id)}}
 function v2Respawn(s){const wet=inWater(s);if(wet)s.splashFx={x:s.x+SW/2,y:(WATER.find(w=>s.x+SW/2>w.x&&s.x+SW/2<w.x+w.w)||{y:s.y}).y,t:performance.now()};
  s.splash=(s.splash||0)+1;s.respawnFx=performance.now();v2Release(s);s.onv=null;
  s.vx=s.vy=0;s.dead={t:0,phase:0}}
@@ -1358,11 +1494,12 @@ function world2(dt){
  v2Movers(dt,false);
  v2Cine(dt);v2Exit(dt);
  for(const p of plates)if(p.btn&&p.base){const ty=p.gy-(BTN.has(p.id)?9:14);p.base.y=ty;p.base.h=p.gy-ty;p.y=ty}
- for(const p of plates){if(p.btn&&!BTN.has(p.id)&&pressed(p)){BTN.add(p.id);btnFx[p.id]=performance.now();btnT[p.id]=v2Now();if(plateOn(p,me)||(mode==='local'&&plateOn(p,them)))v2Pan(p.id);if(typeof onButton==='function')onButton(p.id)}}
+ for(const f of (LV.flags||[]))if(!BTN.has(f.id)&&condOk(f.when)){BTN.add(f.id);btnT[f.id]=v2Now();if(!demo)v2Pan(f.id);if(typeof onButton==='function')onButton(f.id)}
+ for(const p of plates){if(p.btn&&!BTN.has(p.id)&&!(p.hide&&condOk(p.hide))&&pressed(p)){BTN.add(p.id);btnFx[p.id]=performance.now();btnT[p.id]=v2Now();if(plateOn(p,me)||(mode==='local'&&plateOn(p,them)))v2Pan(p.id);if(typeof onButton==='function')onButton(p.id)}}
 }
 function v2Puzzle(){const P=LV.puzzles||[];for(let i=0;i<P.length;i++)if(!condOk(P[i].done))return i;return Math.max(0,P.length-1)}
 function v2Setup(i){CINE=null;EXIT=null;btnT={};const P=LV.puzzles[i];if(!P)return;BTN=new Set(P.btn||[]);
- for(const p of plates)if(p.lever){p.cnt={pip:0,bea:0};p.prev={pip:false,bea:false};if(P.lev&&P.lev[p.id])p.cnt.pip=P.lev[p.id]}
+ for(const p of plates)if(p.lever){p.cnt={pip:0,bea:0};p.prev={pip:false,bea:false};if(P.lev&&P.lev[p.id])p.cnt.pip=P.lev[p.id];p.la=undefined;p.chT=-1e9}
  const put=(s,xy)=>{if(!s||!xy)return;s.x=xy[0]-SW/2;s.y=xy[1]-SH;s.vx=s.vy=0;v2Release(s);s.onv=null;s.safe={x:s.x,y:s.y};s.g=true};
  put(me,P.at[me.role]);if(mode==='local')put(them,P.at[them.role]);v2Movers(0,true)}
 
@@ -2470,7 +2607,7 @@ function buildV2(){V2R={anchors:[],btns:[],levers:[],movers:[],roots:[],locks:[]
   L.list.forEach((id,i)=>{const p=plates.find(q=>q.id===id);const sm=new THREE.SpriteMaterial({map:iconCanvas(p.sym,p.col,false),transparent:true,depthWrite:false}),sp=new THREE.Sprite(sm);sp.scale.set(40,40,1);sp.position.set(0,-24-i*50,6);g.add(sp);V2R.locks.push({id,p,sm,lit:false})});LG.add(shade(g))}}
 function renderV2(dt){const c=!playing?null:mode==='local'?active:me;
  for(let i=POOFS.length-1;i>=0;i--){const P=POOFS[i],u=(t-P.t0)/.7;if(u>=1){LG.remove(P.g);POOFS.splice(i,1);continue}for(const sp of P.parts){sp.position.set(sp.userData.vx*u,sp.userData.vy*u,0);sp.material.opacity=.9*(1-u);sp.scale.setScalar((18+u*26))}}
- for(const p of plates)if(p.hide&&p.obj){const gone=condOk(p.hide);if(gone&&p.obj.visible!==false&&p.wasVis){poof(p.x+p.w/2,p.y-8)}p.wasVis=!gone;p.obj.visible=!gone}
+ for(const p of plates)if(p.hide&&(p.obj||p.v2)){const gone=condOk(p.hide),o=p.v2&&p.v2.g||p.obj;if(gone&&o.visible!==false&&p.wasVis){poof(p.x+p.w/2,p.y-8)}if(!gone&&p.wasVis===false)poof(p.x+p.w/2,p.y-8);p.wasVis=!gone;o.visible=!gone;if(p.obj)p.obj.visible=!gone}
  for(const b of solids)if(b.mv){if(b.grow){const G2=b.grow,len=Math.abs(G2.left?G2.root-b.x:b.x+b.w-G2.root),k=clamp(len/b.w,0,1);G2.pivot.scale.set(Math.max(.001,k),1,1);G2.pivot.visible=k>.02&&b.shown;continue}
   if(!b.obj)continue;if(b.mv.drop){if(b.shown&&!b.wasShown)b.dropT=t;b.wasShown=b.shown;const u=b.dropT!=null?clamp((t-b.dropT)/1.1,0,1):1,e=1-Math.pow(1-u,3);b.dropOff=(1-e)*320+Math.sin(u*Math.PI)*0}else b.dropOff=0;
   if(b.objBase){b.obj.position.set(b.objBase.x+(b.x-b.bx),b.objBase.y-(b.y-b.by)+b.dropOff,b.objBase.z)}else b.obj.position.set(b.x,-b.y+b.dropOff,0);
@@ -2491,7 +2628,7 @@ cv.addEventListener('pointerdown',e=>{if(!playing||!isV2()||demo)return;if(CINE)
 /* ---------- "new look" mockup: layered forest backdrop, warmer grade, god rays, vignette ---------- */
 var NEWLOOK=(()=>{try{return localStorage.getItem('lrLook')==='1'}catch(e){return false}})();
 /* the warm forest-floor look is live on Level 1 (the lrLook flag still previews it anywhere) */
-function lookOn(){return !!(LV&&LV.look!=='clean'&&(curId==='1-1'||NEWLOOK))}
+function lookOn(){return !!(LV&&LV.look!=='clean'&&(curId==='1-1'||curId==='1-2'||NEWLOOK))}
 var LOOK=null;
 function silTex(seed,col,kind){let sd=seed;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;const W=2048,H=1024,c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d');q.fillStyle=col;
  if(kind==='trees'){for(let i=0;i<22;i++){const x=rr()*W,w=18+rr()*60,lean=(rr()-.5)*30;q.beginPath();q.moveTo(x-w/2,H);q.bezierCurveTo(x-w*.45+lean*.3,H*.6,x-w*.35+lean,H*.25,x-w*.3+lean,0);q.lineTo(x+w*.3+lean,0);q.bezierCurveTo(x+w*.35+lean,H*.25,x+w*.45+lean*.3,H*.6,x+w/2,H);q.fill();
