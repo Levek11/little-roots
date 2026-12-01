@@ -184,6 +184,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .spland{display:none}@media (orientation:landscape){#splash .spbox{width:100%;aspect-ratio:auto}#splash .spart:not(.spland){display:none}#splash .spland{display:block}#splash .sptitle{left:5%;right:auto;width:44%;top:13%}#splash .spname{font-size:16vh;-webkit-text-stroke:1.1vh #2f5e22}#splash .sptag{font-size:3vh}#splash .sploading{left:5%;right:auto;width:44%;bottom:9%}#splash .spbar{width:70%}}
 #rootB.b.useon{background:#5fae3e;border-color:#cdeeb4;color:#fffdf2;box-shadow:0 0 18px rgba(143,209,111,.75);opacity:1}
 #fadeBlk{position:fixed;inset:0;background:#0d0a06;opacity:0;pointer-events:none;transition:opacity .6s ease;z-index:9000}#fadeBlk.on{opacity:1}
+#autoBtnH.autoon{background:#5fae3e;color:#fffdf2;border-color:#cdeeb4}
 </style></head><body>
 <div class="splash" id="splash" aria-label="Little Roots">
 <div class="spbox">
@@ -326,13 +327,14 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 <div id="fadeBlk"></div>
 <div class="hud hide" id="hud">
   <span class="pill" id="status">Little Roots</span><span class="sp"></span>
+  <button class="small hide" id="autoBtnH">Auto: Off</button>
   <button class="small hide" id="zoomBtn">Zoom out</button>
   <button class="small hide" id="swapBtn">Swap</button>
   <button class="small" id="hintBtn">Hint</button>
   <button class="small" id="menuBtn">Menu</button>
 </div>
 <div class="toast" id="toast"></div>
-<div class="demobar hide" id="demoBar"><div class="dtxt"><div class="dtag" id="demoTag">Answer key</div><div class="dcap" id="demoCap"></div></div><button class="cta" id="demoStop">Back to playing</button></div>
+<div class="demobar hide" id="demoBar"><div class="dtxt"><div class="dtag" id="demoTag">Answer key</div><div class="dcap" id="demoCap"></div></div><button class="cta alt hide" id="autoSpd">2×</button><button class="cta" id="demoStop">Back to playing</button></div>
 <div class="lvtitle hide" id="lvTitle"><div class="lvbig" id="lvBig"></div><div class="lvsmall" id="lvSmall"></div></div>
 <div class="tag hide" id="tagMe">you</div><div class="tag hide" id="tagThem"></div><div class="tip hide" id="tip">Tap ← → in time to swing higher</div>
 <div class="loading" id="loading">Growing the forest…</div>
@@ -380,6 +382,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
     <button class="cta alt" id="restartBtn">Start the level over</button>
     <button class="cta alt" id="mapBtn">Back to the tree</button>
     <button class="cta alt hide" id="changeMode">Change how we play</button>
+    <button class="cta hide" id="autoBtn">Auto-play from here (test)</button>
     <div class="row setrow"><button class="cta alt" id="musicBtn">Music: On</button><button class="cta alt" id="sfxBtn">Sounds: On</button><button class="cta alt" id="testBtn">Test mode: Off</button><button class="cta alt" id="resetBtn">Reset progress</button></div>
   </div>
 </div></div>
@@ -1173,7 +1176,8 @@ LEVELS['1-1']={name:'The Tangled Grove',env:0,v2:true,W:5700,H:1300,
  puzzles:[
   {name:'The Flooded Ravine',done:{any:['b:sun','x:1300']},btn:[],at:{pip:[1049,1000],bea:[1010,1000]},
    hints:['The water is too wide to swing across by yourself. Try a vine while you’re standing on the ground.','A vine shot from the ground stays tight, so your partner can walk across it. The stone on the far side moves the leaf.','Shoot a tight vine to the low leaf. Your partner walks across, then you let go. When your partner stands on the stone, the leaf moves out over the water: jump, grab it and swing across.'],
-   solve:[{say:'Pip stands at the edge and shoots a tight vine at the low leaf.',do:'walk',w:'P',x:1049},{do:'vine',w:'P',a:2},
+   solve:[{say:'First, swing over the little pond.',do:'walk',w:'P',x:225,unless:'xs:P:525'},{do:'vine',w:'P',a:0,jump:1,dir:1,unless:'xs:P:525'},{do:'vswing',w:'P',x:570,rel:520,y:1000,apex:1,unless:'xs:P:525'},{do:'walk',w:'B',x:225,unless:'xs:B:525'},{do:'vine',w:'B',a:0,jump:1,dir:1,unless:'xs:B:525'},{do:'vswing',w:'B',x:600,rel:520,y:1000,apex:1,unless:'xs:B:525'},
+    {say:'Pip stands at the edge and shoots a tight vine at the low leaf.',do:'walk',w:'P',x:1049},{do:'vine',w:'P',a:2},
     {say:'Bea walks across Pip’s vine\u2026',do:'mount',w:'B',t:.97},{say:'\u2026and steps off onto the far side.',do:'walk',w:'B',x:1300},
     {say:'Pip lets go. Bea stands on the stone, and the leaf moves out over the water.',do:'let',w:'P'},{do:'walk',w:'B',x:1352},{do:'waitc',c:'p:pp1'},{do:'wait',t:1.6},
     {say:'Pip jumps, grabs the leaf and swings across.',do:'walk',w:'P',x:1040},{do:'vine',w:'P',a:2,jump:1,dir:1},{do:'vswing',w:'P',x:1320,rel:1290,y:1000,apex:1},
@@ -1701,7 +1705,7 @@ setInterval(()=>{if(!waiting)return;{const n=(window.__peerN||0)+(dbNet&&dbNetFr
  $('waitTitle').textContent=other+' is here!';$('waitText').textContent='Off you go\u2026';$('waitOv').classList.add('joined');
  setTimeout(()=>{show('waitOv',false);if(!playing)beginPlay()},1400)}},200);
 function openMap(){startLevel('hub',true,curId)}
-function startLevel(id,mine,from){
+function startLevel(id,mine,from){if(AUTO)stopAuto('');
  if(!LEVELS[id])return;if(id==='hub'&&curId==='hub'&&playing&&!mine)return;from=from||curId;
  if(id!==curId||LEVELS[id].v2){loadLevelData(id);if(typeof buildLevel==='function')buildLevel()}else{for(const g of gates)g.o=0;for(const b of solids)if(b.k==='mush')b.wilted=false}
  if(typeof applyEnv==='function'){if(LV.hub)envF=-1;else applyEnv(LV.env)}
@@ -1712,13 +1716,14 @@ function startLevel(id,mine,from){
  done=false;lastSec=0;hintSec=-1;playing=true;seenRq=null;
  if(mine){myLv={n:myLv.n+1,id}}
  if(!LV.hub)try{localStorage.setItem('littleRootsLast',id)}catch(e){}
- ['startOv','menuOv','doneOv','hintOv','padCard'].forEach(i=>show(i,false));['hud','padL','padR'].forEach(i=>show(i,true));show('swapBtn',mode==='local');show('zoomBtn',!!LV.v2);show('hopBtn',!LV.v2);
+ ['startOv','menuOv','doneOv','hintOv','padCard'].forEach(i=>show(i,false));['hud','padL','padR'].forEach(i=>show(i,true));show('swapBtn',mode==='local');show('zoomBtn',!!LV.v2);show('hopBtn',!LV.v2);show('autoBtn',TEST&&!!LV.v2);show('autoBtnH',TEST&&!!LV.v2&&mode==='local');autoBtnUI();
  ['redoBtn','restartBtn','mapBtn','howBtn'].forEach(i=>show(i,!LV.hub));show('hintHow',!LV.hub);show('changeMode',!!LV.hub);padShown=null;
  if(typeof snapCamera==='function')snapCamera();clearTimeout(advanceT);
  if(!LV.hub){const E=ENVS[LV.env];showTitle('Level '+levelNum(id),LV.name+' \u00b7 '+E.name)}else{clearTimeout(titleT);$('lvTitle').classList.remove('show');$('lvTitle').classList.add('hide')}
  updateStatus();sendPresence();
 }
 function resetTo(i,mine){
+ if(mine&&AUTO)stopAuto('');
  if(isV2()){v2Setup(i);done=false;show('doneOv',false);if(mine){myRq={n:myRq.n+1,i};sendPresence()}return}
  const set=s=>{if(!s)return;const k=s.role==='pip'?0:1;s.x=CP[i][k];s.y=CPY[i];s.vx=s.vy=0;s.a=false;s.L=MAXL;s.taut=false;s.hk=-1;s.safe=null};
  set(me);if(mode==='local')set(them);
@@ -1731,6 +1736,17 @@ function currentSec(){if(isV2())return v2Puzzle();const a=secOf(me.x),b=partnerH
 let toastT=0;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2200)}
 function openHint(){const s=currentSec();if(s!==hintSec){hintSec=s;hintTier=0}renderHint();show('hintOv',true)}
 function playDemo(){if(demo||!LV||LV.hub)return;const sec=currentSec();if(!startDemo(sec))return;show('demoBar',true);['padL','padR','hud'].forEach(i=>show(i,false));$('demoTag').textContent='Answer key \u00b7 puzzle '+(sec+1);onCaption=(c)=>{$('demoCap').textContent=c}}
+let AUTO=null;
+function autoBtnUI(){const b=$('autoBtnH');if(!b)return;b.textContent=AUTO?'Auto: On':'Auto: Off';b.classList.toggle('autoon',!!AUTO)}
+function playAuto(){if(demo||!LV||LV.hub||!LV.solve||done)return;show('menuOv',false);if(mode!=='local'){toast('Auto-play only works in single player mode');return}
+ const sec=currentSec();AUTO={sec,speed:AUTO?AUTO.speed:2,retried:false};CINE=null;demo=makeRunner(LV.solve[sec]);show('demoBar',true);['padL','padR'].forEach(i=>show(i,false));$('demoStop').textContent='Stop here';$('autoSpd').classList.remove('hide');$('autoSpd').textContent=AUTO.speed+'\u00d7';
+ $('demoTag').textContent='Auto-play \u00b7 puzzle '+(sec+1);onCaption=c=>{$('demoCap').textContent=c};autoBtnUI()}
+function autoNext(){const ok=!demo.failed;
+ if(!ok){if(!AUTO.retried){AUTO.retried=true;resetTo(AUTO.sec,false);demo=makeRunner(LV.solve[AUTO.sec]);toast('Auto-play restarted this puzzle from its start');return}stopAuto('Auto-play got stuck. You\u2019re in control.');return}
+ const n=AUTO.sec+1;if(!LV.solve[n]){stopAuto('');return}AUTO.sec=n;AUTO.retried=false;demo=makeRunner(LV.solve[n]);$('demoTag').textContent='Auto-play \u00b7 puzzle '+(n+1)}
+function stopAuto(msg){demo=null;AUTO=null;onCaption=null;for(const r of['pip','bea']){KB[r]={};Q[r].j=0;Q[r].r=0;Q[r].k=0;Q[r].v=null}
+ for(const s of[me,them])if(s){s.vx=0;if(s.g)s.vy=0}
+ show('demoBar',false);$('autoSpd').classList.add('hide');$('demoStop').textContent='Back to playing';['padL','padR','hud'].forEach(i=>show(i,true));autoBtnUI();if(msg)toast(msg)}
 function stopDemo(msg){endDemo();show('demoBar',false);['padL','padR','hud'].forEach(i=>show(i,true));if(msg)toast(msg)}
 function renderHint(){const h=HINTS[hintSec],last=hintSec>=HINTS.length-1;$('hintTitle').textContent=last?'Almost there':'Puzzle '+(hintSec+1)+' · hint '+(hintTier+1)+' of '+h.length;$('hintText').textContent=h[hintTier];$('moreHint').disabled=hintTier>=h.length-1}
 let advanceT=0,titleT=0;
@@ -1759,14 +1775,14 @@ function renderMapStatus(){}
 $('pickPip').onclick=()=>chooseMode('online','pip');$('pickBea').onclick=()=>chooseMode('online','bea');$('localBtn').onclick=()=>chooseMode('local');$('waitBack').onclick=()=>leaveWait();
 $('changeMode').onclick=()=>{mode=null;playing=false;['hud','padL','padR','menuOv','padCard'].forEach(i=>show(i,false));show('startOv',true);them=mk('bea');me=mk('pip');sendPresence();updateStart()};
 $('padPlay').onclick=()=>{const p=padUnder(mode==='local'?active:me);if(p&&(padState(p.id)==='open'||padState(p.id)==='done'))startLevel(p.id,true)};
-$('testBtn').textContent='Test mode: '+(TEST?'On':'Off');$('testBtn').onclick=()=>{try{localStorage.setItem('lrTest',TEST?'0':'1')}catch(e){}location.reload()};$('resetBtn').onclick=resetProgress;
+$('testBtn').textContent='Test mode: '+(TEST?'On':'Off');$('testBtn').onclick=()=>{try{localStorage.setItem('lrTest',TEST?'0':'1')}catch(e){}location.reload()};$('resetBtn').onclick=resetProgress;$('autoBtn').onclick=playAuto;$('autoBtnH').onclick=()=>AUTO?stopAuto(''):playAuto();$('autoSpd').onclick=()=>{if(!AUTO)return;AUTO.speed=AUTO.speed>=4?1:AUTO.speed*2;$('autoSpd').textContent=AUTO.speed+'\u00d7'};
 $('menuBtn').onclick=()=>{show('padCard',false);padShown='__ov';show('menuOv',true)};$('resumeBtn').onclick=()=>show('menuOv',false);
 $('hopBtn').onclick=()=>{hop();show('menuOv',false)};
 $('redoBtn').onclick=()=>{resetTo(currentSec(),true);show('menuOv',false)};
 $('restartBtn').onclick=()=>{resetTo(0,true);lastSec=0;show('menuOv',false)};
 $('mapBtn').onclick=openMap;$('doneMapBtn').onclick=openMap;
 $('hintBtn').onclick=openHint;
-$('howBtn').onclick=()=>{show('menuOv',false);playDemo()};$('hintHow').onclick=()=>{show('hintOv',false);playDemo()};$('demoStop').onclick=()=>stopDemo();$('moreHint').onclick=()=>{hintTier++;renderHint()};$('closeHint').onclick=()=>show('hintOv',false);
+$('howBtn').onclick=()=>{show('menuOv',false);playDemo()};$('hintHow').onclick=()=>{show('hintOv',false);playDemo()};$('demoStop').onclick=()=>AUTO?stopAuto(''):stopDemo();$('moreHint').onclick=()=>{hintTier++;renderHint()};$('closeHint').onclick=()=>show('hintOv',false);
 $('againBtn').onclick=()=>{resetTo(0,true);lastSec=0};$('stayBtn').onclick=()=>show('doneOv',false);
 $('nextBtn').onclick=()=>{const nx=nextId(curId);if(nx&&LEVELS[nx])startLevel(nx,true)};
 $('zoomBtn').onclick=()=>{zoomOut=!zoomOut;$('zoomBtn').textContent=zoomOut?'Zoom in':'Zoom out'};
@@ -2576,12 +2592,12 @@ const PORTRAIT=matchMedia('(orientation:portrait) and (pointer:coarse)');
 let last=performance.now(),acc=0,uiRoot=null;
 function frame(now){
  let dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
- if(mode&&playing){acc+=dt;
+ if(mode&&playing){acc+=dt*(AUTO?AUTO.speed:1);
   if(mode==='online'&&them&&them.stamp){const age=Math.min(.15,(now-them.stamp)/1000),gx=them.tx+(them.a||them.onv?0:them.vx*age),gy=them.ty+(them.a||them.onv?0:them.vy*age);
    if(Math.hypot(gx-them.x,gy-them.y)>220){them.x=gx;them.y=gy}else{const k=Math.min(1,dt*14);them.x+=(gx-them.x)*k;them.y+=(gy-them.y)*k}}
   if(cut){acc=0;for(const r of['pip','bea']){KB[r]={};Q[r].j=0;Q[r].r=0;Q[r].k=0}}
   while(acc>=1/120){const h=1/120;acc-=h;
-   if(demo){demo.tick(h);if(demo.done){const ok=!demo.failed;stopDemo(ok?'That\u2019s how! Your turn.':'');break}}
+   if(demo){demo.tick(h);if(demo.done){if(AUTO){autoNext();if(!demo)break}else{const ok=!demo.failed;stopDemo(ok?'That\u2019s how! Your turn.':'');break}}}
    if(LV.v2||LV.hub){try{if(mode==='local'){step2(me,them,h);step2(them,me,h)}else step2(me,partnerHere()?them:null,h);world2(h)}catch(e){console.error(e);for(const s of[me,them])if(s&&!isFinite(s.x+s.y)){s.x=CP[0][0];s.y=CPY[0];s.vx=s.vy=0;s.hk=-1;s.onv=null}}}
    else{if(mode==='local'){step(me,them,h);step(them,me,h)}else step(me,partnerHere()?them:null,h);world(h)}}
   const cs=currentSec();if(cs>lastSec)lastSec=cs;
